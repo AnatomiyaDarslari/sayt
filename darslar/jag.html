@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jag‘ suyaklari anatomiyasi: Yuqori jag‘ (Maxilla) va Pastki jag‘ (Mandibula)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, sans-serif;
+            background-color: #eef2f5;
+            padding: 40px 20px;
+            color: #1e2f3e;
+            line-height: 1.5;
+        }
+        .document {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            padding: 45px 55px;
+        }
+        h1 {
+            font-size: 30px;
+            color: #1f4e6e;
+            border-left: 7px solid #1f4e6e;
+            padding-left: 22px;
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-size: 24px;
+            margin-top: 32px;
+            margin-bottom: 14px;
+            color: #1f6e8c;
+            border-bottom: 2px solid #bdd4e2;
+            padding-bottom: 6px;
+        }
+        h3 {
+            font-size: 19px;
+            margin: 22px 0 12px 0;
+            color: #2c6e5c;
+            font-weight: 600;
+        }
+        .subtitle {
+            font-size: 15px;
+            color: #5e6f8d;
+            margin-top: -12px;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 22px 0;
+            font-size: 14.5px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        th, td {
+            border: 1px solid #9cb7cf;
+            padding: 10px 14px;
+            vertical-align: top;
+            background-color: #fff;
+        }
+        th {
+            background-color: #e3f0f9;
+            font-weight: 700;
+            color: #1a445b;
+        }
+        .table-caption {
+            font-size: 13px;
+            margin-top: 6px;
+            text-align: center;
+            font-style: italic;
+            color: #3b5c7a;
+        }
+        .highlight {
+            background-color: #fff1e0;
+        }
+        .mnemonic {
+            background: #eaf4e8;
+            border-left: 6px solid #2e7d64;
+            padding: 14px 22px;
+            margin: 28px 0;
+            border-radius: 16px;
+            font-weight: 500;
+        }
+        .clinical-box {
+            background: #fef5e8;
+            border-radius: 20px;
+            padding: 18px 25px;
+            margin: 28px 0;
+            border: 1px solid #f0dbc4;
+        }
+        .grid-2 {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        .card {
+            flex: 1;
+            background: #fafeff;
+            border: 1px solid #cde2ef;
+            border-radius: 24px;
+            padding: 18px 22px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .card h4 {
+            margin-bottom: 14px;
+            color: #226b5e;
+            border-left: 3px solid #2c7da0;
+            padding-left: 12px;
+        }
+        footer {
+            margin-top: 55px;
+            font-size: 12.5px;
+            text-align: center;
+            color: #6f8eaa;
+            border-top: 1px solid #cddfeb;
+            padding-top: 25px;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .document {
+                max-width: 100%;
+                padding: 20px;
+                box-shadow: none;
+            }
+            .clinical-box, .mnemonic {
+                break-inside: avoid;
+            }
+            h2, h3, table {
+                break-inside: avoid;
+            }
+        }
+        .img-note {
+            background: #f2f7fd;
+            border: 1px dashed #6d9ebf;
+            border-radius: 18px;
+            padding: 14px 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 13.5px;
+        }
+        .btn-pdf {
+            display: inline-block;
+            background: #2c7da0;
+            color: white;
+            padding: 9px 22px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .btn-pdf:hover {
+            background: #1f5e7a;
+        }
+    </style>
+</head>
+<body>
+<div class="document">
+    <div style="text-align: right; margin-bottom: 15px;">
+        <button class="btn-pdf" onclick="window.print();">📄 PDF sifatida chop etish / saqlash</button>
+    </div>
+    <h1>JAG‘ SUYAKLARI ANATOMIYASI — MAXILLA ET MANDIBULA</h1>
+    <div class="subtitle">Yuqori jag‘ (maxilla) va pastki jag‘ (mandibula): tuzilishi, yuzalari, o‘simtalari, klinik ahamiyati</div>
+
+    <!-- ======================= YUQORI JAG‘ (MAXILLA) ======================= -->
+    <h2>🦴 YUQORI JAG‘ SUYAGI — MAXILLA</h2>
+    <p>Yuqori jag‘ (maxilla) – kallaning yuz qismini hosil qiluvchi <strong>g‘ovakli suyak</strong>. Uning ichida katta havo bo‘shlig‘i – <strong>sinus maxillaris</strong> (Highmore bo‘shlig‘i) joylashgan. Suyak to‘rtta o‘simta va to‘rtta asosiy yuzaga ega.</p>
+
+    <h3>Asosiy o‘simtalari</h3>
+    <table>
+        <thead><tr><th>O‘simta (latincha)</th><th>Aloqa qiluvchi tuzilma</th><th>Xususiyati</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Processus frontalis</strong></td><td>Peshona suyagi, burun suyagi, ko‘z yoshi suyagi</td><td>Ichki yuzasida <em>crista ethmoidalis</em> (g‘alvirsimon suyak o‘rta chig‘anog‘i qirrasi).</td></tr>
+            <tr><td><strong>Processus palatinus</strong></td><td>Tanglay suyagining gorizontal plastinkasi</td><td>Yuqorida burun bo‘shlig‘i tubi, pastda qattiq tanglay; <em>crista nasalis</em> bor.</td></tr>
+            <tr><td><strong>Processus zygomaticus</strong></td><td>Yonoq suyagi (os zygomaticum)</td><td>Pastki qirrasidan <em>crista zygomaticoalveolaris</em> boshlanadi.</td></tr>
+            <tr><td><strong>Processus alveolaris</strong></td><td>Tish katakchalari (alveoli dentales)</td><td>Tashqi yuzasi – <em>facies vestibularis</em>, tanglay tomoni – <em>facies palatinus</em>.</td></tr>
+        </tbody>
+    </table>
+
+    <h3>To‘rtta yuzasi</h3>
+    <table>
+        <thead><tr><th>Yuza (latincha)</th><th>Joylashuvi va tavsifi</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Oldingi yuza (<em>facies anterior</em>)</strong></td><td>Yuqori chegarasi – <em>margo infraorbitalis</em>. Unda <strong>foramen infraorbitale</strong>, lateralda yonoq bo‘rtig‘i, pastda <strong>incisura nasalis</strong> (burun kesigi) joylashgan.</td></tr>
+            <tr><td><strong>Ko‘z kosasi yuzi (<em>facies orbitalis</em>)</strong></td><td>Orbita tubini hosil qiladi. Unda <em>sulcus infraorbitalis</em> → <em>canalis infraorbitalis</em> → <em>foramen infraorbitale</em>. Medialda <em>incisura lacrimalis</em>.</td></tr>
+            <tr><td><strong>Chakka osti yuzi (<em>facies infratemporalis</em>)</strong></td><td>Qabariq, <strong>tuber maxillae</strong> (bo‘rtiq) – unda 3–4 ta <strong>foramina alveolaria superior posteriora</strong> (orqa alveolyar teshiklar).</td></tr>
+            <tr><td><strong>Burun yuzi (<em>facies nasalis</em>)</strong></td><td>Burun bo‘shlig‘i lateral devori. Unda katta teshik – <strong>hiatus maxillaris</strong> (sinus maxillaris tirqishi) va <em>crista conchalis</em> (pastki chig‘anoq qirrasi).</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Sinus maxillaris (yuqori jag‘ bo‘shlig‘i)</h3>
+    <p>Eng katta burun bokshlig‘i (hajmi ~15-20 ml). Devorlari: yuqori (orbital), ichki (burun), oldingi, pastki (alveolar o‘simta). <strong>Hiatus maxillaris</strong> orqali o‘rta burun yo‘liga ochiladi. Klinik ahamiyati: sinusit, uning tubi tish ildizlari bilan yaqin aloqada (odontogen sinusit).</p>
+
+    <h3>Nerv va qon tomir yo‘llari</h3>
+    <ul>
+        <li><strong>Foramen infraorbitale</strong> – infraorbital nerv va tomirlar chiqadi (yuz anesteziyasi uchun muhim).</li>
+        <li><strong>Foramina alveolaria superior posteriora</strong> – tuber maxillae da, orqa alveolyar nervlar o‘tadi.</li>
+        <li><strong>Foramina alveolaria superior anterior et mediana</strong> – canalis infraorbitalis tubida, oldingi va o‘rta alveolyar nervlar kesuvchi va kichik oziq tishlarga boradi.</li>
+        <li><strong>Canalis nasolacrimalis</strong> – sulcus lacrimalis va ko‘z yoshi suyagi bilan hosil bo‘lib, burun bo‘shlig‘iga ochiladi.</li>
+    </ul>
+
+    <div class="clinical-box">
+        <strong>🩺 KLINIK AHAMIYAT (maxilla)</strong><br>
+        • <strong>Maxillar sinusit</strong> – eng ko‘p uchraydigan sinusit. Tish ildizlari (ayniqsa 1-2 premolyar va 1-2 molyar) sinus tubiga juda yaqin – odontogen sinusit xavfi.<br>
+        • <strong>Foramen infraorbitale anesteziyasi</strong> – yuqori lab va burun qanoti jarrohligida muhim.<br>
+        • <strong>Tuber maxillae</strong> – orqa alveolyar blokada (yuqori jag‘ning posterior anesteziyasi).<br>
+        • <strong>Yuqori jag‘ sinishi (Le Fort sinishlari)</strong> – I, II, III tiplari maxillaning suyak bo‘g‘inlariga bog‘liq.<br>
+        • <strong>Yoriq tanglay (palatoschisis)</strong> – processus palatinus va tanglay suyagi to‘liq qo‘shilmasligi.
+    </div>
+
+    <div class="mnemonic">
+        🧠 <strong>MAXILLA MNEMONIKASI</strong> – <strong>“4 ta o‘simta, 4 ta yuza, 1 ta katta bo‘shliq”</strong><br>
+        • <strong>F</strong> – Frontalis, Palatinus, Zygomaticus, Alveolaris (o‘simtalar).<br>
+        • <strong>Yuza</strong> – Anterior, Orbitalis, Infratemporalis, Nasalis.<br>
+        • <strong>Sinus maxillaris</strong> – ikkilamchi pnevmatik bo‘shliq.
+    </div>
+
+    <!-- Maxilla rasm kaliti (place-holder) -->
+    <div class="img-note">
+        <strong>📷 1-rasm. Yuqori jag‘ suyagi (maxilla) – oldingi va tashqi ko‘rinish</strong><br>
+        <em>Raqamli kalit:</em> 1 – corpus maxillae, 2 – processus frontalis, 3 – processus zygomaticus, 4 – processus alveolaris, 5 – foramen infraorbitale, 6 – tuber maxillae, 7 – margo infraorbitalis, 8 – incisura nasalis.
+    </div>
+    <div class="img-note">
+        <strong>📷 2-rasm. Maxilla – burun yuzasi (facies nasalis) va sinus maxillaris</strong><br>
+        <em>Kalit:</em> 1 – hiatus maxillaris, 2 – sinus maxillaris ochilishi, 3 – conchal crest (crista conchalis), 4 – sulcus lacrimalis, 5 – canalis nasolacrimalis.
+    </div>
+
+    <!-- ======================= PASTKI JAG‘ (MANDIBULA) ======================= -->
+    <h2>🦷 PASTKI JAG‘ SUYAGI — MANDIBULA</h2>
+    <p>Pastki jag‘ – bosh suyagining yagona harakatchan suyagi. Temporomandibular bo‘g‘im (TMJ) orqali chanoq suyagi bilan birlashadi. Tana (corpus mandibulae) va shoxlardan (ramus mandibulae) iborat.</p>
+
+    <h3>Corpus mandibulae (tana) – tashqi va ichki yuzalari</h3>
+    <table>
+        <thead><tr><th>Tuzilma</th><th>Joylashuvi</th><th>Vazifasi / Xususiyati</th></tr></thead>
+        <tbody>
+            <tr><td>Protuberantia mentalis</td><td>Tashqi yuzaning o‘rtasi</td><td>Engak do‘mbog‘i, tuberculum mentale bilan</td></tr>
+            <tr><td>Foramen mentale</td><td>4-5 tishlar oralig‘i</td><td>N. mentalis chiqishi (pastki lab sezuvchanligi)</td></tr>
+            <tr><td>Linea obliqua</td><td>5-6 tishlar sohasidan boshlanadi</td><td>M. depressor labii inferioris, m. mentalis birikadi</td></tr>
+            <tr><td>Spina mentalis (sup. et inf.)</td><td>Ichki yuzada, o‘rta chiziq</td><td>M. genioglossus va m. geniohyoideus birikadi</td></tr>
+            <tr><td>Fossa digastrica</td><td>Ichki yuzada, pastki chetda</td><td>M. digastricus (oldingi qorin)</td></tr>
+            <tr><td>Fossa sublingualis</td><td>Fossa digastrica ustida</td><td>Til osti so‘lak bezi (glandula sublingualis)</td></tr>
+            <tr><td>Linea mylohyoidea</td><td>Ichki yuzada, 5-6 tishlar sohasi</td><td>M. mylohyoideus birikadi (og‘iz tubi)</td></tr>
+            <tr><td>Fovea submandibularis</td><td>Ichki yuzada, 5-7 tishlar sohasi</td><td>Jag‘ osti so‘lak bezi (glandula submandibularis)</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Ramus mandibulae (shox) va o‘simtalari</h3>
+    <ul>
+        <li><strong>Processus coronoideus</strong> – oldingi, tojsimon; <em>m. temporalis</em> birikadi.</li>
+        <li><strong>Processus condylaris</strong> – orqa, bo‘g‘im o‘simtasi; <strong>capitulum mandibulae</strong> (boshcha) va <strong>collum mandibulae</strong> (bo‘yincha). TMJ hosil qiladi.</li>
+        <li><strong>Incisura mandibulae</strong> – ikki o‘simta orasidagi o‘yma.</li>
+        <li><strong>Tuberositas masseterica</strong> (tashqi) – m. masseter birikadi.</li>
+        <li><strong>Tuberositas pterygoidea</strong> (ichki) – m. pterygoideus medialis birikadi.</li>
+        <li><strong>Fovea pterygoidea</strong> – condylaris ichki tomoni – m. pterygoideus lateralis birikadi.</li>
+    </ul>
+
+    <h3>Canalis mandibularis (pastki jag‘ kanali)</h3>
+    <p><strong>Foramen mandibulae</strong> (ramus ichki yuzasida) dan boshlanib, <strong>foramen mentale</strong> da tugaydi. Ichida <em>a., v., n. alveolaris inferior</em> o‘tadi. Foramen mandibulae oldingi chetida <strong>lingula mandibulae</strong> (tilcha) – jarrohlik orientiri.</p>
+
+    <div class="clinical-box">
+        <strong>🩺 KLINIK AHAMIYAT (mandibula)</strong><br>
+        • <strong>Mandibula sinishlari</strong> – engak (symphysis), burchak (angulus), kondil (processus condylaris) tipik joylar.<br>
+        • <strong>Foramen mandibulae anesteziyasi</strong> – pastki alveolyar nerv blokadasi (mandibular anesteziya).<br>
+        • <strong>TMJ disfunktsiyasi</strong> – og‘riq, qarsillash, cheklangan harakat.<br>
+        • <strong>Kanalis mandibularis shikastlanishi</strong> – tish chiqarish yoki implantda lab va iyak uyqusizligi.
+    </div>
+
+    <div class="mnemonic">
+        🧠 <strong>MANDIBULA MNEMONIKASI</strong> – <strong>“PROTUBERANTIA – FORAMEN – CANALIS – RAMUS”</strong><br>
+        • <strong>P</strong> – Protuberantia mentalis<br>
+        • <strong>F</strong> – Foramen mentale / mandibulae<br>
+        • <strong>C</strong> – Canalis mandibularis<br>
+        • <strong>R</strong> – Ramus + coronoideus & condylaris<br>
+        • Yana: <strong>4 ta M mushagi</strong> – Mylohyoideus, Mentalis, Masseter, Medial pterygoid.
+    </div>
+
+    <!-- Mandibula rasm kaliti -->
+    <div class="img-note">
+        <strong>📷 3-rasm. Pastki jag‘ (mandibula) – tashqi ko‘rinish</strong><br>
+        <em>Kalit:</em> 1 – protuberantia mentalis, 2 – foramen mentale, 3 – linea obliqua, 4 – ramus mandibulae, 5 – processus coronoideus, 6 – processus condylaris, 7 – angulus mandibulae.
+    </div>
+    <div class="img-note">
+        <strong>📷 4-rasm. Mandibula – ichki ko‘rinish</strong><br>
+        <em>Kalit:</em> 1 – foramen mandibulae, 2 – lingula mandibulae, 3 – linea mylohyoidea, 4 – fovea submandibularis, 5 – fossa sublingualis, 6 – fossa digastrica, 7 – spina mentalis, 8 – tuberositas pterygoidea.
+    </div>
+
+    <!-- ======================= QIYOSIY JADVAL (MAXILLA vs MANDIBULA) ======================= -->
+    <h2>📊 QIYOSIY JADVAL: MAXILLA VA MANDIBULA</h2>
+    <table>
+        <thead><tr><th>Xususiyat</th><th>Yuqori jag‘ (Maxilla)</th><th>Pastki jag‘ (Mandibula)</th></tr></thead>
+        <tbody>
+            <tr><td>Harakatchanligi</td><td>Mahkam (qo‘zg‘almas)</td><td>Harakatchan (TMJ)</td></tr>
+            <tr><td>Asosiy qismlar</td><td>Tana (corpus) + 4 o‘simta</td><td>Tana (corpus) + shox (ramus)</td></tr>
+            <tr><td>Ichki bo‘shliq</td><td>Sinus maxillaris (havo bo‘shlig‘i)</td><td>Canalis mandibularis (nerv va qon tomir kanali)</td></tr>
+            <tr><td>Sezuvchi nerv teshiklari</td><td>Foramen infraorbitale, foramina alveolaria</td><td>Foramen mentale, foramen mandibulae</td></tr>
+            <tr><td>Tish qatori</td><td>Alveolar o‘simta (arcus alveolaris)</td><td>Pars alveolaris (arcus alveolaris)</td></tr>
+            <tr><td>Klinik jihatdan muhim</td><td>Sinusit, Le Fort sinishlari, tanglay yorig‘i</td><td>Sinish (angulus, kondil), anesteziya, TMJ patologiyasi</td></tr>
+        </tbody>
+    </table>
+
+    <!-- XULOSA -->
+    <h2>📖 UMUMIY XULOSA</h2>
+    <p>Yuqori jag‘ (maxilla) va pastki jag‘ (mandibula) yuz skeletining asosiy suyaklari bo‘lib, ular chaynash, nutq va yuz ifodasida muhim rol o‘ynaydi. Maxilla g‘ovakli suyak bo‘lib, ichida sinus maxillaris joylashgan, ko‘plab suyaklar bilan mahkam bog‘langan. Mandibula esa bosh suyagining yagona harakatchan suyagi bo‘lib, temporomandibular bo‘g‘im orqali harakatlanadi. Ikkala suyakda ham tish katakchalari (alveoli), nerv va qon tomir o‘tadigan teshik va kanallar mavjud. Ularning anatomiyasini bilish stomatologiya, otorinolaringologiya, maxillofasial jarrohlik va nevrologiya uchun asosiy ahamiyatga ega.</p>
+
+    <footer>
+        Ushbu material yuqori jag‘ (maxilla) va pastki jag‘ (mandibula) anatomiyasiga oid to‘liq qo‘llanma. Lotin va o‘zbek terminologiyasiga asoslangan.<br>
+        PDF versiya: brauzer → Chop etish → “PDF sifatida saqlash”. Rasmlarni o‘zingiz qo‘shish uchun <code>&lt;img src="..."&gt;</code> tegidan foydalaning.
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N. V Trigeminal nerve - O'quv Atlasi</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI','Roboto',system-ui,sans-serif; background:#eef2fa; padding:30px 20px; color:#1a283c; }
+.container { max-width:1300px; margin:0 auto; background:#ffffff; padding:34px 32px; border-radius:32px; box-shadow:0 20px 50px rgba(0,20,40,0.08); }
+h1 { font-size:2rem; font-weight:700; color:#0b2b4a; border-left:8px solid #c0392b; padding-left:20px; margin-bottom:6px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.subtitle { color:#3e5a78; font-size:1rem; padding-left:28px; margin-bottom:20px; border-bottom:1px solid #e5ebf3; padding-bottom:14px; }
+h2.section-title { font-size:1.3rem; font-weight:700; color:#0b2b4a; margin:34px 0 16px; display:flex; align-items:center; gap:10px; }
+.stepnote { font-size:0.85rem; color:#5a7a90; background:#eef4fa; padding:8px 16px; border-radius:12px; margin:-6px 0 18px; display:inline-block; }
+
+/* BIG PICTURE */
+.bigpic { display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; padding:26px 10px; background:#0b2b4a; border-radius:24px; margin-bottom:8px; }
+.bp-node { background:white; border-radius:16px; padding:14px 22px; text-align:center; min-width:140px; }
+.bp-node .t { font-weight:700; font-size:1rem; color:#0b2b4a; }
+.bp-node .s { font-size:0.78rem; color:#6b7f94; margin-top:2px; }
+.bp-arrow { color:#f5cb8f; font-size:1.6rem; }
+.hook-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
+@media (max-width:900px){ .hook-grid{grid-template-columns:1fr;} }
+.hook { border-radius:16px; padding:14px 18px; font-size:0.9rem; }
+.hook.v1 { background:#eafaf1; border-left:4px solid #1e8449; }
+.hook.v2 { background:#eaf2fa; border-left:4px solid #1f618d; }
+.hook.v3 { background:#fdedec; border-left:4px solid #b03a2e; }
+.hook b { display:block; margin-bottom:4px; }
+
+.tag-group { display:flex; flex-wrap:wrap; gap:10px 18px; margin:20px 0 22px; }
+.tag { padding:5px 16px; border-radius:40px; font-size:0.85rem; font-weight:600; }
+.tag-red { background:#fdedec; color:#922b21; border:1px solid #f5b7b1; }
+.tag-green { background:#eafaf1; color:#1e8449; border:1px solid #82e0aa; }
+.tag-orange { background:#fef5e7; color:#935116; border:1px solid #f5cb8f; }
+.tag-purple { background:#f4ecf7; color:#6c3483; border:1px solid #d2b4de; }
+.tag-blue { background:#eaf2fa; color:#1a5276; border:1px solid #a9cce3; }
+
+.nuc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+@media (max-width:900px){ .nuc-grid{grid-template-columns:repeat(2,1fr);} }
+.nuc-card { background:#f7f9fc; border-radius:14px; padding:14px 16px; border-top:4px solid #7f8c8d; }
+.nuc-card .h { font-weight:700; font-size:0.92rem; color:#1a3a5c; margin-bottom:4px; }
+.nuc-card .d { font-size:0.82rem; color:#51697f; }
+
+.division-block { border-radius:22px; padding:22px 26px 26px; margin:22px 0; border:1px solid #e2e9f2; }
+.division-block.v1 { background:linear-gradient(180deg,#f2fbf6 0%,#ffffff 60%); }
+.division-block.v2 { background:linear-gradient(180deg,#f0f7fd 0%,#ffffff 60%); }
+.division-block.v3 { background:linear-gradient(180deg,#fdf1f2 0%,#ffffff 60%); }
+.division-head { display:flex; align-items:center; gap:14px; margin-bottom:4px; }
+.division-head .icon-circle { width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+.v1 .icon-circle { background:#1e8449; color:white; }
+.v2 .icon-circle { background:#1f618d; color:white; }
+.v3 .icon-circle { background:#b03a2e; color:white; }
+.division-head .name { font-size:1.25rem; font-weight:700; color:#0b2b4a; }
+.division-head .route { font-size:0.82rem; color:#6b7f94; font-style:italic; margin-top:2px; }
+
+.tree { margin-top:14px; }
+.tree ul { list-style:none; margin-left:22px; padding-left:22px; border-left:2px dashed #c7d3e0; }
+.tree > ul { margin-left:8px; }
+.tree li { position:relative; margin:10px 0; }
+.tree li::before { content:''; position:absolute; left:-22px; top:16px; width:20px; height:2px; background:#c7d3e0; }
+.node-box { display:inline-flex; flex-direction:column; background:#ffffff; border:1.5px solid #d7e1ec; border-radius:14px; padding:8px 14px; box-shadow:0 2px 6px rgba(0,0,0,0.03); min-width:220px; }
+.node-box .nn { font-weight:700; font-size:0.92rem; color:#17324f; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.node-box .ni { font-size:0.8rem; color:#4a6178; margin-top:2px; }
+.node-box .exit { display:inline-block; font-family:'Courier New',monospace; font-size:0.7rem; color:#935116; background:#fef5e7; padding:0 8px; border-radius:20px; margin-top:4px; width:fit-content; }
+.node-box.motor { border-color:#e0a49c; background:#fef8f7; }
+.flag { font-size:0.6rem; padding:1px 7px; border-radius:20px; font-weight:700; color:white; }
+.flag-motor{background:#b03a2e;} .flag-para{background:#8e44ad;} .flag-symp{background:#e67e22;} .flag-sens{background:#378ADD;}
+.leaf-row { display:flex; flex-wrap:wrap; gap:10px 14px; margin-left:22px; padding-left:22px; border-left:2px dashed #c7d3e0; padding-top:2px; padding-bottom:2px; }
+.leaf { background:#ffffff; border:1px solid #e3ebf2; border-radius:12px; padding:6px 12px; font-size:0.82rem; color:#33465c; }
+.leaf b { color:#17324f; }
+.leaf.special { border-color:#f0c27a; background:#fffaf0; }
+.leaf.symp-leaf { border:1.5px dashed #e67e22; background:#fef9f0; }
+.bh { font-size:0.68rem; color:#1e6b45; background:#eafaf1; padding:0 7px; border-radius:20px; margin-left:4px; }
+
+.ganglia-strip { display:flex; flex-wrap:wrap; gap:14px; margin:10px 0 4px; }
+.gtag { flex:1; min-width:230px; background:#f8f3fb; border:1px solid #e3d3ef; border-radius:14px; padding:12px 16px; }
+.gtag .gh { font-weight:700; color:#6c3483; font-size:0.92rem; }
+.gtag .gd { font-size:0.82rem; color:#5a4a68; margin-top:3px; }
+
+/* SELF TEST */
+.test-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+@media (max-width:900px){ .test-grid{grid-template-columns:1fr;} }
+details.qcard { background:#f7f9fc; border:1px solid #dfe6ee; border-radius:14px; padding:12px 16px; }
+details.qcard summary { cursor:pointer; font-weight:700; font-size:0.9rem; color:#17324f; list-style:none; }
+details.qcard summary::before { content:"▸ "; color:#2980b9; }
+details.qcard[open] summary::before { content:"▾ "; }
+details.qcard .answer { margin-top:10px; padding-top:10px; border-top:1px dashed #c7d3e0; font-size:0.85rem; color:#33465c; line-height:1.5; }
+
+/* FLASHCARDS */
+.fc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+@media (max-width:900px){ .fc-grid{grid-template-columns:1fr 1fr;} }
+@media (max-width:600px){ .fc-grid{grid-template-columns:1fr;} }
+details.fcard { background:white; border:1.5px solid #d7e1ec; border-radius:14px; padding:0; overflow:hidden; }
+details.fcard summary { cursor:pointer; padding:14px 16px; font-weight:700; font-size:0.88rem; color:#0b2b4a; list-style:none; background:#f5f9fe; }
+details.fcard summary::-webkit-details-marker{display:none;}
+details.fcard .back { padding:12px 16px; font-size:0.82rem; color:#33465c; line-height:1.55; }
+
+/* SPACED REPETITION */
+.sr-table { width:100%; border-collapse:collapse; font-size:0.85rem; margin-top:10px; }
+.sr-table th { background:#1a3555; color:white; padding:9px 12px; text-align:left; }
+.sr-table td { padding:9px 12px; border-bottom:1px solid #e5ebf3; }
+.sr-table input[type=checkbox]{ width:18px; height:18px; }
+
+.danger-zone { background:#fdedec; border:2px solid #e74c3c; border-radius:20px; padding:20px 24px; margin:30px 0 20px; }
+.danger-zone .card-title { font-size:1.15rem; font-weight:700; color:#922b21; margin-bottom:10px; }
+.pathway-highlight { background:white; padding:12px 18px; border-radius:14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; font-size:0.9rem; font-weight:500; box-shadow:0 2px 6px rgba(0,0,0,0.04); }
+.pathway-highlight .arrow { color:#7f8c8d; font-size:1.3rem; }
+
+.latin { font-family:'Courier New',monospace; background:#ecf0f5; padding:1px 9px; border-radius:30px; font-weight:600; color:#1c3f5e; font-size:0.8rem; }
+
+.footer-note { margin-top:30px; background:#e9f0f9; padding:20px 24px; border-radius:20px; border:1px solid #c9dae8; font-size:0.94rem; }
+.footer-note ul { margin-top:8px; padding-left:20px; line-height:1.65; }
+.sources { margin-top:22px; font-size:0.82rem; color:#6b7f94; text-align:center; }
+
+@media (max-width:600px){
+  .container{padding:16px;}
+  .tree ul, .leaf-row { margin-left:12px; padding-left:12px; }
+  .node-box{min-width:150px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1><span>🧠 N. V — Trigeminal nerve</span><span style="font-size:0.7rem;background:#eef3f9;padding:2px 18px;border-radius:40px;font-weight:500;color:#1a3a5c;">O'quv Atlasi</span></h1>
+<div class="subtitle">Katta rasmdan boshlab mayda tafsilotgacha, o'z-o'zini tekshirish, flashcard va takrorlash rejasi bilan</div>
+
+<!-- ===== 0. BIG PICTURE ===== -->
+<h2 class="section-title">🖼️ 1-qadam: Katta rasm (avval shuni yodlang)</h2>
+<div class="stepnote">Tavsiya: har doim shu skeletdan boshlang — faqat 3 tarmoq va ularning chiqish teshigi. Detallarga faqat shu mustahkam bo'lgandan keyin o'ting.</div>
+<div class="bigpic">
+  <div class="bp-node"><div class="t">🧠 Ganglion trigeminale</div><div class="s">Trigeminal cave</div></div>
+  <div class="bp-arrow">→</div>
+  <div class="bp-node"><div class="t">👁️ V1</div><div class="s">Sup. orbital fissure</div></div>
+  <div class="bp-node"><div class="t">😊 V2</div><div class="s">Foramen rotundum</div></div>
+  <div class="bp-node"><div class="t">🦷 V3</div><div class="s">Foramen ovale</div></div>
+</div>
+<div class="hook-grid">
+  <div class="hook v1"><b>👁️ V1 — "Ko'z va peshona"</b>Ko'z, ko'z yoshi bezi, peshona, burun ildizi terisida sezgi bo'lsa — V1. <em>Faqat sezuvchi.</em></div>
+  <div class="hook v2"><b>😊 V2 — "O'rta uchlik"</b>Pastki qovoqdan yuqori labgacha, yuqori tishlar, tanglay — V2. <em>Faqat sezuvchi.</em></div>
+  <div class="hook v3"><b>🦷 V3 — "Pastki jag' + chaynash"</b>Pastki lab/tish/iyak VA chaynov mushaklari — V3. <em>Yagona sezuvchi+motor tarmoq!</em></div>
+</div>
+
+<div class="tag-group">
+  <span class="tag tag-red">🔴 Somatomotor</span>
+  <span class="tag tag-green">🟢 Somatosensory</span>
+  <span class="tag tag-orange">🟠 Sympathetic</span>
+  <span class="tag tag-purple">🟣 Parasympathetic</span>
+  <span class="tag tag-blue">🔵 Sensory (maxsus — ta'm)</span>
+</div>
+
+<h2 class="section-title">🧩 Yadrolari (miya sopida)</h2>
+<div class="nuc-grid">
+  <div class="nuc-card"><div class="h">1️⃣ Mesensefalik yadro</div><div class="d">O'rta miyada — chaynov, mimika, ko'z mushaklaridan proprioretsepsiya</div></div>
+  <div class="nuc-card"><div class="h">2️⃣ Bosh (ko'prik) yadro</div><div class="d">Ko'prikda — nozik tegish, tebranish</div></div>
+  <div class="nuc-card"><div class="h">3️⃣ Orqa miya yadrosi</div><div class="d">Uzunchoq miya + C1-C3 — og'riq, harorat, qo'pol tegish</div></div>
+  <div class="nuc-card"><div class="h">4️⃣ Motor yadro</div><div class="d">Ko'prikda — 1-vistseral ravoq mushaklari (chaynov + 4 qo'shimcha)</div></div>
+</div>
+<div class="ganglia-strip" style="margin-top:14px">
+  <div class="gtag" style="background:#eaf2fa;border-color:#a9cce3;"><div class="gh" style="color:#1a5276;">Ganglion trigeminale (Gasser)</div><div class="gd">Trigeminal cave (impressio trigemini, chakka piramidasi oldingi yuzasida) — barcha 3 tarmoq shu tugundan boshlanadi. Tugun hujayralarining markaziy tolalari — radix sensoria, periferik tolalari — 3 tarmoqni hosil qiladi <span class="bh">Bahodirov</span></div></div>
+</div>
+
+<!-- ===== 2. FULL TREE ===== -->
+<h2 class="section-title">🌳 2-qadam: To'liq shoxlanish daraxti</h2>
+
+<div class="division-block v1">
+  <div class="division-head">
+    <div class="icon-circle">👁️</div>
+    <div><div class="name">V1 — N. ophthalmicus</div><div class="route">Kirish/chiqish: <span class="latin">Superior orbital fissure</span> → orbitada <span class="latin">common tendinous ring</span> orqali tarqaladi (faqat sezuvchi)</div></div>
+  </div>
+  <div class="tree">
+    <ul>
+      <li><div class="node-box"><span class="nn">🟢 Frontal nerve</span><span class="ni">Ravoq ostidan (m. levator palpebrae ustidan) o'tadi</span></div>
+        <div class="leaf-row">
+          <div class="leaf"><b>Supratrochlear nerve</b> <span class="latin">frontal notch/foramen</span> — burun ildizi, glabella, ko'zning ichki burchagi terisi</div>
+          <div class="leaf"><b>Supraorbital nerve</b> <span class="latin">supraorbital notch/foramen</span> — medial + lateral shoxlar: peshona terisi, interauricular chiziqgacha</div>
+        </div>
+      </li>
+      <li><div class="node-box"><span class="nn">🟢 Nasociliary nerve</span><span class="ni">Orbita ichida lateraldan medial devorga o'tadi; ko'z yoshi xaltasi va konyunktivani ham innervatsiya qiladi <span class="bh">Bahodirov</span></span></div>
+        <div class="leaf-row">
+          <div class="leaf"><b>Posterior ethmoidal nerve</b> <span class="latin">orbito-ethmoidal canal</span> — orqa etmoid katakchalar + ponasimon bo'shliq shilliq pardasi</div>
+          <div class="leaf"><b>Anterior ethmoidal nerve</b> <span class="latin">orbitocranial canal → cribriform plate</span> — burun bo'shlig'i shilliq pardasi (medial+lateral shoxlar), burun dorsum/uch terisi</div>
+          <div class="leaf"><b>Long ciliary nerves</b> — ko'z olmasi (sklera, kornea)</div>
+          <div class="leaf"><b>Infratrochlear nerve</b> — ko'zning ichki burchagi, pastki qovoq terisi</div>
+          <div class="leaf">Ganglion ciliare bilan aloqa — sezuvchi tolalar shu tugun orqali o'tadi</div>
+        </div>
+      </li>
+      <li><div class="node-box"><span class="nn">🟢 Lacrimal nerve</span><span class="ni">Ko'z yoshi bezi, yuqori qovoq terisi</span></div>
+        <div class="leaf-row">
+          <div class="leaf symp-leaf">🟠 <b>Communicating branch</b> (n. zygomaticus'dan) — ko'z yoshi beziga simpatik/parasimpatik tolalarni yetkazadi</div>
+        </div>
+      </li>
+      <li><div class="node-box"><span class="nn">🟢 Tentorial nerve</span><span class="ni">Miya pardalari (tentorium)</span></div></li>
+      <li><div class="node-box"><span class="nn">🟢 R. meningeus recurrens</span><span class="ni">Miya qattiq pardasiga qaytuvchi shox <span class="bh">Bahodirov</span></span></div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="division-block v2">
+  <div class="division-head">
+    <div class="icon-circle">😊</div>
+    <div><div class="name">V2 — N. maxillaris</div><div class="route">Kirish/chiqish: <span class="latin">Foramen rotundum</span> → fossa pterygopalatina (faqat sezuvchi)</div></div>
+  </div>
+  <div class="tree">
+    <ul>
+      <li><div class="node-box"><span class="nn">🟢 Zygomatic nerve</span><span class="ni">Inferior orbital fissure orqali orbitaga kiradi, <span class="latin">foramen zygomaticoorbitale</span> orqali yonoq suyagi ichiga o'tadi <span class="bh">Bahodirov</span></span></div>
+        <div class="leaf-row">
+          <div class="leaf"><b>Zygomaticofacial branch</b> — yonoq sohasi terisi, ko'zning tashqi burchagi</div>
+          <div class="leaf"><b>Zygomaticotemporal branch</b> — chakka mushagini teshib o'tib, chakka va peshona orqa sohasi terisi</div>
+          <div class="leaf symp-leaf">🟠 <b>Communicating branch with zygomatic nerve</b> — n. lacrimalis'ga simpatik/parasimpatik tola yuboradi</div>
+        </div>
+      </li>
+      <li><div class="node-box"><span class="nn">🟢 Infraorbital nerve</span><span class="ni">Infraorbital egat/kanal/<span class="latin">foramen</span> orqali</span></div>
+        <div class="leaf-row">
+          <div class="leaf"><b>Inferior palpebral branches</b> — pastki qovoq terisi va konyunktivasi</div>
+          <div class="leaf"><b>External/internal nasal branches</b> — burun tashqi/ichki yuzasi</div>
+          <div class="leaf"><b>Superior labial branches</b> — yuqori lab terisi va shilliq pardasi</div>
+        </div>
+      </li>
+      <li><div class="node-box"><span class="nn">🟢 Superior alveolar nerves</span><span class="ni">Orqa/o'rta/oldingi shoxlar — tish ildizlari uchida <b>plexus dentalis superior</b>ni hosil qiladi <span class="bh">Bahodirov</span></span></div>
+        <div class="leaf-row">
+          <div class="leaf"><b>Rr. dentales superiores</b> — yuqori jag' tishlari</div>
+          <div class="leaf"><b>Rr. gingivales superiores</b> — og'iz dahlizi tomonidagi yuqori milk</div>
+        </div>
+      </li>
+      <li><div class="node-box"><span class="nn">🟢 Palatine nerves</span><span class="ni"><span class="latin">Ganglion pterygopalatinum</span> orqali</span></div>
+        <div class="leaf-row">
+          <div class="leaf"><b>N. palatinus major</b> <span class="latin">canalis palatinus → for. palatinus major</span> — qattiq tanglayning qoziq-yumshoq tanglay orasidagi (orqa 2/3) qismi</div>
+          <div class="leaf"><b>Nn. palatini minores</b> — yumshoq tanglay + tanglay bodomchasiga rr. tonsillares <span class="bh">Bahodirov</span></div>
+          <div class="leaf"><b>N. pharyngeus</b> — burun-halqum shilliq pardasi</div>
+          <div class="leaf"><b>N. nasopalatinus</b> <span class="latin">for. sphenopalatinum → for. incisivum</span> — qattiq tanglay oldingi 1/3, burun to'sig'i o'rta qismi</div>
+          <div class="leaf"><b>Rr. nasales post. sup. laterales/mediales</b> <span class="latin">for. sphenopalatinum</span> — yuqori/o'rta burun yo'llari, xoana usti <span class="bh">Bahodirov</span></div>
+        </div>
+      </li>
+      <li><div class="node-box"><span class="nn">🟢 R. meningeus</span><span class="ni">Foramen rotundum orqali kiraverishda — miya qattiq pardasi</span></div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="division-block v3">
+  <div class="division-head">
+    <div class="icon-circle">🦷</div>
+    <div><div class="name">V3 — N. mandibularis</div><div class="route">Kirish/chiqish: <span class="latin">Foramen ovale</span> → fossa infratemporalis (sezuvchi + motor — aralash nerv)</div></div>
+  </div>
+  <div class="tree">
+    <ul>
+      <li><div class="node-box motor"><span class="nn">🔴 Masseteric nerve <span class="flag flag-motor">MOTOR</span></span><span class="ni"><span class="latin">Mandibular notch</span> orqali — m. masseter</span></div></li>
+      <li><div class="node-box motor"><span class="nn">🔴 Deep temporal nerves <span class="flag flag-motor">MOTOR</span></span><span class="ni">m. temporalis</span></div></li>
+      <li><div class="node-box motor"><span class="nn">🔴 Medial/lateral pterygoid nn. <span class="flag flag-motor">MOTOR</span></span><span class="ni">mos pterygoid mushaklar</span></div></li>
+      <li><div class="node-box motor"><span class="nn">🔴 Tensor tympani / tensor veli palatini nn. <span class="flag flag-motor">MOTOR</span></span><span class="ni">Otic ganglion yonidan o'tadi</span></div></li>
+      <li><div class="node-box"><span class="nn">🟢 Buccal nerve</span><span class="ni">Yonoq terisi va unga tutash og'iz shilliq pardasi</span></div></li>
+      <li><div class="node-box"><span class="nn">🟢 Auriculotemporal nerve</span><span class="ni">Bo'g'im sohasidan o'tib, ganglion oticum yonidan boshlanadi, quloq oldi bezi orqali yo'nalib chakka terisida oxirgi tarmoqlarga bo'linadi; o'rta meningeal arteriyani halqalab o'raydi</span></div>
+        <div class="leaf-row">
+          <div class="leaf"><b>1.</b> Rr. articulares — chakka-pastki jag' bo'g'imi (TMJ)</div>
+          <div class="leaf"><b>2.</b> N. meatus acustici externi — tashqi eshituv yo'li terisi</div>
+          <div class="leaf"><b>3.</b> Rr. membranae tympani — nog'ora parda shilliq qavati</div>
+          <div class="leaf special">🟣 <b>4.</b> Rr. parotidei — quloq oldi bezi (gangl. oticumdan parasimpatik)</div>
+          <div class="leaf"><b>5.</b> Nn. auriculares anteriores — quloq suprasi terisi</div>
+          <div class="leaf"><b>6.</b> Rr. ganglionares ad ganglion oticum — otic ganglionni hosil qilishda ishtirok etadi</div>
+          <div class="leaf"><b>7.</b> Rr. communicantes cum nervo faciale — yuz nervi bilan qo'shiluvchi shoxlar</div>
+          <div class="leaf"><b>8.</b> Rr. temporales superficiales — chakka sohasi terisi (yakuniy tarmoqlar)</div>
+        </div>
+      </li>
+      <li><div class="node-box"><span class="nn">🟢 Lingual nerve</span><span class="ni">Til old 2/3 sezuvchi nervi</span><span class="exit">+ chorda tympani (n. VII) qo'shiladi</span></div>
+        <div class="leaf-row">
+          <div class="leaf"><b>Rr. linguales</b> — til uchi va tanasi (umumiy sezgi)</div>
+          <div class="leaf"><b>Rr. isthmi faucium</b> — og'iz bo'shlig'ining halqumga o'tish sohasi</div>
+          <div class="leaf"><b>N. sublingualis</b> — til osti sohasi sezuv tolalari</div>
+          <div class="leaf">Rr. communicantes cum n. hypoglosso — til osti nervi (XII) bilan qo'shiluvchi shoxlar</div>
+          <div class="leaf special">🔵 <b>Chorda tympani</b> — ta'm sezgisi (til old 2/3, maxsus sezuvchi)</div>
+          <div class="leaf special">🟣 <b>Rr. ganglionares ad gangl. submandibulare</b> — jag' osti beziga parasimpatik</div>
+          <div class="leaf special">🟣 <b>Rr. ganglionares ad gangl. sublinguale</b> — til osti beziga parasimpatik</div>
+        </div>
+      </li>
+      <li><div class="node-box"><span class="nn">🟢 Inferior alveolar nerve</span><span class="ni"><span class="latin">Mandibular foramen → mandibular canal</span> orqali</span></div>
+        <div class="leaf-row">
+          <div class="leaf" style="background:#fef8f7;border-color:#e0a49c"><b>N. mylohyoideus</b> 🔴 MOTOR — m. mylohyoideus + digastricus old qorinchasi</div>
+          <div class="leaf"><b>Plexus dentalis inferior</b> — kanal ichida tish ildizlari sohasida hosil bo'ladi:</div>
+          <div class="leaf" style="margin-left:8px">↳ Rr. dentales inferiores — pastki tishlar</div>
+          <div class="leaf" style="margin-left:8px">↳ Rr. gingivales inferiores — pastki jag' milki</div>
+          <div class="leaf"><b>N. mentalis</b> <span class="latin">foramen mentale</span> orqali chiqadi:</div>
+          <div class="leaf" style="margin-left:8px">↳ Rr. mentales — iyak sohasi terisi</div>
+          <div class="leaf" style="margin-left:8px">↳ Rr. labiales — pastki lab terisi</div>
+          <div class="leaf" style="margin-left:8px">↳ Rr. gingivales — kesuv va qoziq tishlar sohasidagi milk</div>
+        </div>
+      </li>
+      <li><div class="node-box"><span class="nn">🟢 R. meningeus</span><span class="ni"><span class="latin">Foramen spinosum</span> orqali qaytib kiradi — o'rta meningeal arteriya bilan birga, miya qattiq pardasi <span class="bh">Bahodirov</span></span></div></li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section-title">🔵 Ganglionlar (tugunlar) — to'liq 4 tugun</h2>
+<div class="stepnote">Har birida uch xil tola kesishadi: sezuvchi (V dan, faqat "o'tib ketadi", sinaps qilmaydi), parasimpatik (boshqa bosh miya nervidan, shu yerda sinaps qiladi) va simpatik (shunchaki o'tib ketadi).</div>
+<div class="table-wrap" style="overflow-x:auto;margin:14px 0;border-radius:16px;border:1px solid #e0e6ed;">
+<table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+<thead><tr>
+  <th style="background:#1a3555;color:white;padding:10px 12px;text-align:left;">Tugun</th>
+  <th style="background:#1a3555;color:white;padding:10px 12px;text-align:left;">Joylashuvi</th>
+  <th style="background:#1a3555;color:white;padding:10px 12px;text-align:left;">🟢 Sezuvchi (V)</th>
+  <th style="background:#1a3555;color:white;padding:10px 12px;text-align:left;">🟣 Parasimpatik</th>
+  <th style="background:#1a3555;color:white;padding:10px 12px;text-align:left;">🟠 Simpatik</th>
+  <th style="background:#1a3555;color:white;padding:10px 12px;text-align:left;">Effektor</th>
+</tr></thead>
+<tbody>
+<tr><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;"><b>Gangl. ciliare</b><br><span style="font-size:0.75rem;color:#6b7f94">kiprik tuguni</span></td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">Ko'z kosasi ichida</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">N. nasociliaris (V1)</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">N. oculomotorius (III)</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">A. ophthalmica devoridan</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">M. ciliaris + m. sphincter/dilatator pupillae</td></tr>
+<tr><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;"><b>Gangl. pterygopalatinum</b><br><span style="font-size:0.75rem;color:#6b7f94">qanot-tanglay tuguni</span></td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">Fossa pterygopalatina</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">Nn. pterygopalatini (V2)</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">N. petrosus major (VII)</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">N. petrosus profundus (plexus caroticus internus)</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">Ko'z yoshi bezi, burun/tanglay shilliq bezlari</td></tr>
+<tr><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;"><b>Gangl. oticum</b><br><span style="font-size:0.75rem;color:#6b7f94">quloq tuguni</span></td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">Foramen ovale ostida</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">N. auriculotemporalis (V3)</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">N. petrosus minor (IX)</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">A. meningea media devoridan</td><td style="padding:9px 12px;border-bottom:1px solid #e5ebf3;">Quloq oldi bezi (gl. parotidea)</td></tr>
+<tr><td style="padding:9px 12px;"><b>Gangl. submandibulare</b><br><span style="font-size:0.75rem;color:#6b7f94">jag' osti tuguni</span></td><td style="padding:9px 12px;">Til nervi ostida</td><td style="padding:9px 12px;">N. lingualis (V3)</td><td style="padding:9px 12px;">Chorda tympani (VII)</td><td style="padding:9px 12px;">A. facialis devoridagi chigaldan</td><td style="padding:9px 12px;">Jag' osti + til osti so'lak bezlari</td></tr>
+</tbody>
+</table>
+</div>
+<div class="stepnote" style="background:#fef9f0;">💡 Bog'lash uchun eslatma: har bir ganglionning parasimpatik manbai boshqa bosh miya nervi — III (ciliare), VII (pterygopalatinum, submandibulare) yoki IX (oticum). Trigeminal nerv o'zi hech qachon parasimpatik tola bermaydi — u faqat "yo'lak" (sezuvchi tola) sifatida ganglion orqali o'tadi.</div>
+
+<!-- ===== 3. SELF TEST ===== -->
+<h2 class="section-title">✏️ 3-qadam: O'z-o'zini tekshirish (kitobni yopib javob bering)</h2>
+<div class="stepnote">Har bir savolni o'qib, xotiradan javob bering — keyin bosib javobni ochib solishtiring.</div>
+<div class="test-grid">
+  <details class="qcard"><summary>V1 qaysi teshikdan o'tadi va nechta asosiy tarmoqqa bo'linadi?</summary><div class="answer">Superior orbital fissure orqali; 3 asosiy tarmoq: frontal, nasociliary, lacrimal (+ tentorial/meningeal).</div></details>
+  <details class="qcard"><summary>Qaysi nerv ko'z yoshi beziga simpatik tola olib keladi va qayerdan?</summary><div class="answer">N. zygomaticus (V2)'dan chiqadigan communicating branch — n. lacrimalis (V1) orqali ko'z yoshi beziga yetadi.</div></details>
+  <details class="qcard"><summary>V2 qaysi teshikdan chiqadi va qaysi tugun uni kutib oladi?</summary><div class="answer">Foramen rotundum orqali chiqib, fossa pterygopalatina'da ganglion pterygopalatinum bilan aloqaga kiradi.</div></details>
+  <details class="qcard"><summary>Nasopalatine nerve qanday yo'l bosib o'tadi?</summary><div class="answer">Foramen sphenopalatinum → burun bo'shlig'i → foramen incisivum → qattiq tanglay oldingi qismi.</div></details>
+  <details class="qcard"><summary>V3 ning nechta sof motor tarmog'i bor, sanang.</summary><div class="answer">5 ta: masseteric, deep temporal, medial pterygoid, lateral pterygoid, + tensor tympani/tensor veli palatini (2 alohida nerv, ba'zan 6 deb sanaladi) va n. mylohyoideus (inferior alveolar ichidan).</div></details>
+  <details class="qcard"><summary>Auriculotemporal nerve nechta nishonni innervatsiya qiladi? Sanang.</summary><div class="answer">5 ta: TMJ, tashqi eshituv yo'li+nog'ora parda, quloq oldi bezi (parasimpatik), quloq suprasi, chakka terisi.</div></details>
+  <details class="qcard"><summary>Chorda tympani qaysi nervga qo'shiladi va nima olib keladi?</summary><div class="answer">N. lingualis (V3)'ga qo'shiladi; ta'm sezgisi (til old 2/3) va submandibular ganglionga parasimpatik tola olib keladi. Bu tola VII (yuz) nervidan.</div></details>
+  <details class="qcard"><summary>Nima uchun V3 shikastlanganda yuz mimikasi buzilmaydi?</summary><div class="answer">Chunki mimika mushaklari VII (yuz) nervi bilan innervatsiya qilinadi, V3 esa faqat chaynov mushaklarini (1-vistseral ravoq hosilalari) boshqaradi.</div></details>
+  <details class="qcard"><summary>Meningeal branchlar qaysi teshiklardan o'tadi (V1, V2, V3)?</summary><div class="answer">V1 — tentorial/recurrent shox (qattiq parda ichida); V2 — foramen rotundum; V3 — foramen spinosum (a. meningea media bilan birga).</div></details>
+</div>
+
+<!-- ===== 4. FLASHCARDS ===== -->
+<h2 class="section-title">🗂️ 4-qadam: Flashcardlar (faol takrorlash uchun)</h2>
+<div class="stepnote">Sarlavhani o'qib xotiradan javob ayting, keyin bosib tekshiring. Bilmaganlarini ertaga qayta ko'ring.</div>
+<div class="fc-grid">
+  <details class="fcard"><summary>N. supratrochlearis</summary><div class="back"><b>Yo'li:</b> frontal notch/foramen<br><b>Innervatsiya:</b> burun ildizi, glabella, ko'z ichki burchagi terisi</div></details>
+  <details class="fcard"><summary>N. ethmoidalis anterior</summary><div class="back"><b>Yo'li:</b> orbitocranial canal → cribriform plate<br><b>Innervatsiya:</b> burun bo'shlig'i shilliq pardasi, burun terisi</div></details>
+  <details class="fcard"><summary>N. lacrimalis</summary><div class="back"><b>Yo'li:</b> orbita lateral devori<br><b>Innervatsiya:</b> ko'z yoshi bezi, yon qovoq terisi + simpatik ulanish</div></details>
+  <details class="fcard"><summary>N. zygomaticofacialis</summary><div class="back"><b>Yo'li:</b> foramen zygomaticofaciale<br><b>Innervatsiya:</b> yonoq sohasi terisi</div></details>
+  <details class="fcard"><summary>N. infraorbitalis</summary><div class="back"><b>Yo'li:</b> foramen infraorbitale<br><b>Innervatsiya:</b> pastki qovoq, yuqori lab, burun qanoti</div></details>
+  <details class="fcard"><summary>N. palatinus major</summary><div class="back"><b>Yo'li:</b> canalis palatinus → for. palatinus major<br><b>Innervatsiya:</b> qattiq tanglay orqa 2/3</div></details>
+  <details class="fcard"><summary>N. nasopalatinus</summary><div class="back"><b>Yo'li:</b> for. sphenopalatinum → for. incisivum<br><b>Innervatsiya:</b> burun to'sig'i, qattiq tanglay oldi</div></details>
+  <details class="fcard"><summary>N. massetericus</summary><div class="back"><b>Yo'li:</b> mandibular notch<br><b>Innervatsiya:</b> m. masseter (MOTOR)</div></details>
+  <details class="fcard"><summary>N. auriculotemporalis</summary><div class="back"><b>Yo'li:</b> otic ganglion yonidan<br><b>Innervatsiya:</b> TMJ, eshituv yo'li, quloq oldi bezi, quloq/chakka terisi</div></details>
+  <details class="fcard"><summary>N. lingualis</summary><div class="back"><b>Yo'li:</b> + chorda tympani qo'shiladi<br><b>Innervatsiya:</b> til old 2/3 sezgisi, og'iz tagi</div></details>
+  <details class="fcard"><summary>N. alveolaris inferior → N. mentalis</summary><div class="back"><b>Yo'li:</b> mandibular canal → mental foramen<br><b>Innervatsiya:</b> pastki tishlar, milk, lab, iyak</div></details>
+  <details class="fcard"><summary>N. mylohyoideus</summary><div class="back"><b>Yo'li:</b> mandibular canal ichida ajraladi<br><b>Innervatsiya:</b> m. mylohyoideus + digastricus old qorinchasi (MOTOR)</div></details>
+</div>
+
+<!-- ===== 5. SPACED REPETITION ===== -->
+<h2 class="section-title">📅 5-qadam: Takrorlash rejasi (spaced repetition)</h2>
+<div class="stepnote">Har bir bo'limni belgilangan kunlarda qaytadan ko'ring — bu uzoq muddatli xotira uchun eng samarali usul.</div>
+<table class="sr-table">
+  <thead><tr><th>Mavzu</th><th>1-kun</th><th>3-kun</th><th>7-kun</th><th>14-kun</th></tr></thead>
+  <tbody>
+    <tr><td>Katta rasm (V1/V2/V3 + teshiklar)</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+    <tr><td>V1 — N. ophthalmicus daraxti</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+    <tr><td>V2 — N. maxillaris daraxti</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+    <tr><td>V3 — N. mandibularis daraxti</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+    <tr><td>Ganglionlar (4 ta)</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+    <tr><td>Klinik holatlar</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+  </tbody>
+</table>
+
+<div class="danger-zone">
+  <div class="card-title">⚠️ Trigeminal nevralgiya (tic douloureux) — klinik hikoya orqali eslab qolish</div>
+  <div class="pathway-highlight">
+    <span><strong>Aberrant tomir halqasi</strong> (ko'pincha a. cerebelli superior)</span>
+    <span class="arrow">→</span>
+    <span>nervni <span class="latin">trigeminal cave</span> yaqinida siqadi</span>
+    <span class="arrow">→</span>
+    <span style="color:#b03a2e;font-weight:700;">xurujsimon, chidab bo'lmas yuz og'rig'i</span>
+  </div>
+  <div style="font-size:0.9rem;margin-top:12px;background:white;padding:12px 18px;border-radius:14px;">
+    💊 <strong>Davolash:</strong> birinchi tanlov — karbamazepin; samara bermasa — mikrovaskulyar dekompressiya yoki gamma-nayza radiojarrohligi.<br>
+    🩹 <strong>Herpes zoster ophthalmicus:</strong> varicella-zoster virusining V1 sohasida qayta faollashishi.
+  </div>
+</div>
+
+<div class="footer-note">
+  <strong>📌 Qo'shimcha klinik reflekslar:</strong>
+  <ul>
+    <li><strong>Korneal refleks:</strong> afferent — V1, efferent — VII → m. orbicularis oculi qisqarishi</li>
+    <li><strong>Masseter refleksi:</strong> afferent va efferent — ikkisi ham V3</li>
+    <li><strong>V3 motor falaji vs VII falaji:</strong> V3 shikastlanishida chaynov mushaklari zaiflashadi, mimika mushaklari SALOMAT qoladi (ular VII tomonidan boshqariladi)</li>
+  </ul>
+</div>
+
+<div class="sources">Manbalar: Memorix Anatomy (Ciszek, Hudák, Kachlík) · BRS Gross Anatomy (9th ed.) · Bahodirov "Odam anatomiyasi" (2006) — <span class="bh">Bahodirov</span> belgisi shu kitobdan olingan qo'shimcha tafsilotlarni bildiradi</div>
+
+</div>
+</body>
+</html>

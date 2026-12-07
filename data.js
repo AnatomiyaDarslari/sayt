@@ -304,7 +304,7 @@ const GURUHLAR = [
     ]
    },
    {
-    "nom": "Kaft usti suyaklari",
+    "nom": "Qo‘l panjasi suyaklari",
     "ids": [
      "q-qayiqsimon",
      "q-yarimoysimon",
@@ -313,22 +313,12 @@ const GURUHLAR = [
      "q-katta-kopqirrali",
      "q-kichik-kopqirrali",
      "q-boshchali",
-     "q-ilmoqli"
-    ]
-   },
-   {
-    "nom": "Kaft suyaklari",
-    "ids": [
+     "q-ilmoqli",
      "metakarp-1",
      "metakarp-2",
      "metakarp-3",
      "metakarp-4",
-     "metakarp-5"
-    ]
-   },
-   {
-    "nom": "Barmoq falangalari",
-    "ids": [
+     "metakarp-5",
      "q-falanga-1-prox",
      "q-falanga-1-dist",
      "q-falanga-2-prox",
@@ -371,7 +361,7 @@ const GURUHLAR = [
     ]
    },
    {
-    "nom": "Oyoq kafti usti suyaklari",
+    "nom": "Oyoq panjasi suyaklari",
     "ids": [
      "oshiq",
      "tovon",
@@ -379,22 +369,12 @@ const GURUHLAR = [
      "kubsimon",
      "ponasimon-medial",
      "ponasimon-oraliq",
-     "ponasimon-lateral"
-    ]
-   },
-   {
-    "nom": "Oyoq kafti suyaklari",
-    "ids": [
+     "ponasimon-lateral",
      "metatars-1",
      "metatars-2",
      "metatars-3",
      "metatars-4",
-     "metatars-5"
-    ]
-   },
-   {
-    "nom": "Barmoq falangalari",
-    "ids": [
+     "metatars-5",
      "falanga-1-prox",
      "falanga-1-dist",
      "falanga-2-prox",

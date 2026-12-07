@@ -100,6 +100,10 @@ svg.dim .bone:not(.on){opacity:.45}
 .grp .gn{margin-left:auto;font-size:13px;color:var(--c)}
 .grp h5{margin:16px 0 10px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
 .grp h5 span{color:var(--muted)}
+.grp .sub{border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 14px}
+.grp .sub[open]{padding-bottom:14px}
+.grp .sub summary{padding:14px 0;font-size:16px;font-weight:600;color:var(--c)}
+.grp .sub summary span{color:var(--muted);font-weight:400;font-size:14px}
 .ls{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--panel);text-decoration:none;transition:.2s}
 .ls:hover{border-color:var(--c);transform:translateY(-2px)}
 .ls.off{opacity:.55}
@@ -311,7 +315,7 @@ function render(){const q=$('#q').value.toLowerCase(),only=$('#onlyReady').check
   if(!g){out.push(card(m));return;} if(used.has(g.nom))return; used.add(g.nom);
   const qs=g.qism.map(s=>({...s,ms:s.ids.filter(i=>byId[i]).map(i=>byId[i])})).filter(s=>s.ms.length), n=qs.reduce((t,s)=>t+s.ms.length,0);
   out.push(`<details class="grp" style="--c:${m.bolim.rang}" ${q?'open':''}><summary><span class="gi">${g.ico}</span><span><b>${g.nom}</b><i>${g.lat}</i></span><span class="gn">${n} ta mavzu</span></summary>
-   ${qs.map(s=>`<h5>${s.nom} <span>· ${s.ms.length}</span></h5><div class="lessons">${s.ms.map(card).join('')}</div>`).join('')}</details>`);});
+   ${qs.map(s=>s.ms.length>1?`<details class="sub" ${q?'open':''}><summary>${s.nom} <span>· ${s.ms.length} ta</span></summary><div class="lessons">${s.ms.map(card).join('')}</div></details>`:`<h5>${s.nom}</h5><div class="lessons">${s.ms.map(card).join('')}</div>`).join('')}</details>`);});
  $('#lessons').innerHTML=out.join('')||'<p class="sub">Hech narsa topilmadi.</p>';}
 $('#q').oninput=render;$('#onlyReady').onchange=render;render();
 

@@ -197,6 +197,273 @@ const ATAMALAR = [
  ['Ganglion trigeminale','Uch shoxli nerv tuguni — chakka piramidasi cho‘qqisida'],
 ];
 
+
+// Osteologiya ichidagi guruhlar (darslar ro‘yxatida yig‘iladigan bo‘limlar).
+const GURUHLAR = [
+ {
+  "ico": "🦴",
+  "nom": "Umurtqa pog‘onasi",
+  "lat": "Columna vertebralis",
+  "qism": [
+   {
+    "nom": "Bo‘yin umurtqalari",
+    "ids": [
+     "umurtqa-c1",
+     "umurtqa-c2",
+     "umurtqa-c3",
+     "umurtqa-c4",
+     "umurtqa-c5",
+     "umurtqa-c6",
+     "umurtqa-c7"
+    ]
+   },
+   {
+    "nom": "Ko‘krak umurtqalari",
+    "ids": [
+     "umurtqa-t1",
+     "umurtqa-t2",
+     "umurtqa-t3",
+     "umurtqa-t4",
+     "umurtqa-t5",
+     "umurtqa-t6",
+     "umurtqa-t7",
+     "umurtqa-t8",
+     "umurtqa-t9",
+     "umurtqa-t10",
+     "umurtqa-t11",
+     "umurtqa-t12"
+    ]
+   },
+   {
+    "nom": "Bel umurtqalari",
+    "ids": [
+     "umurtqa-l1",
+     "umurtqa-l2",
+     "umurtqa-l3",
+     "umurtqa-l4",
+     "umurtqa-l5"
+    ]
+   },
+   {
+    "nom": "Dumg‘aza va dum suyagi",
+    "ids": [
+     "dumgaza",
+     "dum"
+    ]
+   }
+  ]
+ },
+ {
+  "ico": "🫁",
+  "nom": "Ko‘krak qafasi",
+  "lat": "Thorax",
+  "qism": [
+   {
+    "nom": "Qovurg‘alar",
+    "ids": [
+     "qovurga-1",
+     "qovurga-2",
+     "qovurga-3",
+     "qovurga-4",
+     "qovurga-5",
+     "qovurga-6",
+     "qovurga-7",
+     "qovurga-8",
+     "qovurga-9",
+     "qovurga-10",
+     "qovurga-11",
+     "qovurga-12"
+    ]
+   },
+   {
+    "nom": "To‘sh suyagi",
+    "ids": [
+     "tosh"
+    ]
+   }
+  ]
+ },
+ {
+  "ico": "💪",
+  "nom": "Qo‘l suyaklari",
+  "lat": "Ossa membri superioris",
+  "qism": [
+   {
+    "nom": "Yelka kamari",
+    "ids": [
+     "omrov",
+     "kurak"
+    ]
+   },
+   {
+    "nom": "Yelka va bilak",
+    "ids": [
+     "yelka",
+     "tirsak",
+     "bilak"
+    ]
+   },
+   {
+    "nom": "Kaft usti suyaklari",
+    "ids": [
+     "q-qayiqsimon",
+     "q-yarimoysimon",
+     "q-uchqirrali",
+     "q-noxatsimon",
+     "q-katta-kopqirrali",
+     "q-kichik-kopqirrali",
+     "q-boshchali",
+     "q-ilmoqli"
+    ]
+   },
+   {
+    "nom": "Kaft suyaklari",
+    "ids": [
+     "metakarp-1",
+     "metakarp-2",
+     "metakarp-3",
+     "metakarp-4",
+     "metakarp-5"
+    ]
+   },
+   {
+    "nom": "Barmoq falangalari",
+    "ids": [
+     "q-falanga-1-prox",
+     "q-falanga-1-dist",
+     "q-falanga-2-prox",
+     "q-falanga-2-orta",
+     "q-falanga-2-dist",
+     "q-falanga-3-prox",
+     "q-falanga-3-orta",
+     "q-falanga-3-dist",
+     "q-falanga-4-prox",
+     "q-falanga-4-orta",
+     "q-falanga-4-dist",
+     "q-falanga-5-prox",
+     "q-falanga-5-orta",
+     "q-falanga-5-dist"
+    ]
+   }
+  ]
+ },
+ {
+  "ico": "🦵",
+  "nom": "Oyoq suyaklari",
+  "lat": "Ossa membri inferioris",
+  "qism": [
+   {
+    "nom": "Chanoq kamari",
+    "ids": [
+     "chanoq",
+     "yonbosh",
+     "otirgich",
+     "qov"
+    ]
+   },
+   {
+    "nom": "Son va boldir",
+    "ids": [
+     "son",
+     "tizza-qopqogi",
+     "katta-boldir",
+     "kichik-boldir"
+    ]
+   },
+   {
+    "nom": "Oyoq kafti usti suyaklari",
+    "ids": [
+     "oshiq",
+     "tovon",
+     "qayiqsimon",
+     "kubsimon",
+     "ponasimon-medial",
+     "ponasimon-oraliq",
+     "ponasimon-lateral"
+    ]
+   },
+   {
+    "nom": "Oyoq kafti suyaklari",
+    "ids": [
+     "metatars-1",
+     "metatars-2",
+     "metatars-3",
+     "metatars-4",
+     "metatars-5"
+    ]
+   },
+   {
+    "nom": "Barmoq falangalari",
+    "ids": [
+     "falanga-1-prox",
+     "falanga-1-dist",
+     "falanga-2-prox",
+     "falanga-2-orta",
+     "falanga-2-dist",
+     "falanga-3-prox",
+     "falanga-3-orta",
+     "falanga-3-dist",
+     "falanga-4-prox",
+     "falanga-4-orta",
+     "falanga-4-dist",
+     "falanga-5-prox",
+     "falanga-5-orta",
+     "falanga-5-dist"
+    ]
+   }
+  ]
+ },
+ {
+  "ico": "💀",
+  "nom": "Kalla suyaklari",
+  "lat": "Cranium",
+  "qism": [
+   {
+    "nom": "Umumiy",
+    "ids": [
+     "kalla",
+     "yuz",
+     "orbita",
+     "burun"
+    ]
+   },
+   {
+    "nom": "Miya qismi suyaklari",
+    "ids": [
+     "peshona",
+     "tepa",
+     "ensa",
+     "chakka",
+     "ponasimon",
+     "galvirsimon"
+    ]
+   },
+   {
+    "nom": "Yuz qismi suyaklari",
+    "ids": [
+     "yuqori-jag",
+     "pastki-jag",
+     "yonoq",
+     "tanglay",
+     "burun-suyagi",
+     "koz-yosh",
+     "chiganoq",
+     "dimog",
+     "til-osti"
+    ]
+   },
+   {
+    "nom": "Eshitish suyakchalari",
+    "ids": [
+     "bolgacha",
+     "sandoncha",
+     "uzangi"
+    ]
+   }
+  ]
+ }
+];
+
 function barchaMavzular(){ return BOLIMLAR.flatMap(b=>b.mavzular.map(m=>({...m,bolim:b}))); }
 
 // Instagram videolari (video/<fayl>.mp4, vertikal 9:16). mavzu — data'dagi mavzu id si.

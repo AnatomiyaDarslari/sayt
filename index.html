@@ -88,6 +88,18 @@ svg.dim .bone:not(.on){opacity:.45}
 .tab.on{background:var(--text);color:#000;border-color:var(--text)}
 .toggle{color:var(--muted);font-size:14px;display:flex;gap:8px;align-items:center;cursor:pointer}
 .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grp{grid-column:1/-1;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:0 18px}
+.grp[open]{padding-bottom:18px}
+.grp summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 0}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary::after{content:'▾';margin-left:8px;color:var(--c);transition:.2s}
+.grp[open] summary::after{transform:rotate(180deg)}
+.grp .gi{font-size:26px}
+.grp summary b{display:block;font-size:19px}
+.grp summary i{font-family:var(--serif);color:var(--muted);font-size:14px}
+.grp .gn{margin-left:auto;font-size:13px;color:var(--c)}
+.grp h5{margin:16px 0 10px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.grp h5 span{color:var(--muted)}
 .ls{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--panel);text-decoration:none;transition:.2s}
 .ls:hover{border-color:var(--c);transform:translateY(-2px)}
 .ls.off{opacity:.55}
@@ -288,13 +300,19 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{cur=t.dataset.b;rend
 function render(){const q=$('#q').value.toLowerCase(),only=$('#onlyReady').checked;
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.b===cur));
  const list=ALL.filter(m=>(cur==='all'||m.bolim.id===cur)&&(!only||m.f||mavzuVideolari(m.id).length)&&(m.nom+' '+m.lat).toLowerCase().includes(q));
- $('#lessons').innerHTML=list.map(m=>{const ok=!!m.f, hasV=mavzuVideolari(m.id).length>0;
-  return `<a class="ls ${ok||hasV?'':'off'}" style="--c:${m.bolim.rang}" href="dars.html?id=${m.id}">
+ const card=m=>{const ok=!!m.f, nv=mavzuVideolari(m.id).length;
+  return `<a class="ls ${ok||nv?'':'off'}" style="--c:${m.bolim.rang}" href="dars.html?id=${m.id}">
    ${READ.includes(m.id)?'<span class="read">✓ o‘qildi</span>':''}
    <div class="top"><span><span class="dot"></span>${m.bolim.nom}</span></div>
    <h4>${m.nom}</h4><div class="lat">${m.lat}</div>
-   <div class="media"><span class="tag ${ok?'ok':''}">📖 Nazariya${ok?'':' · tez orada'}</span>${m.test?'<span class="tag ok">📝 Test</span>':''}<span class="tag">🖼️</span>${mavzuVideolari(m.id).length?`<span class="tag ok">🎬 ${mavzuVideolari(m.id).length} video</span>`:'<span class="tag">🎬</span>'}<span class="tag">🧊 3D</span></div></a>`}).join('')
-  ||'<p class="sub">Hech narsa topilmadi.</p>';}
+   <div class="media"><span class="tag ${ok?'ok':''}">📖 Nazariya${ok?'':' · tez orada'}</span>${m.test?'<span class="tag ok">📝 Test</span>':''}<span class="tag">🖼️</span>${nv?`<span class="tag ok">🎬 ${nv} video</span>`:'<span class="tag">🎬</span>'}<span class="tag">🧊 3D</span></div></a>`};
+ const byId=Object.fromEntries(list.map(m=>[m.id,m])), used=new Set(), out=[];
+ list.forEach(m=>{const g=GURUHLAR.find(g=>g.qism.some(s=>s.ids.includes(m.id)));
+  if(!g){out.push(card(m));return;} if(used.has(g.nom))return; used.add(g.nom);
+  const qs=g.qism.map(s=>({...s,ms:s.ids.filter(i=>byId[i]).map(i=>byId[i])})).filter(s=>s.ms.length), n=qs.reduce((t,s)=>t+s.ms.length,0);
+  out.push(`<details class="grp" style="--c:${m.bolim.rang}" ${q?'open':''}><summary><span class="gi">${g.ico}</span><span><b>${g.nom}</b><i>${g.lat}</i></span><span class="gn">${n} ta mavzu</span></summary>
+   ${qs.map(s=>`<h5>${s.nom} <span>· ${s.ms.length}</span></h5><div class="lessons">${s.ms.map(card).join('')}</div>`).join('')}</details>`);});
+ $('#lessons').innerHTML=out.join('')||'<p class="sub">Hech narsa topilmadi.</p>';}
 $('#q').oninput=render;$('#onlyReady').onchange=render;render();
 
 

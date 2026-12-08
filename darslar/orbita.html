@@ -1,151 +1,134 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ko'z kosasi – Orbita: devorlari, teshiklari, klinik ahamiyati</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Roboto, system-ui; background: #eef2f5; padding: 40px 20px; color: #1e2f3e; line-height: 1.6; }
-        .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 28px; padding: 45px 55px; box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-        h1 { font-size: 32px; color: #1f4e6e; border-left: 7px solid #1f4e6e; padding-left: 24px; margin-bottom: 20px; }
-        h2 { font-size: 26px; color: #1f6e8c; border-bottom: 2px solid #bdd4e2; margin-top: 40px; margin-bottom: 20px; padding-bottom: 8px; }
-        h3 { font-size: 20px; color: #2c6e5c; margin: 20px 0 10px; }
-        table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 14.5px; }
-        th, td { border: 1px solid #9cb7cf; padding: 10px 12px; vertical-align: top; background: #fff; }
-        th { background: #e3f0f9; font-weight: 700; color: #1a445b; text-align: center; }
-        .clinical-box { background: #fef5e8; border-radius: 20px; padding: 18px 25px; margin: 25px 0; border-left: 5px solid #d98c2b; }
-        .mnemonic { background: #eaf4e8; border-left: 6px solid #2e7d64; padding: 14px 22px; margin: 25px 0; border-radius: 16px; font-weight: 500; }
-        .img-note { background: #f2f7fd; border: 1px dashed #6d9ebf; border-radius: 18px; padding: 14px 20px; margin: 20px 0; font-family: monospace; font-size: 13.5px; }
-        .btn-pdf { background: #2c7da0; color: white; border: none; padding: 10px 26px; border-radius: 50px; cursor: pointer; font-size: 15px; margin-bottom: 25px; display: inline-block; }
-        @media print { body { background: white; } .btn-pdf { display: none; } }
-    </style>
-</head>
-<body>
-<div class="container">
-    <button class="btn-pdf" onclick="window.print();">📄 PDF chop etish</button>
-    <h1>👁️ KO‘Z KOSASI — ORBITA <br> DEVORLARI, TEShIKLARI VA KLINIK TAHLIL</h1>
-    <p>Ko‘z kosasi (orbita) piramidasimon bo‘shliq bo‘lib, to‘rtta devordan tashkil topgan: yuqori (paries superior), pastki (paries inferior), medial (paries medialis) va lateral (paries lateralis). Uning ichida ko‘z olmasi, nervlar, qon tomirlar va lakrimal tuzilmalar joylashgan. Orbita devorlari bir necha suyaklarning birikmasidan hosil bo‘ladi va bir qancha teshik, tirqish hamda kanallarga ega.</p>
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ko‘z kosasi — Orbita</title>
+<style>
+:root{--ink:#203345;--blue:#174e6f;--teal:#18736e;--line:#c9d8e2;--pale:#edf5f9;--gold:#fff4df}*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:var(--ink);font:16px/1.65 system-ui,"Segoe UI",Arial,sans-serif}.page{max-width:1180px;margin:24px auto;background:#fff;padding:36px 44px;border-radius:18px;box-shadow:0 8px 28px #17374a18}h1,h2,h3{color:var(--blue);line-height:1.3}h1{font-size:2rem;border-left:7px solid var(--teal);padding-left:16px}h2{margin-top:34px;border-bottom:2px solid var(--line);padding-bottom:8px}h3{margin-top:24px;color:var(--teal)}p{margin:10px 0 14px}table{border-collapse:collapse;width:100%;margin:14px 0 24px;font-size:.93rem}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:var(--pale);color:#153d57}tbody tr:nth-child(even){background:#fafcfd}.latin{font-weight:700;color:#124b69}.note,.tip,.case,.path{padding:13px 17px;margin:15px 0;border-radius:8px}.note{background:var(--gold);border-left:5px solid #d19529}.tip{background:#eaf6f2;border-left:5px solid #32917d}.case{background:#fff9ee;border-left:5px solid #d19529}.path{background:#f8fbfd;border:1px solid var(--line)}.route{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0}.route span{background:#eaf3f8;border:1px solid #bfd3df;border-radius:8px;padding:6px 9px;font-weight:650;color:#174e6f}.route b{color:#18736e}.small{font-size:.9rem;color:#526676}a{color:#12618e}@media print{body{background:#fff}.page{max-width:none;margin:0;padding:12mm;box-shadow:none}table{font-size:9.5pt;break-inside:auto}tr{break-inside:avoid}h2,h3{break-after:avoid}}@media(max-width:700px){.page{margin:0;padding:20px 15px;border-radius:0;overflow-x:auto}h1{font-size:1.55rem}table{font-size:.85rem}.route{gap:4px}}
+</style></head><body><main class="page">
+<h1>Ko‘z kosasi — <i>Orbita</i><br>chuqurlashtirilgan anatomik tavsif</h1>
+<p><i>Orbita</i> — ko‘z olmasi va unga xizmat qiluvchi mushaklar, nervlar, qon tomirlar, ko‘z yoshi apparati, yog‘ to‘qimasi hamda biriktiruvchi to‘qimalar joylashgan juft suyak bo‘shlig‘i. U oldinda keng asosli, orqada torayib orbital uchga boruvchi piramidasimon bo‘shliq. Har bir orbita yetti suyak qismlaridan hosil bo‘ladi; ko‘z kosasi bitta alohida suyak emas.</p>
+<div class="note"><b>Yo‘nalish:</b> <i>basis orbitae</i> — oldingi kirish; <i>apex orbitae</i> — orqa-medial uch. Orbita ko‘z olmasini himoya qiladi, harakatlantiruvchi va sezuvchi tuzilmalar uchun tayanch hamda yo‘llarni beradi; kalla ichi, burun yondosh bo‘shliqlari va yuz chuqurchalari bilan teshiklar orqali tutashadi.</div>
 
-    <!-- ===================== 1. DEVORLAR JADVALI ===================== -->
-    <h2>1. ORBITA DEVORLARI — TO‘LIQ JADVAL</h2>
-    <table>
-        <thead>
-            <tr><th>Devor (latincha)</th><th>Hosil qiluvchi suyaklar</th><th>Qo‘shni tuzilmalar / bo‘shliqlar</th><th>Funksiyasi</th><th>Klinik ahamiyati</th></tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Yuqori devor – Paries superior (tegmen orbitae)</strong></th>
-                <td>• Os frontale (pars orbitalis)<br>• Os sphenoidale (ala minor)</th>
-                <td>Yuqorisida: <strong>fossa cranii anterior</strong> (oldingi kalla chuqurchasi) va <strong>sinus frontalis</strong> (peshona bo'shlig'i)旧
-                <td>Ko‘z olmasini yuqoridan himoya qiladi, orbital yog‘ va yuqori qovoq mushaklari uchun tayanch旧
-                <td>Sinishda – CSF oqishi (likvoreya) burunga (lamina cribrosa bilan birga). Frontal sinusit – orbital selülit xavfi.旧
-            </tr>
-            <tr>
-                <td><strong>Pastki devor – Paries inferior (basis orbitae)</strong></th>
-                <td>• Maxilla (facies orbitalis)<br>• Os zygomaticum (facies orbitalis)<br>• Os palatinum (processus orbitalis)</th>
-                <td>Pastida: <strong>sinus maxillaris</strong> (yuqori jag‘ bo‘shlig‘i)旧
-                <td>Ko‘z olmasini pastdan himoya qiladi, pastki qovoq va pastki to‘g‘ri mushak (m. rectus inferior) tayanchi旧
-                <td><strong>Blow-out sinishi</strong> – orbitaning pastki devori sinishi (maxillaris), enophthalmos, diplopiya, n. infraorbitalis shikastlanishi.旧
-            </tr>
-            <tr>
-                <td><strong>Medial devor – Paries medialis</strong></th>
-                <td>• Os ethmoidale (lamina papyracea)<br>• Os lacrimale<br>• Maxilla (processus frontalis)<br>• Os sphenoidale (corpus)<br>• Os frontale</th>
-                <td>Medialda: <strong>cellulae ethmoidales</strong> (g‘alvirsimon suyak hujayralari) va burun bo‘shlig‘i旧
-                <td>Orbitani burun bo‘shlig‘idan ajratadi, ko‘z yoshi kanali tayanchi旧
-                <td><strong>Lamina papyracea</strong> juda yupqa – etmoiditda orbital selülit, yiringning orbitaga o‘tishi (pansinusit). Ko‘z yoshi kanali obstruksiyasi – dakriyosistit.旧
-            </tr>
-            <tr>
-                <td><strong>Lateral devor – Paries lateralis</strong></th>
-                <td>• Os zygomaticum (facies orbitalis)<br>• Os frontale (processus zygomaticus)<br>• Os sphenoidale (ala major)</th>
-                <td>Lateralda: <strong>fossa temporalis</strong> (chakka chuqurchasi) va <strong>fossa infratemporalis</strong> (chakka osti chuqurchasi)旧
-                <td>Eng qalin devor, ko‘z olmasini lateral himoya qiladi, lateral to‘g‘ri mushak (m. rectus lateralis) tayanchi旧
-                <td>Yonoq suyagi sinishida (tripod) lateral devor ishtirok etadi.旧
-            </tr>
-        </tbody>
-    </table>
+<h2>1. Orbita hosil bo‘lishida qatnashadigan yetti suyak</h2>
+<table><thead><tr><th>Lotincha nomi</th><th>O‘zbekcha nomi</th><th>Orbitadagi hissasi</th><th>Vazifasi va muhim belgisi</th></tr></thead><tbody>
+<tr><td class="latin">Os frontale</td><td>Peshona suyagi</td><td>Tomning oldingi-katta qismi va yuqori orbital chet.</td><td>Orbitani kalla oldingi chuqurchasidan ajratadi. <i>Fossa glandulae lacrimalis</i> ko‘z yoshi beziga, <i>fovea trochlearis</i> yuqori qiyshiq mushak g‘altagiga joy beradi.</td></tr>
+<tr><td class="latin">Os sphenoidale</td><td>Ponasimon suyak</td><td>Kichik qanoti tomning orqa qismini; katta qanoti yon devorning orqa qismini; tanasi orbital uchning orqa-medial qismini hosil qiladi.</td><td><i>Canalis opticus</i> va <i>fissura orbitalis superior</i> chegaralarida qatnashib, orbitani kalla bo‘shlig‘i bilan tutashtiradi.</td></tr>
+<tr><td class="latin">Os zygomaticum</td><td>Yonoq suyagi</td><td>Yon devorning oldingi qismi va tubning oldingi-lateral sohasi; lateral orbital chet.</td><td>Yuz skeletiga tayanch beradi; zygomatik nerv tarmoqlari o‘tadigan mayda kanalchalar mavjud.</td></tr>
+<tr><td class="latin">Maxilla</td><td>Yuqori jag‘ suyagi</td><td>Tubning katta qismi, medial devorning oldingi qismi va pastki-medial chet.</td><td><i>Sulcus et canalis infraorbitalis</i>ni tutadi; orbital tubi <i>sinus maxillaris</i>ning tomi bilan chegaradosh.</td></tr>
+<tr><td class="latin">Os ethmoidale</td><td>G‘alvirsimon suyak</td><td>Medial devorning katta qismi — <i>lamina orbitalis</i> yoki <i>lamina papyracea</i>.</td><td>Orbitani g‘alvirsimon havo katakchalaridan ajratadi; juda yupqa devor.</td></tr>
+<tr><td class="latin">Os lacrimale</td><td>Ko‘z yosh suyagi</td><td>Medial devorning oldingi qismi.</td><td>Yuqori jag‘ bilan birga ko‘z yoshi qopchasi chuqurchasi va burun-ko‘z yosh yo‘lining kirish qismini chegaralaydi.</td></tr>
+<tr><td class="latin">Os palatinum</td><td>Tanglay suyagi</td><td><i>Processus orbitalis</i> orqali tubning juda kichik orqa-medial qismi.</td><td>Orbital tub, qanot-tanglay chuqurchasi va yuqori jag‘ bo‘shlig‘i chegaralarining tutashuviga qatnashadi.</td></tr>
+</tbody></table>
 
-    <!-- ===================== 2. KANAL VA TIRQISHLAR ===================== -->
-    <h2>2. ORBITA TEShIKLARI, KANALLARI VA TIRQISHLARI</h2>
-    
-    <h3>2.1. Ko‘ruv kanali – Canalis opticus</h3>
-    <p>Orbitaning eng yuqori-medial qismida, ala minor ossis sphenoidalis ildizida joylashgan. Orqa tomondan kalla bo‘shlig‘ining o‘rta chuqurchasiga (fossa cranii media) ochiladi. Uzunligi ~5-9 mm.</p>
-    <table><thead><tr><th>Tuzilma</th><th>Ichidan o‘tadigan elementlar</th><th>Klinik ahamiyati</th></tr></thead>
-    <tbody><tr><td>Canalis opticus</td><td>N. opticus (II), a. ophthalmica</td><td>Trauma yoki o‘sma (meningioma, glioma) – ko‘rish yo‘qolishi, papilledema. Optik kanal dekompressiyasi – jarrohlik.</td></tr></tbody></table>
+<h2>2. Orbita asosiy belgilari</h2>
+<table><thead><tr><th>Lotincha tuzilma</th><th>O‘zbekcha nomi</th><th>Vazifasi yoki joylashuvi</th></tr></thead><tbody>
+<tr><td class="latin">Basis orbitae</td><td>Orbita asosi, oldingi kirish qismi</td><td>Oldinga qaragan to‘rtburchaksimon teshik; orbital chetlar bilan chegaralanadi.</td></tr>
+<tr><td class="latin">Apex orbitae</td><td>Orbital uch</td><td>Orqa-medial tor qism; ko‘ruv kanali va yuqori orbital yoriq shu sohaga ochiladi.</td></tr>
+<tr><td class="latin">Margo supraorbitalis</td><td>Yuqori orbital chet</td><td>Peshona suyagidan; supraorbital o‘yma yoki teshik shu yerda.</td></tr>
+<tr><td class="latin">Margo lateralis orbitae</td><td>Yon orbital chet</td><td>Peshona va yonoq suyaklarining o‘simtalari tutashadi.</td></tr>
+<tr><td class="latin">Margo infraorbitalis</td><td>Pastki orbital chet</td><td>Yuqori jag‘ va yonoq suyagi hosil qiladi; tubning oldingi chegarasi.</td></tr>
+<tr><td class="latin">Margo medialis orbitae</td><td>Medial orbital chet</td><td>Asosan peshona suyagi va yuqori jag‘ning peshona o‘simtasi bilan chegaralanadi.</td></tr>
+<tr><td class="latin">Periorbita</td><td>Orbita suyak usti pardasi</td><td>Suyak devorlarini qoplaydi va orbital yumshoq to‘qimalar uchun parda-tayanch bo‘ladi.</td></tr>
+<tr><td class="latin">Anulus tendineus communis</td><td>Umumiy pay halqasi (Zinn halqasi)</td><td>Orbital uchda to‘rtta to‘g‘ri ko‘z mushagining umumiy boshlanish joyi; ko‘ruv kanali va yuqori yoriqning markaziy qismini o‘rab turadi.</td></tr>
+</tbody></table>
 
-    <h3>2.2. Yuqori orbital tirqish – Fissura orbitalis superior</h3>
-    <p>Ala minor va ala major orasidagi tirqish, orbitani o‘rta kalla chuqurchasi bilan bog‘laydi.</p>
-    <tr><thead><tr><th>Tuzilma</th><th>Ichidan o‘tadigan elementlar</th><th>Klinik ahamiyati</th></tr></thead>
-    <tbody>
-        <tr><td>Fissura orbitalis superior</td><td>• N. oculomotorius (III)<br>• N. trochlearis (IV)<br>• N. abducens (VI)<br>• N. ophthalmicus (V1) – n. lacrimalis, frontalis, nasociliaris<br>• Vv. ophthalmicae superior et inferior</td>
-        <td><strong>Fissura orbitalis superior sindromi</strong> – oftalmoplegiya (III, IV, VI), yuqori qovoq tushishi (ptosis), ko‘z qorachig‘i kengayishi (midriaz), peshona sezuvchanligi yo‘qolishi (V1), orbitaning varikoz venasi.</td></tr>
-    </tbody></table>
+<h2>3. Orbita devorlari: suyaklari, tuzilmalari va vazifalari</h2>
+<h3>3.1. <i>Paries superior (tectum orbitae)</i> — yuqori devor, tom</h3>
+<p><b>Suyaklari:</b> oldinda peshona suyagining orbital plastinkasi (<i>pars orbitalis ossis frontalis</i>), orqada ponasimon suyakning kichik qanoti (<i>ala minor ossis sphenoidalis</i>). Tom orbitani kalla oldingi chuqurchasidan va peshona bo‘shlig‘i sohasidan ajratadi.</p>
+<p><b>Muhim belgilar:</b> oldingi-lateral qismda <i>fossa glandulae lacrimalis</i> — ko‘z yoshi bezi chuqurchasi; oldingi-medial qismda <i>fovea trochlearis</i> yoki <i>spina trochlearis</i> — yuqori qiyshiq mushak payi o‘tadigan g‘altakning birikish joyi. Orqa tomoni orbital uch va yuqori orbital yoriq bilan munosabatda.</p>
+<p><b>Vazifasi:</b> ko‘z olmasining ustini himoyalaydi, ko‘z yoshi beziga tayanch beradi va yuqori qiyshiq mushak payining yo‘nalishini belgilaydi.</p>
 
-    <h3>2.3. Pastki orbital tirqish – Fissura orbitalis inferior</h3>
-    <p>Orbita pastki devori bilan lateral devor orasida. Orqada fossa pterygopalatina va fossa infratemporalis bilan bog‘lanadi.</p>
-    <table><thead><tr><th>Tuzilma</th><th>Ichidan o‘tadigan elementlar</th><th>Klinik ahamiyati</th></tr></thead>
-    <tbody><tr><td>Fissura orbitalis inferior</td><td>• N. infraorbitalis (V2 tarmog‘i)<br>• A., v. infraorbitalis<br>• N. zygomaticus (V2) – n. zygomaticofacialis va zygomaticotemporalisga bo‘linadi<br>• Vv. ophthalmica inferior (qisman)</td><td>Infraorbital nerv blokadasi (yuz jarrohligi, tish chiqarish). Zygomatic nerv orqali lakrimal bezning parasimpatik innervatsiyasi.</td></tr></tbody></tr>
+<h3>3.2. <i>Paries lateralis</i> — yon devor</h3>
+<p><b>Suyaklari:</b> oldinda yonoq suyagining orbital yuzasi, orqada ponasimon suyakning katta qanoti (<i>ala major ossis sphenoidalis</i>). To‘rt devor orasida nisbatan qalin va mustahkam. Orbitani chakka chuqurchasidan, orqa qismida esa kalla o‘rta chuqurchasidan ajratadi.</p>
+<p><b>Muhim belgilar:</b> oldingi qismida yonoq-peshona chok sohasi; orqada yuqori orbital yoriq bilan chegaradosh. Yonoq suyagidagi <i>foramen zygomaticoorbitale</i> mayda kanalchalar orqali yuz va chakka tomonga chiqadigan nerv tarmoqlariga davom etadi. Lateral orbital do‘mboq (<i>tuberculum orbitale</i>) ayrim qovoq boylamlari uchun birikish nuqtasi.</p>
+<p><b>Vazifasi:</b> ko‘z kosasining yon tomonini himoyalaydi, lateral orbital chetni hosil qiladi hamda yumshoq to‘qimalarga tayanch beradi.</p>
 
-    <h3>2.4. G‘alvirsimon teshiklar – Foramina ethmoidalia anterius et posterius</h3>
-    <p>Medial devorda, fronto-ethmoidal sutura darajasida joylashgan. Oldingi teshik orbital chegara yaqinida, orqasi esa 12-15 mm orqada.</p>
-    <table><thead><tr><th>Tuzilma</th><th>Ichidan o‘tadigan elementlar</th><th>Klinik ahamiyati</th></tr></thead>
-    <tbody>
-        <tr><td>Foramen ethmoidale anterius</td><td>N. ethmoidalis anterior (V1), a. ethmoidalis anterior, v. ethmoidalis anterior</td><td>Anterior etmoid nerv – burun uchi va o‘rta chig‘anoq innervatsiyasi. Etnoidal arteriya – epistaksis manbai.</td></tr>
-        <tr><td>Foramen ethmoidale posterius</td><td>N. ethmoidalis posterior, a. ethmoidalis posterior</td><td>Orqa etmoid hujayralar va sfenoid sinus innervatsiyasi. Endoskopik sinus jarrohligida orientir.</td></tr>
-    </tbody></table>
+<h3>3.3. <i>Paries inferior (fundus orbitae)</i> — pastki devor, tub</h3>
+<p><b>Suyaklari:</b> asosan yuqori jag‘ning orbital yuzasi; oldingi-lateralda yonoq suyagi; juda kichik orqa-medial qismda tanglay suyagining orbital o‘simtasi. Tub yuqori jag‘ bo‘shlig‘ining (<i>sinus maxillaris</i>) tomini hosil qiladi va undan yupqa suyak bilan ajraladi.</p>
+<p><b>Muhim belgilar:</b> orqa tomondan <i>sulcus infraorbitalis</i> boshlanib oldinga <i>canalis infraorbitalis</i>ga, so‘ng <i>foramen infraorbitale</i>ga davom etadi. Yon devor bilan tub orasida <i>fissura orbitalis inferior</i> joylashadi.</p>
+<p><b>Vazifasi:</b> ko‘z olmasining tubiga tayanch bo‘ladi, infraorbital nerv-tomirlar uchun yo‘l hosil qiladi va orbitani yuqori jag‘ bo‘shlig‘idan ajratadi.</p>
 
-    <!-- ===================== 3. QO‘SHIMCHA TUZILMALAR ===================== -->
-    <h2>3. QO‘SHIMCHA TUZILMALAR (LAKRIMAL VA TROXLEAR)</h2>
-    <table>
-        <thead><tr><th>Tuzilma</th><th>Joylashuvi</th><th>Vazifasi</th><th>Klinik ahamiyati</th></tr></thead>
-        <tbody>
-            <tr><td>Spina trochlearis</td><td>Yuqori va medial devor chegarasida, os frontale da</td><td>M. obliquus superior g‘altagi (trochlea) birikadi – ko‘zni pastga va lateralga burish</td><td>Shikastlanishda – yuqori oblik mushak falaji – diplopiya</td></tr>
-            <tr><td>Fossa glandulae lacrimalis</td><td>Yuqori-lateral burchak (os frontale, processus zygomaticus)</td><td>Ko‘z yoshi bezi (glandula lacrimalis) joyi</td><td>Kseroftalmiya (quruq ko‘z), lakrimal bez o‘smalari (pleomorf adenoma)</td></tr>
-            <tr><td>Fossa sacci lacrimalis</td><td>Medial devor oldingi qismida (os lacrimale va maxilla processus frontalis)</td><td>Sulcus lacrimalis maxillae + sulcus lacrimalis ossis lacrimalis – ko‘z yoshi xaltachasi (saccus lacrimalis) joyi</td><td>Dakriyosistit (xaltacha yallig‘lanishi), DCR (dacryocystorhinostomy) – burun bo‘shlig‘iga sun’iy yo‘l</td></tr>
-            <tr><td>Canalis nasolacrimalis</td><td>Fossa sacci lacrimalisdan pastki burun yo‘liga (meatus nasi inferior)</td><td>Ko‘z yoshini burun bo‘shlig‘iga o‘tkazadi</td><td>Obstruksiya – epifora (yosh oqishi), konjenital dacryostenoz</td></tr>
-        </tbody>
-    </table>
+<h3>3.4. <i>Paries medialis</i> — ichki devor</h3>
+<p><b>Suyaklari:</b> oldindan orqaga: yuqori jag‘ning peshona o‘simtasi, ko‘z yosh suyagi, g‘alvirsimon suyakning orbital plastinkasi (<i>lamina papyracea</i>) va ponasimon suyak tanasining bir qismi. Bu devor orbitani burun bo‘shlig‘i va g‘alvirsimon havo katakchalaridan ajratadi.</p>
+<p><b>Muhim belgilar:</b> <i>crista lacrimalis anterior</i> (yuqori jag‘) va <i>crista lacrimalis posterior</i> (ko‘z yosh suyagi) orasida <i>fossa sacci lacrimalis</i> joylashadi; u <i>canalis nasolacrimalis</i>ga davom etadi. Yuqori-medial chokda oldingi va orqa g‘alvirsimon teshiklar bo‘ladi.</p>
+<p><b>Vazifasi:</b> orbitaning ichki chegarasini hosil qiladi va ko‘z yoshi qopchasi hamda yo‘lini joylashtiradi. <i>Lamina papyracea</i> juda yupqa bo‘lgani uchun g‘alvirsimon sinus bilan orbitaning klinik aloqasida muhim.</p>
 
-    <!-- ===================== 4. KLINIK KORRELYATSIYALAR ===================== -->
-    <div class="clinical-box">
-        <h3 style="margin-top:0; color:#c96c1a;">🩺 KLINIK AHAMIYAT – ORBITA SINFISHLARI VA SINDROMLARI</h3>
-        <ul>
-            <li><strong>Blow-out sinish (pastki devor):</strong> Orbita ichki bosimi oshganda (masalan, musht urishi) pastki devor (maxilla) sinadi – enophthalmos, diplopiya (pastki to‘g‘ri mushak siqilishi), infraorbital nerv shikastlanishi – yonoq va yuqori lab uyqusizligi.</li>
-            <li><strong>Medial devor sinishi (lamina papyracea):</strong> Etmoidit, orbital selülit, oftalmoplegiya. Burundan orbitaga yiring o‘tishi – ko‘z harakatining cheklanishi.</li>
-            <li><strong>Yuqori devor sinishi (frontale):</strong> CSF rinosiyasi, anosmiya, meningit xavfi (lamina cribrosa bilan birga). Frontal sinus mucosel – ko‘zni pastga va lateralga siqishi.</li>
-            <li><strong>Fissura orbitalis superior sindromi (Rochon-Duvigneaud sindromi):</strong> III, IV, VI va V1 (oftalmik) nervlar shikastlanishi – oftalmoplegiya, ptosis, midriaz, peshona sezuvchanligi yo‘qolishi, orbitada vena bosimi oshishi – ekzoftalm.</li>
-            <li><strong>Orbital selülit / flegmona:</strong> Sinusit (etmoid, frontal) asorati. Ko‘z qizarishi, shish, diplopiya, isitma. Jarrohlik dekompressiyasi kerak bo‘lishi mumkin.</li>
-            <li><strong>Traumatik optik nevropatiya:</strong> Canalis opticus sinishi – n. opticus shikastlanishi – tezkor ko‘rish yo‘qolishi. Steroid yoki optik kanal dekompressiyasi.</li>
-        </ul>
-    </div>
+<h2>4. Orbital teshik, yoriq va kanallar</h2>
+<table><thead><tr><th>Lotincha nomi</th><th>O‘zbekcha nomi</th><th>Tutashadigan sohalar</th><th>Ichidan o‘tadigan tuzilmalar</th><th>Vazifasi / eslatma</th></tr></thead><tbody>
+<tr><td class="latin">Canalis opticus</td><td>Ko‘ruv nervi kanali</td><td>O‘rta kalla chuqurchasi ↔ orbital uch</td><td><i>N. opticus (II)</i>, <i>a. ophthalmica</i>, simpatik tolalar</td><td>Ko‘ruv nervi va ko‘z arteriyasini orbitaga olib kiradi; ponasimon suyak tanasi va kichik qanoti oralig‘ida.</td></tr>
+<tr><td class="latin">Fissura orbitalis superior</td><td>Yuqori orbital yoriq</td><td>Kavernoz sinus / o‘rta kalla chuqurchasi ↔ orbita</td><td><i>N. oculomotorius (III)</i>, <i>n. trochlearis (IV)</i>, <i>n. abducens (VI)</i>, <i>n. ophthalmicus (V1)</i>ning <i>n. lacrimalis, n. frontalis, n. nasociliaris</i> tarmoqlari; yuqori ko‘z venasi</td><td>Ko‘z harakat nervlari va V1 sezgi tarmoqlarining asosiy kirish yo‘li. Nervlarning bir qismi pay halqasi ichidan, bir qismi tashqarisidan o‘tadi.</td></tr>
+<tr><td class="latin">Fissura orbitalis inferior</td><td>Pastki orbital yoriq</td><td>Orbita ↔ qanot-tanglay va chakkaosti chuqurchalari</td><td><i>N. infraorbitalis</i>, <i>n. zygomaticus</i> (V2 tarmoqlari), infraorbital tomirlar, pastki ko‘z venasining o‘zgaruvchan tarmoqlari</td><td>Yuzning o‘rta qismiga boruvchi nerv-tomir yo‘li; infraorbital nerv tubdagi egat va kanalga davom etadi.</td></tr>
+<tr><td class="latin">Incisura / foramen supraorbitale</td><td>Yuqori orbital o‘yma / teshik</td><td>Orbita → peshona va bosh terisi</td><td><i>N. supraorbitalis</i>, supraorbital arteriya va vena</td><td>Peshona va boshning oldingi qismiga sezgi hamda qon tomir yo‘lini beradi.</td></tr>
+<tr><td class="latin">Foramen ethmoidale anterius et posterius</td><td>Oldingi va orqa g‘alvirsimon teshiklar</td><td>Orbita ↔ g‘alvirsimon katakchalar / kalla oldingi chuqurchasi</td><td>Mos ravishda oldingi va orqa g‘alvirsimon nervlar, arteriyalar va venalar</td><td>Burun bo‘shlig‘i va g‘alvirsimon katakchalar bilan nerv-tomir aloqasini o‘tkazadi.</td></tr>
+<tr><td class="latin">Sulcus et canalis infraorbitalis; foramen infraorbitale</td><td>Ko‘z kosasi osti egati, kanali va teshigi</td><td>Pastki orbital yoriq → tub bo‘ylab oldinga → yuzga</td><td><i>N. infraorbitalis</i>, arteriya va vena</td><td>Yonoq, yuqori lab, pastki qovoq va yuqori jag‘ tishlari atrofidan sezgi olib keluvchi tarmoqlarni yuzga chiqaradi.</td></tr>
+<tr><td class="latin">Canalis nasolacrimalis</td><td>Burun-ko‘z yosh kanali</td><td><i>Saccus lacrimalis</i> → burunning pastki yo‘li</td><td><i>Ductus nasolacrimalis</i></td><td>Ko‘z yoshini burun bo‘shlig‘iga oqizadi; yuqori jag‘ va ko‘z yosh suyagi chegarasida.</td></tr>
+<tr><td class="latin">Foramen zygomaticoorbitale et canales zygomatici</td><td>Yonoq suyagining orbital teshigi va kanalchalari</td><td>Orbita → yonoq yuzi / chakka sohasi</td><td><i>N. zygomaticofacialis</i> va <i>n. zygomaticotemporalis</i> tarmoqlari</td><td>V2 nervining yonoq va chakka terisiga boruvchi sezgi tarmoqlarini o‘tkazadi.</td></tr>
+</tbody></table>
+<div class="note"><b>Umumiy pay halqasi — <i>anulus tendineus communis</i> (Zinn halqasi):</b> orbital uchda joylashib, to‘rtta to‘g‘ri mushakning boshlanishiga tayanch bo‘ladi. Yuqori orbital yoriqdan o‘tuvchi nervlarni halqa ichidan va tashqarisidan o‘tuvchi guruhlarga ajratib yodlash mumkin.</div>
 
-    <!-- ===================== 5. MNEMONIKA ===================== -->
-    <div class="mnemonic">
-        🧠 <strong>MNEMONIKA – ORBITA DEVORLARI VA TEShIKLARI</strong><br>
-        • <strong>4 devor: YUM – PL</strong> (Yuqori, pastki, medial, lateral).<br>
-        • <strong>Yuqori:</strong> frontal + ala minor → <strong>"Front + Minor"</strong><br>
-        • <strong>Pastki:</strong> maxilla + zygomatic + palatinum → <strong>"MZP"</strong><br>
-        • <strong>Medial:</strong> "LAMEN" – Lacrimale, Alveolus? Eslatma: lamina papyracea, maxilla, ethmoid, lacrimale, frontale, sphenoidale.<br>
-        • <strong>Lateral:</strong> "ZFS" – Zygomatic, Frontale, Sphenoidale (ala major).<br>
-        • <strong>Fissura orbitalis superior – 3,4,6, V1, venalar</strong> (3 oculomotor, 4 trochlear, 6 abducens, V1 oftalmik).<br>
-        • <strong>Fissura orbitalis inferior – V2, infraorbital, zigomatik</strong>.<br>
-        • <strong>Ko‘ruv kanali – 2 (II nerv) + oftalmik arteriya</strong>.
-    </div>
+<h2>5. Orbita ichidagi asosiy tuzilmalar</h2>
+<table><thead><tr><th>Lotincha nomi</th><th>O‘zbekcha nomi</th><th>Vazifasi / innervatsiyasi</th></tr></thead><tbody>
+<tr><td class="latin">Bulbus oculi</td><td>Ko‘z olmasi</td><td>Yorug‘likni qabul qilib, to‘r pardada nerv signallariga aylantiradi.</td></tr>
+<tr><td class="latin">Mm. recti superior, inferior, medialis et lateralis</td><td>Yuqori, pastki, medial va lateral to‘g‘ri mushaklar</td><td>Ko‘z olmasini yuqoriga-pastga, ichkariga-tashqariga harakatlantiradi. III nerv innervatsiyasi, lateral to‘g‘ri mushakdan tashqari; <i>m. rectus lateralis</i>ni VI nerv innervatsiya qiladi.</td></tr>
+<tr><td class="latin">M. obliquus superior et inferior</td><td>Yuqori va pastki qiyshiq mushaklar</td><td>Ko‘z olmasining vertikal va burilish harakatlarida qatnashadi. Yuqori qiyshiqni IV nerv, pastki qiyshiqni III nerv innervatsiya qiladi.</td></tr>
+<tr><td class="latin">M. levator palpebrae superioris</td><td>Yuqori qovoqni ko‘taruvchi mushak</td><td>Yuqori qovoqni ko‘taradi; asosiy innervatsiyasi III nerv.</td></tr>
+<tr><td class="latin">N. opticus (II)</td><td>Ko‘ruv nervi</td><td>To‘r pardadan ko‘rish axborotini miyaga olib boradi.</td></tr>
+<tr><td class="latin">Nn. III, IV, VI</td><td>Ko‘zni harakatlantiruvchi nervlar</td><td>Ko‘z tashqi mushaklarini va qovoq ko‘tarilishini boshqaradi; III nerv qorachiq torayishi va akkomodatsiyaga ham parasimpatik tolalar beradi.</td></tr>
+<tr><td class="latin">N. ophthalmicus (V1), n. maxillaris (V2) tarmoqlari</td><td>Uch shoxli nervning ko‘z va yuqori jag‘ tarmoqlari</td><td>Ko‘z, qovoq, peshona va yuzning o‘rta qismidan sezgi olib boradi.</td></tr>
+<tr><td class="latin">A. ophthalmica; vv. ophthalmicae</td><td>Ko‘z arteriyasi va venalari</td><td>Orbital tuzilmalarni qon bilan ta’minlaydi va venoz qon oqimiga qatnashadi.</td></tr>
+<tr><td class="latin">Glandula lacrimalis</td><td>Ko‘z yoshi bezi</td><td>Ko‘z yoshini ishlab chiqaradi; orbitaning yuqori-lateral qismidagi chuqurchada joylashadi.</td></tr>
+<tr><td class="latin">Corpus adiposum orbitae; periorbita</td><td>Orbital yog‘ tanasi; suyak usti pardasi</td><td>Yog‘ ko‘z olmasiga yumshoq tayanch beradi va harakatini yengillashtiradi; periorbita suyak devorlarini qoplaydi.</td></tr>
+<tr><td class="latin">Ganglion ciliare</td><td>Kiprikli tugun</td><td>Qorachiqni toraytiruvchi va akkomodatsiya mushagiga boruvchi parasimpatik tolalar almashinuvida qatnashadi.</td></tr>
+</tbody></table>
 
-    <!-- ===================== 6. RASMLAR UCHUN KALIT ===================== -->
-    <h2>RASMLAR UCHUN KALIT (TAVSIFIY)</h2>
-    <div class="img-note">
-        <strong>📷 1-rasm. Orbita – old ko‘rinish (suyak devorlari)</strong><br>
-        <em>Kalit:</em> 1 – paries superior (os frontale, ala minor), 2 – paries inferior (maxilla, zygomaticum, palatinum), 3 – paries medialis (lamina papyracea ethmoidalis, lacrimale), 4 – paries lateralis (zygomaticum, ala major), 5 – fissura orbitalis superior, 6 – fissura orbitalis inferior, 7 – canalis opticus, 8 – foramen ethmoidale anterius, 9 – foramen ethmoidale posterius, 10 – fossa glandulae lacrimalis, 11 – fossa sacci lacrimalis, 12 – spina trochlearis.
-    </div>
-    <div class="img-note">
-        <strong>📷 2-rasm. Orbita – sagittal kesma (yon tomondan)</strong><br>
-        <em>Kalit:</em> 1 – sinus frontalis (yuqorida), 2 – sinus maxillaris (pastda), 3 – canalis nasolacrimalis, 4 – meatus nasi inferior, 5 – canalis opticus, 6 – fissura orbitalis superior, 7 – n. opticus.
-    </div>
+<h2>6. Asosiy yo‘nalishlar — sxematik xarita</h2>
+<div class="path"><b>Ko‘ruv nervi va arteriya:</b><div class="route"><span>O‘rta kalla chuqurchasi</span><b>→</b><span><i>Canalis opticus</i></span><b>→</b><span>orbita: II nerv + <i>a. ophthalmica</i></span></div></div>
+<div class="path"><b>Ko‘z harakati nervlari va V1:</b><div class="route"><span>Kavernoz sinus sohasi</span><b>→</b><span><i>Fissura orbitalis superior</i></span><b>→</b><span>III, IV, VI + V1 tarmoqlari</span></div></div>
+<div class="path"><b>Infraorbital nerv:</b><div class="route"><span><i>Fissura orbitalis inferior</i></span><b>→</b><span><i>Sulcus infraorbitalis</i></span><b>→</b><span><i>Canalis infraorbitalis</i></span><b>→</b><span><i>Foramen infraorbitale</i></span></div></div>
+<div class="path"><b>Ko‘z yoshining oqishi:</b><div class="route"><span>Ko‘z yuzasi</span><b>→</b><span>medial burchak</span><b>→</b><span><i>Saccus lacrimalis</i></span><b>→</b><span><i>Canalis nasolacrimalis</i></span><b>→</b><span>burunning pastki yo‘li</span></div></div>
 
-    <!-- ===================== 7. XULOSA ===================== -->
-    <h2>XULOSA</h2>
-    <p>Ko‘z kosasi (orbita) to‘rtta devordan iborat murakkab suyak tuzilmadir. Yuqori devor (peshona suyagi va ponasimon suyakning kichik qanoti) miya bo‘shlig‘i bilan, pastki devor (maxilla, yonoq, tanglay) yuqori jag‘ sinusi bilan, medial devor (g‘alvirsimon suyakning lamina papyracea, ko‘z yoshi suyagi va boshqalar) etmoid hujayralar va burun bo‘shlig‘i bilan, lateral devor (yonoq va katta qanot) esa chakka va chakka osti chuqurchalari bilan chegaradosh. Orbita orqali ko‘ruv nervi (canalis opticus), ko‘z harakat nervlari (III, IV, VI) va oftalmik nerv (V1) (fissura orbitalis superior), infraorbital va zigomatik nervlar (fissura orbitalis inferior) o‘tadi. Klinik jihatdan blow-out sinish, fissura superior sindromi, orbital selülit, dakriyosistit va traumatik optik nevropatiya eng muhim patologiyalardir. Ushbu tahlil oftalmologiya, neyrojarrohlik, otorinolaringologiya va maxillofasial jarrohlik uchun asosiy manba hisoblanadi.</p>
-</div>
-</body>
-</html>
+<h2>7. Klinik-anatomik vaziyatlar</h2>
+<div class="case"><b>1. Orbital tubning “blow-out” sinishi.</b> Orbita tubining yupqa qismi yuqori jag‘ bo‘shlig‘i bilan chegaradosh. Sinishda orbital yog‘ yoki pastki to‘g‘ri mushak sohasi siljishi yoki siqilishi mumkin. Infraorbital nerv ta’sirlansa yonoq, yuqori lab yoki pastki qovoq sezgisida o‘zgarish; mushak harakati cheklansa ikki ko‘rish yuz berishi mumkin.</div>
+<div class="case"><b>2. G‘alvirsimon sinusdan orbitaga yallig‘lanish tarqalishi.</b> <i>Lamina papyracea</i> juda yupqa medial devor bo‘lib, uning ortida g‘alvirsimon havo katakchalari joylashadi. Shu yaqinlik ayrim sinus infeksiyalarining orbital to‘qimalarga tarqalish yo‘lini tushuntiradi.</div>
+<div class="case"><b>3. Orbital uch sohasi.</b> <i>Apex orbitae</i>da ko‘ruv kanali va yuqori orbital yoriq yaqin turadi. Bu sohadagi jarayon II, III, IV, VI nervlar yoki V1 tarmoqlariga ta’sir etsa, ko‘rish, ko‘z harakati yoki peshona-ko‘z sohasi sezgisi o‘zgarishi mumkin.</div>
+<div class="case"><b>4. Burun-ko‘z yosh kanali torayishi.</b> Ko‘z yoshi qopchasi <i>fossa sacci lacrimalis</i>da joylashadi, uning yo‘li <i>canalis nasolacrimalis</i> orqali burunning pastki yo‘liga ochiladi. Yo‘l torayishi ko‘z yoshining ko‘z yuzasida to‘planishi bilan bog‘liq bo‘lishi mumkin.</div>
+<p class="small"><b>O‘quv eslatmasi:</b> vaziyatlar anatomik tuzilma va mumkin bo‘lgan klinik belgilar bog‘liqligini tushuntiradi; tashxis yoki davolash ko‘rsatmasi emas.</p>
+
+<h2>8. Yodlash va taqqoslash</h2>
+<h3>8.1. Orbita devorlarini tez eslab qolish</h3>
+<table><thead><tr><th>Devor</th><th>Hosil qiluvchi suyaklar</th><th>Qo‘shni soha</th><th>Kalit belgi</th></tr></thead><tbody>
+<tr><td class="latin">Paries superior</td><td><i>Os frontale</i> + <i>ala minor ossis sphenoidalis</i></td><td>Oldingi kalla chuqurchasi, peshona bo‘shlig‘i</td><td>Ko‘z yoshi bezi chuqurchasi va g‘altak chuqurchasi</td></tr>
+<tr><td class="latin">Paries lateralis</td><td><i>Os zygomaticum</i> + <i>ala major ossis sphenoidalis</i></td><td>Chakka chuqurchasi, kalla o‘rta chuqurchasi</td><td>Nisbatan mustahkam devor</td></tr>
+<tr><td class="latin">Paries inferior</td><td><i>Maxilla</i> + <i>os zygomaticum</i> + oz miqdor <i>os palatinum</i></td><td><i>Sinus maxillaris</i></td><td>Infraorbital egat-kanal-teshik</td></tr>
+<tr><td class="latin">Paries medialis</td><td><i>Maxilla</i> + <i>os lacrimale</i> + <i>os ethmoidale</i> + <i>corpus ossis sphenoidalis</i></td><td>Burun bo‘shlig‘i, g‘alvirsimon katakchalar</td><td>Yupqa <i>lamina papyracea</i>, ko‘z yoshi chuqurchasi</td></tr>
+</tbody></table>
+<h3>8.2. Teshiklarni tarkibiga qarab ajratish</h3>
+<table><thead><tr><th>Yo‘l</th><th>Asosiy tarkib</th><th>Yodlash kaliti</th></tr></thead><tbody>
+<tr><td class="latin">Canalis opticus</td><td>II nerv + ko‘z arteriyasi</td><td>“Ko‘rish va qon”</td></tr>
+<tr><td class="latin">Fissura orbitalis superior</td><td>III, IV, VI + V1 + yuqori ko‘z venasi</td><td>“Ko‘z harakati va yuqori yuz sezgisi”</td></tr>
+<tr><td class="latin">Fissura orbitalis inferior</td><td>V2 tarmoqlari + infraorbital tomirlar</td><td>“Yuzning o‘rta qismiga yo‘l”</td></tr>
+<tr><td class="latin">Foramina ethmoidalia</td><td>G‘alvirsimon nerv va tomirlar</td><td>“Orbita ↔ burun/g‘alvirsimon katakchalar”</td></tr>
+<tr><td class="latin">Canalis nasolacrimalis</td><td>Ko‘z yoshi yo‘li</td><td>“Ko‘z yoshi → burunning pastki yo‘li”</td></tr>
+<tr><td class="latin">Canalis infraorbitalis</td><td>Infraorbital nerv va tomirlar</td><td>“Yoriq → egat → kanal → yuz teshigi”</td></tr>
+</tbody></table>
+<div class="tip"><b>Eng muhim farqlar:</b> <i>canalis opticus</i> — II nerv va ko‘z arteriyasi; <i>fissura orbitalis superior</i> — III, IV, VI va V1 tarmoqlari; <i>fissura orbitalis inferior</i> — asosan V2 tarmoqlari. Infraorbital nerv pastki yoriqdan boshlanib, egat va kanal orqali yuzga chiqadi.</div>
+
+<h2>9. Manbalar</h2>
+<p class="small">Lotincha terminlar, suyak devorlari, teshiklar, kanallar va klinik-anatomik aloqalar atlaslar, darsliklar hamda ilmiy manbalar asosida jamlandi. Ayrim teshiklardan o‘tuvchi venalar va mayda tarmoqlarning yo‘nalishi individual farq qilishi mumkin.</p>
+<ol>
+<li>Gray’s Anatomy: The Anatomical Basis of Clinical Practice. 42nd edition. Orbit, orbit bones and eye.</li>
+<li>Moore, Dalley, Agur. Clinically Oriented Anatomy. Head; orbit and eye.</li>
+<li>Gilroy et al. Atlas of Anatomy. Head and neck; orbit.</li>
+<li>Netter. Atlas of Human Anatomy. Head and neck plates.</li>
+<li>Memorix Anatomy. Head and neck; orbit and eye.</li>
+<li>Ahmedov N.K. Odam anatomiyasi. Bosh-yuz suyaklari va ko‘rish a’zosi bo‘limlari.</li>
+<li>Bahodirov F.N. Odam anatomiyasi. Bosh suyaklari va ko‘z kosasi bo‘limlari.</li>
+<li>Sagatov T.A. Odam anatomiyasi. Kalla suyaklari va sezgi a’zolari bo‘limlari.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK539843/" target="_blank" rel="noopener">NCBI Bookshelf — Anatomy, Head and Neck: Orbit.</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK531490/" target="_blank" rel="noopener">NCBI Bookshelf — Anatomy, Head and Neck: Orbit Bones.</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7561454/" target="_blank" rel="noopener">Anatomy of the Orbit. PMC.</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK534825/" target="_blank" rel="noopener">NCBI Bookshelf — Orbital Floor Fracture.</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK507901/" target="_blank" rel="noopener">NCBI Bookshelf — Orbital Cellulitis.</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7847102/" target="_blank" rel="noopener">Orbital Apex Syndrome: A Clinico-anatomical Diagnosis. PMC.</a></li>
+</ol>
+<footer class="small">O‘quv maqsadida tayyorlandi. Lotincha atamalar, o‘zbekcha nomlar va vazifalar yonma-yon berildi.</footer>
+</main></body></html>

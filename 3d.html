@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D atlas — anatomiyadarslari.uz</title>
+<meta name="claude:search" content="Uzbek-language interactive 3D anatomy atlas. Rotate a full human skeleton, click any bone to see its Uzbek and Latin name, filter by region and explode the parts. A second mode flexes the elbow and shows arm muscles bulging and reddening with a live muscle-effort chart. Dark theme with bone-white models.">
+<meta name="description" content="Interaktiv 3D anatomiya atlasi: skelet suyaklari va qo‘l mushaklari, o‘zbek tilida.">
+<link rel="stylesheet" href="style.css">
+<style>
+body{overflow:hidden}
+body.embed header,body.embed .modes{display:none}
+.app{display:grid;grid-template-columns:290px 1fr 330px;height:calc(100vh - 63px)}
+body.embed .app{height:100vh}
+.side{border-right:1px solid var(--line);background:rgba(16,19,24,.72);display:flex;flex-direction:column;min-height:0}
+.side.r{border-right:0;border-left:1px solid var(--line);overflow:auto;padding:20px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:14px 14px 0}
+.mode{flex:1;padding:9px 4px;white-space:nowrap;font-size:13px !important;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:14px;font-weight:600}
+.mode.on{border-color:var(--hi);color:var(--text);background:var(--panel2)}
+.srch{margin:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:14px}
+.list{overflow:auto;padding:0 8px 14px;flex:1}
+.list h5{margin:14px 8px 6px;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;cursor:pointer}
+.list h5 span{color:var(--hi);text-transform:none;letter-spacing:0}
+.it{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:9px;font-size:13.5px;cursor:pointer;color:var(--text)}
+.it small{color:var(--muted);white-space:nowrap}
+.it:hover{background:var(--panel)}
+.it.on{background:var(--panel2);color:var(--hi);box-shadow:inset 2px 0 var(--hi)}
+.it .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:5px}
+.view{position:relative;min-width:0;background:radial-gradient(circle at 50% 40%,#1a2029,#07080b 75%)}
+.view canvas{display:block;width:100%;height:100%;touch-action:none}
+.tip{position:absolute;pointer-events:none;padding:5px 10px;border-radius:8px;background:rgba(16,19,24,.92);border:1px solid var(--line);font-size:12.5px;display:none;white-space:nowrap}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px}
+.tools{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 28px)}
+.tb{padding:7px 12px;border-radius:20px;border:1px solid var(--line);background:rgba(16,19,24,.85);color:var(--text);font-size:12.5px;cursor:pointer}
+.tb.on,.tb:hover{border-color:var(--hi);color:var(--hi)}
+.ctrl{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:16px;background:rgba(16,19,24,.88);border:1px solid var(--line);font-size:13px}
+.ctrl label{display:flex;align-items:center;gap:10px;flex:1;min-width:200px;color:var(--muted)}
+.ctrl input[type=range]{flex:1;accent-color:var(--hi)}
+.ctrl b{color:var(--text);min-width:46px;display:inline-block;text-align:right}
+.lic{position:absolute;right:14px;bottom:86px;font-size:11px;color:var(--muted);max-width:260px;text-align:right}
+.lic a{color:var(--muted)}
+.info .num{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.info h3{font-family:var(--serif);font-size:28px;line-height:1.15;margin:6px 0 2px}
+.info .lat{color:var(--hi);font-family:var(--serif);font-style:italic;font-size:17px;margin-bottom:14px}
+.info p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.info .acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.info .btn{padding:8px 14px;font-size:13.5px}
+.empty{color:var(--muted);font-size:14px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:13.5px;margin:0 0 16px}
+.kv span{color:var(--muted)}
+.chart{position:relative;margin:6px 0 4px}
+.chart canvas{width:100%;height:210px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--text);margin:8px 0 14px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.bars{display:grid;gap:10px;margin-bottom:16px}
+.bar2{font-size:13px}
+.bar2 .t{display:flex;justify-content:space-between;margin-bottom:4px}
+.bar2 .t span{color:var(--muted)}
+.bar2 .tr{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar2 .tr i{display:block;height:100%;border-radius:4px;transition:width .1s}
+.note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.ctip{position:absolute;pointer-events:none;background:rgba(16,19,24,.95);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;display:none;white-space:nowrap}
+body.embed .app{grid-template-columns:1fr 270px}
+body.embed .app>.side:first-child{display:none}
+@media(max-width:1000px){
+ body{overflow:auto}
+ .app{grid-template-columns:1fr;height:auto}
+ .view{height:68vh;order:1}
+ .side{order:2;max-height:50vh;border-right:0;border-top:1px solid var(--line)}
+ .side.r{order:3;max-height:none;border-left:0}
+ .lic{display:none}
+}
+@media(min-width:641px){body.embed{overflow:hidden} body.embed .app{grid-template-columns:1fr 270px;height:100vh} body.embed .view{height:auto;order:0} body.embed .side.r{order:0;border-left:1px solid var(--line);border-top:0;max-height:none}}
+@media(max-width:640px){body.embed .app{grid-template-columns:1fr} body.embed .view{height:62vh}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="index.html"><span class="mark">✦</span>anatomiyadarslari<small>.uz</small></a>
+  <nav><a href="index.html#tizimlar">Bo‘limlar</a><a href="index.html#kurs">Darslar</a><a href="3d.html" style="color:var(--text)">3D atlas</a></nav>
+</div></header>
+
+<div class="app">
+  <div class="side">
+    <div class="modes"><button class="mode on" data-m="skelet">🦴 Skelet</button><button class="mode" data-m="qol">💪 Qo‘l</button><button class="mode" data-m="orqa">🧍 Orqa</button><button class="mode" data-m="qorin">🫃 Qorin</button><button class="mode" data-m="oyoq">🦵 Oyoq</button></div>
+    <input class="srch" id="srch" placeholder="Qidirish: yelka, femur, C3…">
+    <div class="list" id="list"></div>
+  </div>
+  <div class="view" id="view">
+    <div class="load" id="load">3D model yuklanmoqda…</div>
+    <div class="tools" id="tools"></div>
+    <div class="lic">3D modellar: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, CC BY-SA 2.1 Japan</div>
+    <div class="ctrl" id="ctrl" style="display:none"></div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="side r"><div class="info" id="info"></div></div>
+</div>
+
+<script src="data.js"></script>
+<script src="3d/qismlar.js"></script>
+<script src="3d/mushaklar.js"></script>
+<script src="3d/orqa-mushaklar.js"></script>
+<script src="3d/qorin-mushaklar.js"></script>
+<script src="3d/oyoq-mushaklar.js"></script>
+<script type="module">
+import * as THREE from './3d/three.bundle.js';
+import { OrbitControls, GLTFLoader } from './3d/three.bundle.js';
+
+const $=s=>document.querySelector(s);
+const P=new URLSearchParams(location.search);
+if(P.has('embed')) document.body.classList.add('embed');
+
+// ---------- data.js dan nomlar ----------
+const MAVZU={};
+for(const b of BOLIMLAR) for(const m of b.mavzular) MAVZU[m.id]=m;
+const SOHA=[
+ ['kalla','Kalla',id=>['peshona','tepa','ensa','chakka','ponasimon','galvirsimon','yuqori-jag','pastki-jag','yonoq','tanglay','burun-suyagi','koz-yosh','chiganoq','dimog','til-osti'].includes(id)],
+ ['umurtqa','Umurtqa pog‘onasi',id=>id.endsWith('umurtqalari')||id==='dumgaza'],
+ ['kokrak','Ko‘krak qafasi',id=>id.startsWith('qovurga')||id==='tosh'],
+ ['qol','Qo‘l skeleti',id=>['omrov','kurak','yelka','tirsak','bilak'].includes(id)||id.startsWith('q-')||id.startsWith('metakarp')],
+ ['oyoq','Oyoq skeleti',id=>true],
+];
+const sohaOf=id=>SOHA.find(s=>s[2](id))[0];
+const TOMON={o:'o‘ng',c:'chap'};
+const ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+function nomi(q){ // q = {fma,id,side,extra}
+  const m=MAVZU[q.id]; let nom=m.nom, lat=m.lat;
+  if(q.extra && /^[CTL]\d+$/.test(q.extra)){
+    const n=+q.extra.slice(1), k=q.extra[0];
+    if(k==='C'&&n===1){nom='Atlant (I bo‘yin umurtqasi)';lat='Atlas'}
+    else if(k==='C'&&n===2){nom='O‘q umurtqa (II bo‘yin umurtqasi)';lat='Axis'}
+    else {nom=`${ROMAN[n]} ${{C:'bo‘yin',T:'ko‘krak',L:'bel'}[k]} umurtqasi`;lat=`Vertebra ${{C:'cervicalis',T:'thoracica',L:'lumbalis'}[k]} ${ROMAN[n]}`}
+  }
+  if(q.id.startsWith('qovurga-')){const n=+q.id.split('-')[1]; nom=q.extra==='togay'?`${ROMAN[n]} qovurg‘a tog‘ayi`:`${ROMAN[n]} qovurg‘a`; lat=q.extra==='togay'?`Cartilago costalis ${ROMAN[n]}`:`Costa ${ROMAN[n]}`}
+  if(q.id==='tosh'){nom={FMA7486:'To‘sh suyagi dastasi',FMA7487:'To‘sh suyagi tanasi',FMA7488:'Xanjarsimon o‘siq'}[q.fma]||m.nom; lat={FMA7486:'Manubrium sterni',FMA7487:'Corpus sterni',FMA7488:'Processus xiphoideus'}[q.fma]||m.lat}
+  return {nom, lat, tomon:TOMON[q.side]||''};
+}
+
+// ---------- mushaklar (qo‘l rejimi) ----------
+// Matn: MUSHAKLAR (3d/mushaklar.js) — foydalanuvchi jadvali. Bu yerda faqat 3D bog‘lanishlar.
+const GURUH_KEY={'M. biceps brachii':'biceps','M. brachialis':'brachialis','M. brachioradialis':'brachioradialis'};
+const FMA2MUSHAK={};
+MUSHAKLAR.forEach((r,i)=>{r.i=i; r.fma.forEach(f=>FMA2MUSHAK[f]=r)});
+// Soddalashtirilgan o‘quv modeli (taxminiy): A = fiziologik ko‘ndalang kesim (sm²), r(θ) = tirsakka nisbatan kuch yelkasi (m)
+const BUKUVCHI=[
+ {g:'biceps',nom:'Ikki boshli',A:6.0,r:t=>0.015+0.030*Math.sin(t),c:'#338ced'},
+ {g:'brachialis',nom:'Yelka mushagi',A:9.0,r:t=>0.010+0.013*Math.sin(t),c:'#e76624'},
+ {g:'brachioradialis',nom:'Yelka-bilak',A:2.0,r:t=>0.020+0.045*Math.sin(t),c:'#00a888'},
+];
+const SIGMA=45; // N/sm², maksimal kuchlanish
+function kuchlar(deg,kg){
+  const t=deg*Math.PI/180;
+  const tau=9.81*(kg*0.33+1.6*0.16)*Math.sin(t);
+  const rs=BUKUVCHI.map(m=>m.r(t));
+  const den=BUKUVCHI.reduce((s,m,i)=>s+rs[i]**2*m.A**2,0);
+  return BUKUVCHI.map((m,i)=>{const F=tau*rs[i]*m.A**2/den; return {g:m.g,F,eff:100*F/(m.A*SIGMA)}});
+}
+
+// ---------- three.js sahna ----------
+const view=$('#view');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}
+catch(e){$('#load').innerHTML='<div style="max-width:420px;text-align:center;padding:20px">Bu brauzerda 3D (WebGL) o‘chirilgan yoki qo‘llab-quvvatlanmaydi.<br><br>Sahifani Chrome, Safari yoki Edge’da oching.</div>';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+view.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(35,1,0.01,50);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x334455,1.6));
+const dl=new THREE.DirectionalLight(0xffffff,2.2); dl.position.set(1,2,3); camera.add(dl); scene.add(camera);
+const dl2=new THREE.DirectionalLight(0x9fb4ff,0.8); dl2.position.set(-2,1,-2); scene.add(dl2);
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(view);
+
+const loader=new GLTFLoader();
+const cache={};
+function loadGLB(url){return cache[url]??=new Promise((ok,err)=>{
+  const emb=window.ICHKI_MODELLAR?.[url];
+  if(emb){const b=Uint8Array.from(atob(emb),c=>c.charCodeAt(0)).buffer; loader.parse(b,'',g=>ok(g.scene),err); return}
+  loader.load(url,g=>ok(g.scene),e=>{if(e.total) $('#load').textContent=`3D model yuklanmoqda… ${Math.round(e.loaded/e.total*100)}%`},err)})}
+function fit(obj,dist=1.1){
+  const b=new THREE.Box3().setFromObject(obj), c=b.getCenter(new THREE.Vector3()), sz=b.getSize(new THREE.Vector3());
+  const t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  const span=Math.max(sz.y,Math.max(sz.x,sz.z)/camera.aspect);
+  const d=span/2/t*dist+Math.max(sz.x,sz.z)/2;
+  controls.target.copy(c);
+  const dir=camera.position.clone().sub(c); if(dir.lengthSq()<1e-6) dir.set(0,0,1);
+  camera.position.copy(c).add(dir.normalize().multiplyScalar(d));
+  camera.near=d/100; camera.far=d*20; camera.updateProjectionMatrix();
+}
+
+const BONE=new THREE.Color('#e9dfc8'), CART=new THREE.Color('#9fc6d8'), HI=new THREE.Color('#4fd1c5');
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2();
+let mode=null, root=null, pickables=[], selected=null, hovered=null;
+const tip=$('#tip');
+
+// ---------- SKELET ----------
+const SK={group:null,parts:[]};
+async function skeletMode(){
+  if(!SK.group){
+    const g=await loadGLB('3d/skelet.glb');
+    const meta=Object.fromEntries(SKELET_QISMLAR.map(([fma,id,side,extra])=>[fma,{fma,id,side,extra}]));
+    g.traverse(o=>{ if(!o.isMesh) return;
+      const q=meta[o.name]; if(!q){o.visible=false;return}
+      o.geometry.computeVertexNormals();
+      const base=q.extra==='togay'?CART:BONE;
+      o.material=new THREE.MeshStandardMaterial({color:base,roughness:.62,metalness:0,transparent:true});
+      Object.assign(o.userData,q,nomi(q),{soha:sohaOf(q.id),base});
+      o.geometry.computeBoundingBox(); o.userData.c0=o.geometry.boundingBox.getCenter(new THREE.Vector3());
+      SK.parts.push(o);
+    });
+    // ajratish uchun soha markazlari
+    const cs={}; for(const o of SK.parts){(cs[o.userData.soha]??=[]).push(o.userData.c0)}
+    for(const k in cs){const c=new THREE.Vector3(); cs[k].forEach(v=>c.add(v)); cs[k]=c.divideScalar(cs[k].length)}
+    for(const o of SK.parts) o.userData.dir=o.userData.c0.clone().sub(cs[o.userData.soha]);
+    SK.group=g;
+  }
+  setRoot(SK.group); pickables=SK.parts;
+  camera.position.set(0.25,0.95,2.2); fit(SK.group,1.02);
+  tools([['Hammasi','all'],['Kalla','kalla'],['Umurtqa','umurtqa'],['Ko‘krak','kokrak'],['Qo‘l','qol'],['Oyoq','oyoq']],SK.soha||'all',k=>{SK.soha=k;applyVis();
+    const vis=SK.parts.filter(o=>o.visible); if(vis.length){const g=new THREE.Group();const b=new THREE.Box3();vis.forEach(o=>b.expandByObject(o));const t=new THREE.Mesh();t.geometry=new THREE.BoxGeometry(...b.getSize(new THREE.Vector3()).toArray());t.position.copy(b.getCenter(new THREE.Vector3()));fit(t,k==='all'?1.02:1.15)}});
+  $('#ctrl').style.display='flex';
+  $('#ctrl').innerHTML=`<label>Ajratish <input type="range" id="exp" min="0" max="100" value="${SK.exp||0}"> <b id="expv">${SK.exp||0}%</b></label>
+   <label style="flex:0 0 auto;min-width:0"><input type="checkbox" id="iso" ${SK.iso?'checked':''}> Faqat tanlangan</label>`;
+  $('#exp').oninput=e=>{SK.exp=+e.target.value;$('#expv').textContent=SK.exp+'%';applyExplode()};
+  $('#iso').onchange=e=>{SK.iso=e.target.checked;applyVis()};
+  applyExplode(); applyVis();
+  skeletList();
+  const want=P.get('suyak');
+  if(want){const o=SK.parts.find(o=>o.userData.id===want&&o.userData.side!=='c')||SK.parts.find(o=>o.userData.id===want); if(o){select(o,true)}}
+  else skeletInfo(selected);
+}
+function applyExplode(){const k=(SK.exp||0)/100*0.9; for(const o of SK.parts) o.position.copy(o.userData.dir).multiplyScalar(k)}
+function applyVis(){
+  for(const o of SK.parts){
+    const inSoha=!SK.soha||SK.soha==='all'||o.userData.soha===SK.soha;
+    o.visible=inSoha&&(!SK.iso||!selected||o===selected||(SK.iso&&o.userData.id===selected.userData.id));
+    o.material.opacity=1;
+  }
+}
+function skeletList(){
+  const q=$('#srch').value.trim().toLowerCase();
+  let html='';
+  for(const [k,t] of SOHA){
+    const items=SK.parts.filter(o=>o.userData.soha===k).filter(o=>!q||(o.userData.nom+' '+o.userData.lat+' '+o.userData.extra).toLowerCase().includes(q));
+    if(!items.length) continue;
+    items.sort((a,b)=>(a.userData.extra||'').localeCompare(b.userData.extra||'',undefined,{numeric:true})||a.userData.nom.localeCompare(b.userData.nom,'uz',{numeric:true})||a.userData.side.localeCompare(b.userData.side));
+    html+=`<h5 data-s="${k}">${t} <span>${items.length}</span></h5>`+items.map(o=>`<div class="it ${o===selected?'on':''}" data-n="${o.name}"><span>${o.userData.nom}</span><small>${o.userData.tomon||o.userData.extra||''}</small></div>`).join('');
+  }
+  $('#list').innerHTML=html||'<p class="empty" style="padding:0 10px">Hech narsa topilmadi.</p>';
+  $('#list').querySelectorAll('.it').forEach(e=>e.onclick=()=>select(SK.parts.find(o=>o.name===e.dataset.n),true));
+}
+function skeletInfo(o){
+  if(!o){$('#info').innerHTML=`<div class="num">3D skelet · ${SK.parts.length} ta qism</div><h3>Suyakni tanlang</h3>
+    <p>Modeldagi istalgan suyakni bosing yoki chapdagi ro‘yxatdan tanlang. Sichqoncha bilan aylantiring, g‘ildirak bilan yaqinlashtiring, o‘ng tugma bilan suring. Planshetda — barmoqlar bilan.</p>`;return}
+  const u=o.userData, m=MAVZU[u.id];
+  $('#info').innerHTML=`<div class="num">${SOHA.find(s=>s[0]===u.soha)[1]}${u.tomon?' · '+u.tomon+' tomon':''}</div>
+   <h3>${u.nom}</h3><div class="lat">${u.lat}</div>
+   ${u.nom!==m.nom?`<p>Mavzu: <b style="color:var(--text)">${m.nom}</b></p>`:''}
+   <div class="acts">${m.f?`<a class="btn grad" href="dars.html?id=${u.id}" target="${P.has('embed')?'_top':'_self'}">📖 Darsni ochish</a>`:''}
+   ${m.test?`<a class="btn ghost" href="https://anatomiyadarslari.github.io/${m.test}/" target="_blank" rel="noopener">📝 Test</a>`:''}
+   <button class="btn ghost" id="focus">🎯 Markazga</button></div>`;
+  $('#focus').onclick=()=>fit(o,1.6);
+}
+
+// ---------- QO‘L ----------
+const Q={group:null,ang:0,kg:2,play:false,bolim:'all',hidden:new Set()};
+const tmpV=new THREE.Vector3();
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function musColor(i){return new THREE.Color().setHSL((352+((i*37)%16)-8)/360,.42,.38+((i*13)%10)/100)}
+async function qolMode(){
+  if(!Q.group){
+    const g=await loadGLB('3d/qol.glb');
+    Q.bones=[];Q.mus=[];Q.ctx=[];
+    g.traverse(o=>{ if(!o.isMesh) return;
+      o.geometry.computeVertexNormals();
+      const r=FMA2MUSHAK[o.name];
+      if(r){
+        const base=musColor(r.i);
+        o.material=new THREE.MeshStandardMaterial({color:base,roughness:.5,transparent:true});
+        const qism=r.fma.length>1?MUSHAK_QISM[o.name]:'';
+        Object.assign(o.userData,{muskul:true,row:r,nom:r.uz+(qism?' — '+qism:''),lat:r.lat,g:GURUH_KEY[r.lat],deform:['s3','s4','s5'].includes(r.s),base});
+        Q.mus.push(o);
+      } else {
+        const q=SKELET_QISMLAR.find(x=>x[0]===o.name);
+        const arm=QOL_SUYAKLARI.includes(o.name);
+        o.material=new THREE.MeshStandardMaterial({color:BONE,roughness:.62,transparent:true,opacity:arm?1:.55,depthWrite:arm});
+        if(q) Object.assign(o.userData,{fma:q[0],id:q[1],side:q[2],extra:q[3]},nomi({fma:q[0],id:q[1],side:q[2],extra:q[3]}));
+        o.userData.base=BONE.clone();
+        (arm?Q.bones:Q.ctx).push(o);
+      }
+    });
+    const byId=id=>Q.bones.find(o=>o.userData.id===id);
+    // tirsak bo‘g‘imi o‘qi yelka suyagi shaklidan hisoblanadi
+    const hum=byId('yelka'), pa=hum.geometry.attributes.position;
+    let ymin=1e9,ymax=-1e9; for(let i=0;i<pa.count;i++){const y=pa.getY(i); ymin=Math.min(ymin,y); ymax=Math.max(ymax,y)}
+    const lo=new THREE.Vector3(),hi=new THREE.Vector3(); let nl=0,nh=0; const dist=[];
+    for(let i=0;i<pa.count;i++){tmpV.fromBufferAttribute(pa,i);
+      if(tmpV.y<ymin+0.03){lo.add(tmpV);nl++;dist.push(tmpV.clone())}
+      if(tmpV.y>ymax-0.03){hi.add(tmpV);nh++}}
+    lo.divideScalar(nl); hi.divideScalar(nh);
+    const up=hi.clone().sub(lo).normalize();
+    let ex0=dist[0],ex1=dist[0]; for(const v of dist){if(v.x<ex0.x) ex0=v; if(v.x>ex1.x) ex1=v}
+    const axis=ex1.clone().sub(ex0); axis.sub(up.clone().multiplyScalar(axis.dot(up))).normalize();
+    const elbow=lo.clone().add(up.clone().multiplyScalar(0.012));
+    const hand=byId('metakarp-3'); hand.geometry.computeBoundingBox(); const hc=hand.geometry.boundingBox.getCenter(new THREE.Vector3());
+    if(hc.clone().sub(elbow).applyAxisAngle(axis,0.5).add(elbow).z<hc.z) axis.negate();
+    Object.assign(Q,{elbow,axis,up});
+    Q.fore=Q.bones.filter(o=>['bilak','tirsak'].includes(o.userData.id)||o.userData.id.startsWith('q-')||o.userData.id.startsWith('metakarp'));
+    Q.fore.forEach(o=>o.matrixAutoUpdate=false);
+    for(const o of Q.mus){ if(!o.userData.deform) continue;
+      const p=o.geometry.attributes.position, n=p.count, s=new Float32Array(n), orig=Float32Array.from(p.array);
+      let smin=1e9,smax=-1e9;
+      for(let i=0;i<n;i++){tmpV.fromBufferAttribute(p,i).sub(elbow); s[i]=tmpV.dot(up); smin=Math.min(smin,s[i]); smax=Math.max(smax,s[i])}
+      const d={orig,s,smin,smax};
+      if(o.userData.g){ // shishadigan bukuvchilar uchun o‘q chizig‘i
+        const B=24, cen=Array.from({length:B},()=>new THREE.Vector3()), cnt=new Array(B).fill(0), bin=new Uint8Array(n);
+        for(let i=0;i<n;i++){const b=Math.min(B-1,Math.floor((s[i]-smin)/(smax-smin+1e-9)*B)); bin[i]=b; cen[b].add(tmpV.fromBufferAttribute(p,i)); cnt[b]++}
+        cen.forEach((c,b)=>cnt[b]&&c.divideScalar(cnt[b]));
+        for(let b=0;b<B;b++) if(!cnt[b]) cen[b].copy(cen[b-1]||cen.find((c,j)=>cnt[j]));
+        Object.assign(d,{bin,cen});
+      }
+      o.userData.def=d;
+    }
+    Q.group=g;
+  }
+  setRoot(Q.group); pickables=[...Q.mus,...Q.bones,...Q.ctx];
+  camera.position.set(Q.elbow.x-1.3,Q.elbow.y+0.25,Q.elbow.z+1.1);
+  {const bx=new THREE.Box3(); Q.bones.forEach(o=>bx.expandByObject(o)); const t=new THREE.Mesh(new THREE.BoxGeometry(...bx.getSize(new THREE.Vector3()).toArray())); t.position.copy(bx.getCenter(new THREE.Vector3())); fit(t,1.2)}
+  tools([['▶ Animatsiya','play'],['Hammasi','all'],['Yelka kamari','s1'],['Yelka bo‘g‘imi','s2'],['Yelka','s3'],['Bilak','s4'],['Panja','s5'],['Faqat suyaklar','bones']],Q.bolim,k=>{
+    if(k==='play'){Q.play=!Q.play; const b=document.querySelector('.tb[data-k=play]'); b.classList.toggle('on',Q.play); b.textContent=Q.play?'⏸ To‘xtatish':'▶ Animatsiya'; return 'keep'}
+    Q.bolim=k; qolVis()});
+  $('#ctrl').style.display='flex';
+  $('#ctrl').innerHTML=`<label>Tirsak bukilishi <input type="range" id="ang" min="0" max="130" value="${Q.ang}"> <b id="angv"></b></label>
+    <label>Qo‘ldagi yuk <input type="range" id="kg" min="0" max="10" step="0.5" value="${Q.kg}"> <b id="kgv"></b></label>
+    <label style="flex:0 0 auto;min-width:0"><input type="checkbox" id="iso" ${Q.iso?'checked':''}> Faqat tanlangan</label>
+    <button class="tb" id="unhide" style="display:none">👁 Yashirilganlarni qaytarish</button>`;
+  $('#ang').oninput=e=>{Q.ang=+e.target.value;Q.play=false;updateArm()};
+  $('#kg').oninput=e=>{Q.kg=+e.target.value;updateArm()};
+  $('#iso').onchange=e=>{Q.iso=e.target.checked;qolVis()};
+  $('#unhide').onclick=()=>{Q.hidden.clear();qolVis()};
+  qolVis(); qolList(); qolInfo(); updateArm();
+}
+const selRow=()=>selected?.userData?.row||selected?.row||null;
+function qolVis(){
+  const r=selRow();
+  for(const o of Q.mus){const u=o.userData;
+    let v=Q.bolim==='all'||Q.bolim===u.row.s; if(Q.bolim==='bones') v=false;
+    if(Q.hidden.has(u.row.i)) v=false;
+    if(Q.iso&&r) v=u.row===r;
+    o.visible=v}
+  for(const o of Q.ctx) o.visible=!Q.iso||!selected||selected===o;
+  const u=$('#unhide'); if(u) u.style.display=Q.hidden.size?'inline-block':'none';
+}
+function smooth(a,b,x){const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
+const qRot=new THREE.Quaternion(), M4=new THREE.Matrix4(), Mt=new THREE.Matrix4(), Mi=new THREE.Matrix4();
+function updateArm(){
+  const ang=Q.ang, a=ang*Math.PI/180, F=kuchlar(ang,Q.kg);
+  $('#angv').textContent=Math.round(ang)+'°'; $('#kgv').textContent=Q.kg+' kg';
+  if(!Q.play) $('#ang').value=ang;
+  Mt.makeTranslation(Q.elbow.x,Q.elbow.y,Q.elbow.z); Mi.makeTranslation(-Q.elbow.x,-Q.elbow.y,-Q.elbow.z);
+  M4.makeRotationAxis(Q.axis,a); const T=Mt.clone().multiply(M4).multiply(Mi);
+  Q.fore.forEach(o=>{o.matrix.copy(T); o.matrixWorldNeedsUpdate=true});
+  const act={}; F.forEach(f=>act[f.g]=Math.min(1.3,f.eff/100));
+  const r=selRow();
+  for(const o of Q.mus){const u=o.userData, d=u.def;
+    const ac=u.g?(act[u.g]??0):0;
+    if(d){
+      const bul=u.g?(0.10+0.25*ac)*Math.sin(a*0.9)+0.075*ac:0;
+      const p=o.geometry.attributes.position, arr=p.array, n=p.count;
+      for(let i=0;i<n;i++){
+        const s=d.s[i]; let x=d.orig[3*i], y=d.orig[3*i+1], z=d.orig[3*i+2];
+        if(bul){const u2=(s-d.smin)/(d.smax-d.smin), c=d.cen[d.bin[i]], k=1+bul*Math.sin(Math.PI*Math.min(1,Math.max(0,u2)))**2;
+          x=c.x+(x-c.x)*k; y=c.y+(y-c.y)*k; z=c.z+(z-c.z)*k}
+        const w=smooth(0.035,-0.035,s);
+        if(w>0){qRot.setFromAxisAngle(Q.axis,a*w); tmpV.set(x,y,z).sub(Q.elbow).applyQuaternion(qRot).add(Q.elbow); x=tmpV.x;y=tmpV.y;z=tmpV.z}
+        arr[3*i]=x;arr[3*i+1]=y;arr[3*i+2]=z;
+      }
+      p.needsUpdate=true; o.geometry.computeVertexNormals(); o.geometry.computeBoundingSphere();
+    }
+    if(u.row===r){o.material.color.copy(HI).lerp(u.base,.3); o.material.emissive.copy(HI).multiplyScalar(.35)}
+    else if(u.g){o.material.color.copy(u.base).lerp(new THREE.Color('#ff2d3d'),Math.min(1,ac)); o.material.emissive.setRGB(ac*0.35,0,0)}
+    else {o.material.color.copy(u.base); o.material.emissive.set(0)}
+  }
+  drawQolPanel(F);
+}
+function qolList(){
+  const q=$('#srch').value.trim().toLowerCase(), r=selRow();
+  let html='';
+  for(const [s,t] of Object.entries(MUSHAK_BOLIM)){
+    const rows=MUSHAKLAR.filter(x=>x.s===s&&(!q||(x.uz+' '+x.lat).toLowerCase().includes(q)));
+    if(!rows.length) continue;
+    html+=`<h5>${t}<span>${rows.length}</span></h5>`; let g=null;
+    for(const x of rows){
+      if(x.guruh&&x.guruh!==g){g=x.guruh; html+=`<div style="font-size:11.5px;color:var(--muted);padding:6px 10px 2px">${esc(g)}</div>`}
+      const b=BUKUVCHI.find(m=>m.g===GURUH_KEY[x.lat]);
+      html+=`<div class="it ${x===r?'on':''}" data-r="${x.i}">${b?`<i class="dot" style="background:${b.c}"></i>`:''}<span style="flex:1">${esc(x.uz)}${Q.hidden.has(x.i)?' <small>(yashirin)</small>':''}</span>${x.fma.length?'':'<small>3D yo‘q</small>'}</div>`}
+  }
+  const bs=[...Q.bones,...Q.ctx].filter(o=>o.userData.nom&&(!q||(o.userData.nom+o.userData.lat).toLowerCase().includes(q)));
+  if(q&&bs.length) html+=`<h5>Suyaklar<span>${bs.length}</span></h5>`+bs.map(o=>`<div class="it ${o===selected?'on':''}" data-n="${o.name}"><span>${esc(o.userData.nom)}</span><small>${o.userData.extra||''}</small></div>`).join('');
+  $('#list').innerHTML=html||'<p class="empty" style="padding:0 10px">Hech narsa topilmadi.</p>';
+  $('#list').querySelectorAll('.it').forEach(e=>e.onclick=()=>{
+    if(e.dataset.n) return select(pickables.find(o=>o.name===e.dataset.n),false);
+    const x=MUSHAKLAR[+e.dataset.r]; const o=Q.mus.find(m=>m.userData.row===x);
+    if(o&&!o.visible){Q.hidden.delete(x.i); if(Q.bolim!=='all'&&Q.bolim!==x.s){Q.bolim='all';document.querySelectorAll('.tb').forEach(b=>b.dataset.k!=='play'&&b.classList.toggle('on',b.dataset.k==='all'))}}
+    select(o||{row:x},false)});
+}
+function qolInfo(){
+  const o=selected, r=selRow(), u=o?.userData;
+  let top;
+  if(r){
+    const parts=Q.mus.filter(m=>m.userData.row===r);
+    top=`<div class="num">${esc(MUSHAK_BOLIM[r.s])}${r.guruh?' · '+esc(r.guruh):''}</div><h3>${esc(r.uz)}</h3><div class="lat">${esc(r.lat)}</div>
+     ${parts.length>1?`<p>Qismlari: ${parts.map(m=>esc(MUSHAK_QISM[m.name]||'')).join(', ')}</p>`:''}
+     ${r.fma.length?'':'<p style="color:var(--warm)">Bu mushakning 3D modeli hozircha yo‘q.</p>'}
+     ${kvHtml(maydon(r))}
+     ${boshqaMatnlar(r,'qol')}
+     ${parts.length?`<div class="acts"><button class="btn ghost" id="hide">🙈 Yashirish</button><button class="btn ghost" id="focus">🎯 Markazga</button></div>`:''}`;
+  } else if(o){
+    top=`<div class="num">Suyak</div><h3>${esc(u.nom)}</h3><div class="lat">${esc(u.lat)}</div>
+     ${MAVZU[u.id]?.f?`<div class="acts"><a class="btn ghost" href="dars.html?id=${u.id}" target="${P.has('embed')?'_top':'_self'}">📖 Darsni ochish</a></div>`:''}`;
+  } else top=`<div class="num">Qo‘l mushaklari · ${MUSHAKLAR.length} ta</div><h3>Mushakni tanlang</h3><p>Modeldagi mushakni bosing yoki chapdagi ro‘yxatdan tanlang: boshlanishi, birikishi, vazifasi va innervatsiyasi chiqadi. Ustki mushakni «Yashirish» bilan olib, ostidagilarni ko‘ring.</p>`;
+  $('#info').innerHTML=top+`
+   <div class="num" style="margin:18px 0 8px;border-top:1px solid var(--line);padding-top:14px">Tirsakni bukish: mushak zo‘riqishi</div>
+   <div class="bars" id="bars"></div>
+   <div class="num" style="margin-bottom:4px">Zo‘riqish (maksimalga nisbatan, %) · tirsak burchagi bo‘yicha</div>
+   <div class="chart"><canvas id="ch"></canvas><div class="ctip" id="ctip"></div></div>
+   <div class="legend">${BUKUVCHI.map(m=>`<span><i style="background:${m.c}"></i>${m.nom}</span>`).join('')}</div>
+   <div class="kv" id="kv"></div>
+   <p class="note">Zo‘riqish hisobi soddalashtirilgan o‘quv modeliga asoslangan: yelka vertikal, yuk kaftda, kuch mushaklar orasida “eng kam charchoq” tamoyili bo‘yicha taqsimlanadi. Raqamlar taxminiy. Mushaklar haqidagi matn: «Qo‘l mushaklari» jadvali (4 ta kitob asosida).</p>`;
+  if($('#hide')) $('#hide').onclick=()=>{Q.hidden.add(r.i); select(null,false); qolVis()};
+  if($('#focus')) $('#focus').onclick=()=>{const b=new THREE.Box3(); Q.mus.filter(m=>m.userData.row===r).forEach(m=>b.expandByObject(m)); const t=new THREE.Mesh(new THREE.BoxGeometry(...b.getSize(new THREE.Vector3()).toArray())); t.position.copy(b.getCenter(new THREE.Vector3())); fit(t,1.8)};
+  const cv=$('#ch');
+  cv.onmousemove=e=>{const rc=cv.getBoundingClientRect(); Q.hx=(e.clientX-rc.left)/rc.width; drawChart()};
+  cv.onmouseleave=()=>{Q.hx=null;$('#ctip').style.display='none';drawChart()};
+  cv.onclick=e=>{const rc=cv.getBoundingClientRect(); const L=34,R=10; Q.ang=Math.round(Math.max(0,Math.min(130,((e.clientX-rc.left)-L)/(rc.width-L-R)*140))); Q.play=false; updateArm()};
+}
+function drawQolPanel(F){
+  if(!$('#bars')) return;
+  $('#bars').innerHTML=BUKUVCHI.map((m,i)=>`<div class="bar2"><div class="t"><b>${m.nom}</b><span>${Math.round(F[i].F)} N · ${Math.round(F[i].eff)}%</span></div><div class="tr"><i style="width:${Math.min(100,F[i].eff)}%;background:${m.c}"></i></div></div>`).join('')
+    +`<div class="bar2"><div class="t"><b>Uch boshli</b><span>dam olmoqda</span></div><div class="tr"><i style="width:0"></i></div></div>`;
+  const t=Q.ang*Math.PI/180, tau=9.81*(Q.kg*0.33+1.6*0.16)*Math.sin(t);
+  $('#kv').innerHTML=`<span>Tirsakdagi aylantiruvchi moment</span><b>${tau.toFixed(1)} N·m</b><span>Eng ko‘p zo‘riqadigan burchak</span><b>~90°</b>`;
+  Q.F=F; drawChart();
+}
+function drawChart(){
+  const cv=$('#ch'); if(!cv) return;
+  const dpr=devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr;
+  const c=cv.getContext('2d'); c.scale(dpr,dpr); c.clearRect(0,0,W,H);
+  const L=34,R=10,T=8,B=22, pw=W-L-R, ph=H-T-B;
+  const data=BUKUVCHI.map(()=>[]); for(let d=0;d<=140;d+=2){kuchlar(d,Q.kg).forEach((f,i)=>data[i].push([d,f.eff]))}
+  const ymax=Math.max(40,Math.ceil(Math.max(...data.flat().map(p=>p[1]))/40)*40);
+  const X=d=>L+d/140*pw, Y=v=>T+ph-v/ymax*ph;
+  c.font='11px Inter,system-ui,sans-serif'; c.fillStyle='#8d97a5'; c.strokeStyle='rgba(255,255,255,.07)'; c.lineWidth=1;
+  for(let v=0;v<=ymax;v+=ymax/4){c.beginPath();c.moveTo(L,Y(v));c.lineTo(W-R,Y(v));c.stroke();c.textAlign='right';c.fillText(Math.round(v)+'%',L-5,Y(v)+4)}
+  c.textAlign='center'; for(const d of [0,30,60,90,120]) c.fillText(d+'°',X(d),H-6);
+  if(ymax>100){c.strokeStyle='rgba(236,70,71,.5)';c.setLineDash([4,4]);c.beginPath();c.moveTo(L,Y(100));c.lineTo(W-R,Y(100));c.stroke();c.setLineDash([])}
+  data.forEach((pts,i)=>{c.strokeStyle=BUKUVCHI[i].c;c.lineWidth=2;c.lineJoin='round';c.beginPath();pts.forEach(([d,v],j)=>j?c.lineTo(X(d),Y(v)):c.moveTo(X(d),Y(v)));c.stroke()});
+  // joriy burchak
+  c.strokeStyle='rgba(241,243,246,.55)';c.lineWidth=1;c.beginPath();c.moveTo(X(Q.ang),T);c.lineTo(X(Q.ang),T+ph);c.stroke();
+  (Q.F||[]).forEach((f,i)=>{c.fillStyle=BUKUVCHI[i].c;c.strokeStyle='#101318';c.lineWidth=2;c.beginPath();c.arc(X(Q.ang),Y(f.eff),4.5,0,7);c.fill();c.stroke()});
+  // hover
+  const tp=$('#ctip');
+  if(Q.hx!=null){const d=Math.max(0,Math.min(140,Math.round((Q.hx*W-L)/pw*140)));
+    c.strokeStyle='rgba(79,209,197,.6)';c.beginPath();c.moveTo(X(d),T);c.lineTo(X(d),T+ph);c.stroke();
+    const f=kuchlar(d,Q.kg); tp.style.display='block'; tp.innerHTML=`<b>${d}°</b> · ${Q.kg} kg<br>`+BUKUVCHI.map((m,i)=>`<span style="color:${m.c}">●</span> ${m.nom}: ${Math.round(f[i].eff)}%`).join('<br>');
+    tp.style.left=Math.min(W-150,X(d)+8)+'px'; tp.style.top='4px'}
+}
+
+// ---------- ORQA va QORIN (umumiy mushak rejimi) ----------
+const JADVALLAR=[['qol','Qo‘l mushaklari',MUSHAKLAR],['orqa','Orqa mushaklari',ORQA_MUSHAKLAR],['qorin','Qorin mushaklari',QORIN_MUSHAKLAR],['oyoq','Oyoq mushaklari',OYOQ_MUSHAKLAR]];
+const latKeys=l=>{l=l.toLowerCase().replace(/\s*\(.*\)\s*$/,'').trim(); if(/rhomboideus/.test(l)) return ['m. rhomboideus']; if(/iliopsoas/.test(l)) return ['m. psoas major','m. iliacus','m. iliopsoas']; if(l==='m. psoas major'||l==='m. iliacus') return [l,'m. iliopsoas']; return [l]};
+function boshqaMatnlar(r,qaysi){ // boshqa jadvallardagi xuddi shu mushak
+  if(!r.lat) return '';
+  const k=latKeys(r.lat);
+  return JADVALLAR.filter(j=>j[0]!==qaysi).flatMap(([id,nom,rows])=>rows.filter(x=>x.lat&&x.s!=='q'&&latKeys(x.lat).some(y=>k.includes(y))).map(x=>
+   `<details style="margin-bottom:14px"><summary style="cursor:pointer;color:var(--hi);font-size:14px">«${nom}» jadvalidagi matn</summary><p style="margin:10px 0 4px"><b style="color:var(--text)">${esc(x.uz||x.lat)}</b> · <i>${esc(x.lat)}</i></p>${kvHtml(maydon(x))}</details>`)).join('');
+}
+const maydon=r=>r.f||[['Boshlanishi',r.bosh],['Birikishi',r.birik],['Vazifasi',r.vaz],['Innervatsiyasi',r.inn]];
+const kvHtml=f=>`<div class="kv" style="grid-template-columns:1fr">${f.map(([k,v])=>`<span>${esc(k)}</span><div style="margin-bottom:6px;white-space:pre-line">${esc(v)}</div>`).join('')}</div>`;
+function jadvalHtml(t){
+  return t.r.map(c=>c.length===t.h.length
+    ? `<div style="border-top:1px solid var(--line);padding:10px 0"><b style="white-space:pre-line">${esc(c[0])}</b>${c.slice(1).map((v,i)=>`<div style="font-size:13.5px;margin-top:4px;white-space:pre-line"><span style="color:var(--muted)">${esc(t.h[i+1])}:</span> ${esc(v)}</div>`).join('')}</div>`
+    : `<div style="border-top:1px solid var(--line);padding:10px 0"><b style="white-space:pre-line">${esc(c.slice(0,-1).filter(Boolean).join(' · '))}</b><div style="font-size:13.5px;margin-top:4px;white-space:pre-line">${esc(c[c.length-1])}</div></div>`).join('');
+}
+const REJIM={
+ orqa:{glb:'3d/orqa.glb',rows:ORQA_MUSHAKLAR,bolim:ORQA_BOLIM,qism:ORQA_QISM,chap:ORQA_CHAP,nom:'Orqa mushaklari',manba:'«Orqa mushaklari» jadvali',cam:[0.5,1.3,-2.4],
+   tools:[['Hammasi','all'],['Yuza guruh','y'],['Chuqur guruh','c'],['Faqat suyaklar','bones']],
+   intro:'Modeldagi mushakni bosing yoki chapdagi ro‘yxatdan tanlang. Yuza guruhni «Yashirish» yoki «Chuqur guruh» tugmasi bilan olib, umurtqa yonidagi chuqur mushaklarni ko‘ring. Trapetsiyasimon mushakning qismini bossangiz, o‘sha qismning ma’lumoti ham chiqadi.'},
+ qorin:{glb:'3d/qorin.glb',rows:QORIN_MUSHAKLAR,bolim:QORIN_BOLIM,qism:QORIN_QISM,chap:QORIN_CHAP,nom:'Qorin mushaklari',manba:'«Qorin mushaklari» jadvali',cam:[0.6,0.9,2.4],
+   tools:[['Hammasi','all'],['Old devor','Qorin old devori'],['Yon devor','yon'],['Orqa devor','Qorin orqa devori'],['Faqat suyaklar','bones']],
+   intro:'Modeldagi mushakni bosing yoki ro‘yxatdan tanlang. Yon devorda uch qavat bor: tashqi qiyshiq mushakni «Yashirish» bilan olsangiz, ichki qiyshiq, keyin ko‘ndalang mushak ko‘rinadi. «Qo‘shimcha ma’lumot» bo‘limida qavatlar, chov kanali, qon bilan ta’minlanish va klinik ahamiyati jadvallari bor.',
+   izoh:QORIN_IZOH},
+ oyoq:{glb:'3d/oyoq.glb',rows:OYOQ_MUSHAKLAR,bolim:OYOQ_BOLIM,qism:OYOQ_QISM,chap:OYOQ_CHAP,nom:'Oyoq mushaklari',manba:'«Oyoq mushaklari» jadvali (4 ta kitob asosida)',cam:[-1.4,0.9,1.6],
+   tools:[['Hammasi','all'],['Chanoq-son','c'],['Son','s'],['Boldir','b'],['Panja','p'],['Faqat suyaklar','bones']],
+   intro:'O‘ng oyoq mushaklari. Mushakni bosing yoki ro‘yxatdan tanlang. Ustki mushaklarni «Yashirish» bilan olib, chuqur qavatlarni ko‘ring. «Topografiya va tasnif» bo‘limida tarsal tunnel, taqim chuqurchasi, kanallar va panja qavatlari haqida matn bor.'},
+};
+for(const [k,c] of Object.entries(REJIM)){Object.assign(c,{group:null,filtr:'all',hidden:new Set(),tomon:'ikki',iso:false,fma:{}}); c.rows.forEach((r,i)=>{r.i=i;r.fma.forEach(f=>c.fma[f]=r)})}
+const filtrOk=(C,r)=>C.filtr==='all'||C.filtr===r.s||C.filtr===r.guruh||(C.filtr==='yon'&&/yon devori/.test(r.guruh));
+async function mushakMode(C){
+  if(!C.group){
+    const g=await loadGLB(C.glb); C.mus=[];C.ctx=[];
+    const chap=new Set(C.chap);
+    g.traverse(o=>{ if(!o.isMesh) return; o.geometry.computeVertexNormals();
+      const r=C.fma[o.name];
+      if(r){const base=r.s==='t'?new THREE.Color('#d9d2c0'):musColor(r.i*3+(r.s==='c'?5:0)), q=C.qism[o.name];
+        o.material=new THREE.MeshStandardMaterial({color:base,roughness:.5,transparent:true,side:THREE.DoubleSide});
+        Object.assign(o.userData,{muskul:true,row:r,base,chap:chap.has(o.name),nom:(r.uz||r.lat)+(q?' — '+q:'')+(chap.has(o.name)?' (chap)':''),lat:r.lat}); C.mus.push(o);
+      } else {const q=SKELET_QISMLAR.find(x=>x[0]===o.name);
+        o.material=new THREE.MeshStandardMaterial({color:BONE,roughness:.62,transparent:true,opacity:.6,depthWrite:false});
+        if(q) Object.assign(o.userData,{fma:q[0],id:q[1],side:q[2],extra:q[3]},nomi({fma:q[0],id:q[1],side:q[2],extra:q[3]}));
+        else Object.assign(o.userData,{nom:o.name==='FMA24474'?'Son suyagi (o‘ng)':'Son suyagi (chap)',lat:'Femur',id:'son'});
+        o.userData.base=BONE.clone(); C.ctx.push(o)}
+    });
+    C.group=g;
+  }
+  setRoot(C.group); pickables=[...C.mus,...C.ctx];
+  camera.position.set(...C.cam); fit(C.group,1.0);
+  tools(C.tools,C.filtr,k=>{C.filtr=k;mVis()});
+  $('#ctrl').style.display='flex';
+  $('#ctrl').innerHTML=`<label style="flex:0 0 auto;min-width:0">Tomon
+     <select id="tomon" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px"><option value="ikki">Ikkala tomon</option><option value="o">Faqat o‘ng</option></select></label>
+    <label style="flex:0 0 auto;min-width:0"><input type="checkbox" id="iso" ${C.iso?'checked':''}> Faqat tanlangan</label>
+    <button class="tb" id="unhide" style="display:none">👁 Yashirilganlarni qaytarish</button>
+    <span style="color:var(--muted);flex:1;text-align:right">Ustki mushakni «Yashirish» bilan olib, chuqur qavatlarni ko‘ring</span>`;
+  $('#tomon').value=C.tomon; $('#tomon').onchange=e=>{C.tomon=e.target.value;mVis()};
+  $('#iso').onchange=e=>{C.iso=e.target.checked;mVis()};
+  $('#unhide').onclick=()=>{C.hidden.clear();mVis();mList()};
+  mVis(); mList(); mInfo(); mPaint();
+}
+const CUR=()=>REJIM[mode];
+function mVis(){
+  const C=CUR(), r=selRow();
+  for(const o of C.mus){const u=o.userData;
+    let v=filtrOk(C,u.row)&&C.filtr!=='bones'&&!C.hidden.has(u.row.i)&&!(C.tomon==='o'&&u.chap);
+    if(C.iso&&r) v=u.row===r&&!(C.tomon==='o'&&u.chap);
+    o.visible=v}
+  for(const o of C.ctx) o.visible=!(C.tomon==='o'&&(o.userData.side==='c'||o.name==='FMA24475'));
+  const b=$('#unhide'); if(b) b.style.display=C.hidden.size?'inline-block':'none';
+}
+function mPaint(){const C=CUR(), r=selRow();
+  for(const o of C.mus){const u=o.userData;
+    if(u.row===r){o.material.color.copy(HI).lerp(u.base,.3);o.material.emissive.copy(HI).multiplyScalar(.35)}
+    else{o.material.color.copy(u.base);o.material.emissive.set(0)}}}
+function mList(){
+  const C=CUR(), q=$('#srch').value.trim().toLowerCase(), r=selRow(); let html='';
+  for(const [s,t] of Object.entries(C.bolim)){
+    const rows=C.rows.filter(x=>x.s===s&&(!q||(x.uz+' '+x.lat).toLowerCase().includes(q)));
+    if(!rows.length) continue;
+    html+=`<h5>${t}<span>${rows.length}</span></h5>`; let g=null;
+    for(const x of rows){
+      if(x.guruh!==g&&x.s!=='q'){g=x.guruh; html+=`<div style="font-size:11.5px;color:var(--muted);padding:6px 10px 2px">${esc(g)}</div>`}
+      html+=`<div class="it ${x===r?'on':''}" data-r="${x.i}"><span style="flex:1">${esc(x.uz||x.lat)}${C.hidden.has(x.i)?' <small>(yashirin)</small>':''}</span>${x.fma.length||x.s==='q'?'':'<small>3D yo‘q</small>'}</div>`}
+  }
+  $('#list').innerHTML=html||'<p class="empty" style="padding:0 10px">Hech narsa topilmadi.</p>';
+  $('#list').querySelectorAll('.it').forEach(e=>e.onclick=()=>{
+    const x=C.rows[+e.dataset.r]; C.hidden.delete(x.i);
+    if(x.fma.length&&!filtrOk(C,x)){C.filtr='all';document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.k==='all'))}
+    select(C.mus.find(m=>m.userData.row===x)||{row:x},false)});
+}
+function mInfo(){
+  const C=CUR(), o=selected, r=selRow(), u=o?.userData;
+  if(r&&(r.tbl||r.s==='q')){
+    $('#info').innerHTML=`<div class="num">${esc(C.bolim.q)}</div><h3>${esc(r.lat)}</h3>${r.tbl?jadvalHtml(r.tbl):''}${(r.notes||[]).map(n=>`<p style="white-space:pre-line;margin-top:12px">${esc(n)}</p>`).join('')}<p class="note">Matn: ${C.manba}.</p>`;
+  } else if(r){
+    const q=r.qism&&o?.name?r.qism[o.name]:null;
+    $('#info').innerHTML=`<div class="num">${esc(C.bolim[r.s])}${r.guruh&&r.guruh.toLowerCase()!==String(C.bolim[r.s]).toLowerCase()?' · '+esc(r.guruh):''}</div><h3>${esc(r.uz||r.lat)}</h3><div class="lat">${esc(r.uz?r.lat:'')}</div>
+     ${r.fma.length?'':`<p style="color:var(--warm)">${esc(r.izoh||'Bu tuzilmaning 3D modeli yo‘q, faqat matn.')}</p>`}
+     ${kvHtml(r.f)}
+     ${q?`<div class="num" style="margin:4px 0 8px">Tanlangan qism: ${esc(q.nom)}</div>${kvHtml(q.f)}`:''}
+     ${boshqaMatnlar(r,mode)}
+     ${r.fma.length?`<div class="acts"><button class="btn ghost" id="hide">🙈 Yashirish</button><button class="btn ghost" id="focus">🎯 Markazga</button></div>`:''}
+     <p class="note">Matn: ${C.manba}.</p>`;
+    if($('#hide')) $('#hide').onclick=()=>{C.hidden.add(r.i); select(null,false)};
+    if($('#focus')) $('#focus').onclick=()=>{const b=new THREE.Box3(); C.mus.filter(m=>m.userData.row===r&&m.visible).forEach(m=>b.expandByObject(m)); const t=new THREE.Mesh(new THREE.BoxGeometry(...b.getSize(new THREE.Vector3()).toArray())); t.position.copy(b.getCenter(new THREE.Vector3())); fit(t,1.6)};
+  } else if(o){
+    $('#info').innerHTML=`<div class="num">Suyak</div><h3>${esc(u.nom)}</h3><div class="lat">${esc(u.lat)}</div>`;
+  } else $('#info').innerHTML=`<div class="num">${C.nom} · ${C.rows.filter(x=>x.s!=='q').length} ta</div><h3>Mushakni tanlang</h3><p>${C.intro}</p>${(C.izoh||[]).map(n=>`<p style="white-space:pre-line">${esc(n)}</p>`).join('')}`;
+}
+
+// ---------- umumiy ----------
+function setRoot(g){ if(root) scene.remove(root); root=g; scene.add(g); selected=null; $('#load').style.display='none'}
+function tools(list,on,cb){
+  $('#tools').innerHTML=list.map(([t,k])=>`<button class="tb ${k===on?'on':''}" data-k="${k}">${t}</button>`).join('');
+  $('#tools').querySelectorAll('.tb').forEach(b=>b.onclick=()=>{const r=cb(b.dataset.k); if(r!=='keep'){$('#tools').querySelectorAll('.tb').forEach(x=>{if(x.dataset.k!=='play')x.classList.toggle('on',x===b)})}});
+}
+function paint(o,on){ if(!o||!o.material) return; const u=o.userData;
+  if(mode!=='skelet'&&u.muskul) return; // qol rejimida rang updateArm() da
+  if(on){o.material.emissive.copy(HI).multiplyScalar(.45); if(u.base) o.material.color.copy(HI).lerp(u.base,.35)}
+  else {o.material.emissive.set(0); if(u.base) o.material.color.copy(u.base)}}
+function select(o,frame){
+  if(selected&&selected!==o) paint(selected,false);
+  selected=o; if(o) paint(o,true);
+  if(mode==='skelet'){applyVis(); skeletInfo(o); skeletList(); if(o&&frame) fit(o,SK.iso?1.6:2.6)}
+  else if(REJIM[mode]){mVis(); mInfo(); mList(); mPaint()}
+  else {qolVis(); qolInfo(); qolList(); updateArm()}
+  const it=document.querySelector('.it.on'); it&&it.scrollIntoView({block:'nearest'});
+}
+function pick(e){
+  const r=renderer.domElement.getBoundingClientRect();
+  ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(ptr,camera);
+  const hit=ray.intersectObjects(pickables.filter(o=>o.visible&&o.material.opacity>.5),false)[0];
+  return hit?.object;
+}
+let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return; select(pick(e)||null,false)});
+renderer.domElement.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return;
+  const o=pick(e); if(o){const r=view.getBoundingClientRect(); tip.style.display='block'; tip.textContent=o.userData.nom+(o.userData.tomon?` (${o.userData.tomon})`:''); tip.style.left=(e.clientX-r.left+14)+'px'; tip.style.top=(e.clientY-r.top+10)+'px'} else tip.style.display='none'});
+renderer.domElement.addEventListener('pointerleave',()=>tip.style.display='none');
+$('#srch').oninput=()=>mode==='skelet'?skeletList():REJIM[mode]?mList():qolList();
+
+async function setMode(m){
+  if(m===mode) return; mode=m;
+  document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $('#load').style.display='grid'; $('#srch').value='';
+  try{ m==='skelet'?await skeletMode():REJIM[m]?await mushakMode(REJIM[m]):await qolMode() }
+  catch(err){ console.error(err); $('#load').textContent='Modelni yuklab bo‘lmadi. Sahifani server orqali oching (python -m http.server).' }
+  try{history.replaceState(null,'',m!=='skelet'?'?rejim='+m+(P.has('embed')?'&embed':''):location.pathname+(P.toString()&&P.get('rejim')!=='qol'?'?'+P.toString():''))}catch(e){}
+}
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+setMode(['qol','orqa','qorin','oyoq'].includes(P.get('rejim'))?P.get('rejim'):'skelet');
+
+let last=performance.now(), dirn=1;
+renderer.setAnimationLoop(t=>{
+  const dt=Math.min(.05,(t-last)/1000); last=t;
+  if(mode==='qol'&&Q.play&&Q.group){Q.ang+=dirn*dt*55; if(Q.ang>=130){Q.ang=130;dirn=-1} if(Q.ang<=0){Q.ang=0;dirn=1} updateArm()}
+  controls.update(); renderer.render(scene,camera);
+});
+</script>
+</body>
+</html>

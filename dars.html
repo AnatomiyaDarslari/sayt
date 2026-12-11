@@ -52,6 +52,7 @@ h1{font-family:var(--serif);font-size:48px;line-height:1.08;margin:10px 0 4px}
   </div>
 </div>
 <script src="data.js"></script>
+<script src="3d/qismlar.js"></script>
 <script>
 const $=s=>document.querySelector(s), ALL=barchaMavzular();
 const id=new URLSearchParams(location.search).get('id')||ALL.find(m=>m.f).id;
@@ -63,7 +64,8 @@ $('#side').innerHTML=BOLIMLAR.map(b=>`<h5>${b.ico} ${b.nom}</h5>`+b.mavzular.map
 if(innerWidth>900)setTimeout(()=>document.querySelector('aside .cur')?.scrollIntoView({block:'center'}),50);
 
 const VIDS=mavzuVideolari(m.id);
-const TABS=[['nazariya','📖 Nazariya',!!m.f],['rasm','🖼️ Rasmlar',!!m.rasmlar],['video','🎬 Video'+(VIDS.length?' ('+VIDS.length+')':''),VIDS.length>0],['3d','🧊 3D model',!!m.model3d],['test','📝 Test',!!m.test]];
+const HAS3D=!!m.model3d||(typeof SKELET_QISMLAR!=='undefined'&&SKELET_QISMLAR.some(q=>q[1]===m.id));
+const TABS=[['nazariya','📖 Nazariya',!!m.f],['rasm','🖼️ Rasmlar',!!m.rasmlar],['video','🎬 Video'+(VIDS.length?' ('+VIDS.length+')':''),VIDS.length>0],['3d','🧊 3D model',HAS3D],['test','📝 Test',!!m.test]];
 $('#ltabs').innerHTML=TABS.map(([k,n,ok])=>`<button class="lt" data-k="${k}">${n} ${ok?'':'<small>· tez orada</small>'}</button>`).join('');
 const SOON={nazariya:['📖','Nazariya tayyorlanmoqda','Bu mavzu bo‘yicha to‘liq matn yozilmoqda. Telegram kanalimizda e’lon qilinadi.'],
  rasm:['🖼️','Rasmlar tez orada','Belgilangan atlas rasmlari va sxemalar 2-bosqichda qo‘shiladi.'],
@@ -74,6 +76,7 @@ function show(k){document.querySelectorAll('.lt').forEach(b=>b.classList.toggle(
    fr.onload=()=>{try{fr.style.height=fr.contentDocument.documentElement.scrollHeight+40+'px'}catch(e){}};
    const r=JSON.parse(localStorage.getItem('ad_read')||'[]');if(!r.includes(m.id)){r.push(m.id);localStorage.setItem('ad_read',JSON.stringify(r));}}
  else if(k==='video'&&VIDS.length)p.innerHTML=`<div class="vgrid">${VIDS.map(v=>`<figure><video src="video/${v.f}.mp4" poster="video/${v.f}.jpg" controls preload="none" playsinline></video><figcaption><span class="tag ok">${v.tur}</span> ${v.nom}</figcaption></figure>`).join('')}</div>`;
+ else if(k==='3d'&&HAS3D)p.innerHTML=`<iframe src="3d.html?embed&suyak=${m.id}" title="${m.nom} — 3D" style="height:80vh;min-height:520px" allow="fullscreen"></iframe><div style="background:var(--panel);padding:10px 16px;font-size:13px"><a href="3d.html?suyak=${m.id}" style="color:var(--hi)">To‘liq ekranda ochish →</a></div>`;
  else if(k==='test'&&m.test){const[a,b]=[`https://anatomiyadarslari.github.io/${m.test}/`];p.innerHTML=`<div class="soon"><div class="big">📝</div><h3>${m.nom} — test</h3><p>Testni yangi oynada boshlang. Natija o‘qituvchiga yuboriladi.</p><a class="btn grad" target="_blank" rel="noopener" href="${a}">Testni boshlash →</a></div>`;}
  else{const[ic,h,t]=SOON[k];p.innerHTML=`<div class="soon"><div class="big">${ic}</div><h3>${h}</h3><p>${t}</p><a class="btn ghost" href="https://t.me/IMS_LC" target="_blank" rel="noopener">Kanalga obuna bo‘lish</a></div>`;}}
 document.querySelectorAll('.lt').forEach(b=>b.onclick=()=>show(b.dataset.k));show(m.f?'nazariya':VIDS.length?'video':'nazariya');

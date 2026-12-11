@@ -14,6 +14,7 @@ const BOLIMLAR = [
   {id:'bel-umurtqalari', nom:'Bel umurtqalari L1–L5 (umumiy)', lat:'Vertebrae lumbales', f:'bel-umurtqalari'},
   {id:'dumgaza', nom:'Dumg‘aza suyagi', lat:'Os sacrum', f:'dumgaza'},
   {id:'dum', nom:'Dum suyagi', lat:'Os coccygis', f:'dum'},
+  {id:'qovurgalar', nom:'Qovurg‘alar I–XII (umumiy)', lat:'Costae', f:'qovurgalar'},
   {id:'qovurga-1', nom:'I qovurg‘a jufti', lat:'Costa I', f:'qovurga-1'},
   {id:'qovurga-2', nom:'II qovurg‘a jufti', lat:'Costa II', f:'qovurga-2'},
   {id:'qovurga-3', nom:'III qovurg‘a jufti', lat:'Costa III', f:'qovurga-3'},
@@ -220,6 +221,7 @@ const GURUHLAR = [
    {
     "nom": "Qovurg‘alar",
     "ids": [
+     "qovurgalar",
      "qovurga-1",
      "qovurga-2",
      "qovurga-3",

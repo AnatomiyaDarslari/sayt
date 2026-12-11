@@ -53,6 +53,7 @@ const BOLIMLAR = [
   {id:'yelka', nom:'Yelka suyagi', lat:'Humerus', f:'yelka', test:'humerus'},
   {id:'tirsak', nom:'Tirsak suyagi', lat:'Ulna', f:'tirsak', test:'bilak-panja'},
   {id:'bilak', nom:'Bilak suyagi', lat:'Radius', f:'bilak'},
+  {id:'kaft', nom:'Kaft sohasi suyaklari (umumiy)', lat:'Ossa manus', f:'kaft'},
   {id:'q-qayiqsimon', nom:'Qayiqsimon suyak', lat:'Os scaphoideum', f:'q-qayiqsimon'},
   {id:'q-yarimoysimon', nom:'Yarimoysimon suyak', lat:'Os lunatum', f:'q-yarimoysimon'},
   {id:'q-uchqirrali', nom:'Uch qirrali suyak', lat:'Os triquetrum', f:'q-uchqirrali'},
@@ -306,6 +307,7 @@ const GURUHLAR = [
    {
     "nom": "Qo‘l panjasi suyaklari",
     "ids": [
+     "kaft",
      "q-qayiqsimon",
      "q-yarimoysimon",
      "q-uchqirrali",

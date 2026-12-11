@@ -268,7 +268,76 @@ function skeletInfo(o){
 const Q={group:null,ang:0,kg:2,play:false,bolim:'all',hidden:new Set()};
 const tmpV=new THREE.Vector3();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function musColor(i){return new THREE.Color().setHSL((352+((i*37)%16)-8)/360,.42,.38+((i*13)%10)/100)}
+function musColor(i){return new THREE.Color().setHSL((((i*37)%12)-4+360)%360/360,.6,.31+((i*13)%8)/100)}
+// ---- Real mushak ko'rinishi: tolalar (bump), pay (tendon) uchlari, nam yaltiroqlik ----
+function tolaAtribut(geo){
+  const P=geo.attributes.position, n=P.count; if(n<4) return 0;
+  let cx=0,cy=0,cz=0; for(let i=0;i<n;i++){cx+=P.getX(i);cy+=P.getY(i);cz+=P.getZ(i)} cx/=n;cy/=n;cz/=n;
+  const C=[0,0,0,0,0,0]; // xx xy xz yy yz zz
+  for(let i=0;i<n;i++){const x=P.getX(i)-cx,y=P.getY(i)-cy,z=P.getZ(i)-cz;C[0]+=x*x;C[1]+=x*y;C[2]+=x*z;C[3]+=y*y;C[4]+=y*z;C[5]+=z*z}
+  const M=v=>[C[0]*v[0]+C[1]*v[1]+C[2]*v[2],C[1]*v[0]+C[3]*v[1]+C[4]*v[2],C[2]*v[0]+C[4]*v[1]+C[5]*v[2]];
+  const nr=v=>{const l=Math.hypot(...v)||1;return v.map(a=>a/l)};
+  let a=nr([1,.7,.3]); for(let k=0;k<40;k++) a=nr(M(a));
+  let b=nr([-a[1],a[0],0]); if(Math.hypot(a[0],a[1])<.1) b=[1,0,0];
+  b=nr(b.map((x,i)=>x-a[i]*(b[0]*a[0]+b[1]*a[1]+b[2]*a[2]))); const c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const S=new Float32Array(n),U=new Float32Array(n),V=new Float32Array(n); let s0=1e9,s1=-1e9;
+  for(let i=0;i<n;i++){const x=P.getX(i)-cx,y=P.getY(i)-cy,z=P.getZ(i)-cz;S[i]=x*a[0]+y*a[1]+z*a[2];U[i]=x*b[0]+y*b[1]+z*b[2];V[i]=x*c[0]+y*c[1]+z*c[2];s0=Math.min(s0,S[i]);s1=Math.max(s1,S[i])}
+  const NB=36,L=s1-s0||1e-6,cnt=new Float32Array(NB),mu=new Float32Array(NB),mv=new Float32Array(NB),rr=new Float32Array(NB);
+  const bin=i=>Math.min(NB-1,Math.floor((S[i]-s0)/L*NB));
+  for(let i=0;i<n;i++){const k=bin(i);cnt[k]++;mu[k]+=U[i];mv[k]+=V[i]}
+  for(let k=0;k<NB;k++) if(cnt[k]){mu[k]/=cnt[k];mv[k]/=cnt[k]}
+  for(let i=0;i<n;i++){const k=bin(i);rr[k]+=(U[i]-mu[k])**2+(V[i]-mv[k])**2}
+  let rmax=0; for(let k=0;k<NB;k++){rr[k]=cnt[k]?Math.sqrt(rr[k]/cnt[k]):0; rmax=Math.max(rmax,rr[k])}
+  const tw=new Float32Array(NB);
+  if(L>rmax*3.5){ // cho'zinchoq mushak: uchlaridagi ingichka qism — pay
+    for(const dir of [1,-1]){for(let j=0;j<NB*.45;j++){const k=dir>0?j:NB-1-j; const q=rr[k]/rmax; if(q>.42) break; tw[k]=Math.min(1,(.42-q)/.12)}}
+  }
+  // har bir kesimda alohida bo'laklar (masalan, barmoqlarga boruvchi paylar): ingichka bo'lak uchlarda bo'lsa — pay
+  const thin=new Float32Array(n), byBin=Array.from({length:NB},()=>[]); for(let i=0;i<n;i++) byBin[bin(i)].push(i);
+  const G=.005, ss=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t)};
+  for(let k=0;k<NB;k++){const ids=byBin[k]; if(!ids.length) continue; const cell=new Map(), ck=i=>Math.floor(U[i]/G)+','+Math.floor(V[i]/G);
+    for(const i of ids){const c=ck(i); let a=cell.get(c); if(!a) cell.set(c,a=[]); a.push(i)}
+    const par=new Map(); const f=x=>{while(par.get(x)!==x){par.set(x,par.get(par.get(x)));x=par.get(x)}return x};
+    for(const c of cell.keys()) par.set(c,c);
+    for(const c of cell.keys()){const [x,y]=c.split(',').map(Number); for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const o=(x+dx)+','+(y+dy); if(cell.has(o)) par.set(f(c),f(o))}}
+    const cl=new Map(); for(const [c,a] of cell){const r=f(c); let q=cl.get(r); if(!q) cl.set(r,q=[]); q.push(...a)}
+    const sn=Math.abs((k+.5)/NB-.5)*2, endW=ss(.3,.5,sn);
+    for(const q of cl.values()){let mu_=0,mv_=0; for(const i of q){mu_+=U[i];mv_+=V[i]} mu_/=q.length;mv_/=q.length; let r2=0; for(const i of q) r2+=(U[i]-mu_)**2+(V[i]-mv_)**2;
+      const r=Math.sqrt(r2/q.length), w=(1-ss(.0018,.0032,r))*(1-ss(.25,.4,r/rmax))*endW; for(const i of q) thin[i]=w}
+  }
+  const A=new Float32Array(n*4);
+  for(let i=0;i<n;i++){const f=(S[i]-s0)/L*NB-.5,k0=Math.max(0,Math.min(NB-1,Math.floor(f))),k1=Math.min(NB-1,k0+1),t=Math.max(0,Math.min(1,f-k0));
+    A[i*4]=S[i];A[i*4+1]=U[i];A[i*4+2]=V[i];A[i*4+3]=Math.max(thin[i],tw[k0]*(1-t)+tw[k1]*t)}
+  geo.setAttribute('mf',new THREE.BufferAttribute(A,4)); return 1;
+}
+const TOLA_GLSL=`
+varying vec4 vMf;
+float mh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float mn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mh(i),mh(i+vec2(1,0)),f.x),mix(mh(i+vec2(0,1)),mh(i+vec2(1,1)),f.x),f.y);}
+float tola(){vec2 q=vMf.yz+vec2(vMf.x*.035,-vMf.x*.02);
+  float fas=smoothstep(.25,.75,mn(q*260.)); float ip=mn(q*900.+vMf.x*6.); float fine=mn(q*2400.);
+  return mix(.55*fas+.3*ip+.15*fine, .5+.5*mn(q*1600.+vMf.x*40.)*.4, vMf.w);}
+`;
+function mushakMaterial(o,base,ext={}){
+  const ok=tolaAtribut(o.geometry);
+  const m=new THREE.MeshPhysicalMaterial({color:base,roughness:.48,metalness:0,clearcoat:.35,clearcoatRoughness:.38,sheen:.25,sheenRoughness:.5,sheenColor:new THREE.Color('#ff9a8a'),transparent:true,...ext});
+  if(!ok) return m;
+  m.onBeforeCompile=sh=>{
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 mf;\nvarying vec4 vMf;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMf=mf;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+TOLA_GLSL)
+      .replace('#include <color_fragment>',`#include <color_fragment>
+        float tH=tola(); float tw=vMf.w;
+        diffuseColor.rgb*=mix(.72,1.12,tH);
+        vec3 payR=vec3(.86,.80,.70)*(.9+.1*tH); diffuseColor.rgb=mix(diffuseColor.rgb,payR*mix(vec3(1.),diffuseColor.rgb/max(.001,max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))),.12),tw);`)
+      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor*(1.1-.25*tH),.3,tw);')
+      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+        { float hh=tH*mix(.00045,.00012,tw); vec2 dH=vec2(dFdx(hh),dFdy(hh));
+          vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition); vec3 R1=cross(sy,normal), R2=cross(normal,sx);
+          float det=dot(sx,R1)*faceDirection; vec3 gr=sign(det)*(dH.x*R1+dH.y*R2); normal=normalize(abs(det)*normal-gr); }`);
+  };
+  m.customProgramCacheKey=()=>'mushak-tola';
+  return m;
+}
 async function qolMode(){
   if(!Q.group){
     const g=await loadGLB('3d/qol.glb');
@@ -278,7 +347,7 @@ async function qolMode(){
       const r=FMA2MUSHAK[o.name];
       if(r){
         const base=musColor(r.i);
-        o.material=new THREE.MeshStandardMaterial({color:base,roughness:.5,transparent:true});
+        o.material=mushakMaterial(o,base);
         const qism=r.fma.length>1?MUSHAK_QISM[o.name]:'';
         Object.assign(o.userData,{muskul:true,row:r,nom:r.uz+(qism?' — '+qism:''),lat:r.lat,g:GURUH_KEY[r.lat],deform:['s3','s4','s5'].includes(r.s),base});
         Q.mus.push(o);
@@ -505,7 +574,7 @@ async function mushakMode(C){
     g.traverse(o=>{ if(!o.isMesh) return; o.geometry.computeVertexNormals();
       const r=C.fma[o.name];
       if(r){const base=r.s==='t'?new THREE.Color('#d9d2c0'):musColor(r.i*3+(r.s==='c'?5:0)), q=C.qism[o.name];
-        o.material=new THREE.MeshStandardMaterial({color:base,roughness:.5,transparent:true,side:THREE.DoubleSide});
+        o.material=r.s==='t'?new THREE.MeshStandardMaterial({color:base,roughness:.5,transparent:true,side:THREE.DoubleSide}):mushakMaterial(o,base,{side:THREE.DoubleSide});
         Object.assign(o.userData,{muskul:true,row:r,base,chap:chap.has(o.name),nom:(r.uz||r.lat)+(q?' — '+q:'')+(chap.has(o.name)?' (chap)':''),lat:r.lat}); C.mus.push(o);
       } else {const q=SKELET_QISMLAR.find(x=>x[0]===o.name);
         o.material=new THREE.MeshStandardMaterial({color:BONE,roughness:.62,transparent:true,opacity:.6,depthWrite:false});

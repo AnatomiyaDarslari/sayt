@@ -9,6 +9,7 @@ const BOLIMLAR = [
   {id:'suyak-umumiy', nom:'Suyaklar haqida umumiy ma’lumot', lat:'Osteologia generalis'},
  ]},
  { id:'osteo', ico:'🦴', nom:'Osteologiya', lat:'Osteologia', izoh:'Suyaklar haqidagi ta’limot', rang:'#f2c14e', mavzular:[
+  {id:'boyin-umurtqalari', nom:'Bo‘yin umurtqalari C1–C7 (umumiy)', lat:'Vertebrae cervicales', f:'boyin-umurtqalari'},
   {id:'umurtqa-c1', nom:'1-bo‘yin umurtqasi — Atlas', lat:'Vertebra cervicalis 1', f:'umurtqa-c1', test:'umurtqa'},
   {id:'umurtqa-c2', nom:'2-bo‘yin umurtqasi — Axis', lat:'Vertebra cervicalis 2', f:'umurtqa-c2'},
   {id:'umurtqa-c3', nom:'3-bo‘yin umurtqasi — Tipik umurtqa', lat:'Vertebra cervicalis 3', f:'umurtqa-c3'},
@@ -16,6 +17,7 @@ const BOLIMLAR = [
   {id:'umurtqa-c5', nom:'5-bo‘yin umurtqasi — Tipik umurtqa', lat:'Vertebra cervicalis 5', f:'umurtqa-c5'},
   {id:'umurtqa-c6', nom:'6-bo‘yin umurtqasi — Tipik umurtqa', lat:'Vertebra cervicalis 6', f:'umurtqa-c6'},
   {id:'umurtqa-c7', nom:'7-bo‘yin umurtqasi — Prominens', lat:'Vertebra cervicalis 7', f:'umurtqa-c7'},
+  {id:'kokrak-umurtqalari', nom:'Ko‘krak umurtqalari T1–T12 (umumiy)', lat:'Vertebrae thoracicae', f:'kokrak-umurtqalari'},
   {id:'umurtqa-t1', nom:'I ko‘krak umurtqasi', lat:'Vertebra thoracica I', f:'umurtqa-t1'},
   {id:'umurtqa-t2', nom:'II ko‘krak umurtqasi', lat:'Vertebra thoracica II', f:'umurtqa-t2'},
   {id:'umurtqa-t3', nom:'III ko‘krak umurtqasi', lat:'Vertebra thoracica III', f:'umurtqa-t3'},
@@ -28,6 +30,7 @@ const BOLIMLAR = [
   {id:'umurtqa-t10', nom:'X ko‘krak umurtqasi', lat:'Vertebra thoracica X', f:'umurtqa-t10'},
   {id:'umurtqa-t11', nom:'XI ko‘krak umurtqasi', lat:'Vertebra thoracica XI', f:'umurtqa-t11'},
   {id:'umurtqa-t12', nom:'XII ko‘krak umurtqasi', lat:'Vertebra thoracica XII', f:'umurtqa-t12'},
+  {id:'bel-umurtqalari', nom:'Bel umurtqalari L1–L5 (umumiy)', lat:'Vertebrae lumbales', f:'bel-umurtqalari'},
   {id:'umurtqa-l1', nom:'I bel umurtqasi', lat:'Vertebra lumbalis I', f:'umurtqa-l1'},
   {id:'umurtqa-l2', nom:'II bel umurtqasi', lat:'Vertebra lumbalis II', f:'umurtqa-l2'},
   {id:'umurtqa-l3', nom:'III bel umurtqasi', lat:'Vertebra lumbalis III', f:'umurtqa-l3'},
@@ -209,6 +212,7 @@ const GURUHLAR = [
    {
     "nom": "Bo‘yin umurtqalari",
     "ids": [
+     "boyin-umurtqalari",
      "umurtqa-c1",
      "umurtqa-c2",
      "umurtqa-c3",
@@ -221,6 +225,7 @@ const GURUHLAR = [
    {
     "nom": "Ko‘krak umurtqalari",
     "ids": [
+     "kokrak-umurtqalari",
      "umurtqa-t1",
      "umurtqa-t2",
      "umurtqa-t3",
@@ -238,6 +243,7 @@ const GURUHLAR = [
    {
     "nom": "Bel umurtqalari",
     "ids": [
+     "bel-umurtqalari",
      "umurtqa-l1",
      "umurtqa-l2",
      "umurtqa-l3",

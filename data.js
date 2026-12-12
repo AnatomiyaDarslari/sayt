@@ -15,18 +15,6 @@ const BOLIMLAR = [
   {id:'dumgaza', nom:'Dumg‘aza suyagi', lat:'Os sacrum', f:'dumgaza'},
   {id:'dum', nom:'Dum suyagi', lat:'Os coccygis', f:'dum'},
   {id:'qovurgalar', nom:'Qovurg‘alar I–XII (umumiy)', lat:'Costae', f:'qovurgalar'},
-  {id:'qovurga-1', nom:'I qovurg‘a jufti', lat:'Costa I', f:'qovurga-1'},
-  {id:'qovurga-2', nom:'II qovurg‘a jufti', lat:'Costa II', f:'qovurga-2'},
-  {id:'qovurga-3', nom:'III qovurg‘a jufti', lat:'Costa III', f:'qovurga-3'},
-  {id:'qovurga-4', nom:'IV qovurg‘a jufti', lat:'Costa IV', f:'qovurga-4'},
-  {id:'qovurga-5', nom:'V qovurg‘a jufti', lat:'Costa V', f:'qovurga-5'},
-  {id:'qovurga-6', nom:'VI qovurg‘a jufti', lat:'Costa VI', f:'qovurga-6'},
-  {id:'qovurga-7', nom:'VII qovurg‘a jufti', lat:'Costa VII', f:'qovurga-7'},
-  {id:'qovurga-8', nom:'VIII qovurg‘a jufti', lat:'Costa VIII', f:'qovurga-8'},
-  {id:'qovurga-9', nom:'IX qovurg‘a jufti', lat:'Costa IX', f:'qovurga-9'},
-  {id:'qovurga-10', nom:'X qovurg‘a jufti', lat:'Costa X', f:'qovurga-10'},
-  {id:'qovurga-11', nom:'XI qovurg‘a jufti', lat:'Costa XI', f:'qovurga-11'},
-  {id:'qovurga-12', nom:'XII qovurg‘a jufti', lat:'Costa XII', f:'qovurga-12'},
   {id:'tosh', nom:'To‘sh suyagi', lat:'Sternum', f:'tosh'},
   {id:'omrov', nom:'O‘mrov suyagi', lat:'Clavicula', f:'omrov', test:'kurak-omrov'},
   {id:'kurak', nom:'Kurak suyagi', lat:'Scapula', f:'kurak'},
@@ -221,19 +209,7 @@ const GURUHLAR = [
    {
     "nom": "Qovurg‘alar",
     "ids": [
-     "qovurgalar",
-     "qovurga-1",
-     "qovurga-2",
-     "qovurga-3",
-     "qovurga-4",
-     "qovurga-5",
-     "qovurga-6",
-     "qovurga-7",
-     "qovurga-8",
-     "qovurga-9",
-     "qovurga-10",
-     "qovurga-11",
-     "qovurga-12"
+     "qovurgalar"
     ]
    },
    {

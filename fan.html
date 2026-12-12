@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fan — anatomiyadarslari.uz</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{min-height:70vh;display:grid;place-items:center;text-align:center;padding:60px 0}
+.ic{font-size:64px}
+h1{font-family:var(--serif);font-size:clamp(38px,6vw,64px);margin:10px 0 4px}
+.lat{color:var(--muted);font-style:italic;font-size:18px}
+.box{margin:30px auto;max-width:520px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="index.html"><span class="mark">✦</span>anatomiyadarslari<small>.uz</small></a>
+  <nav><a href="index.html#fanlar">Fanlar</a><a href="anatomiya.html">Anatomiya</a></nav>
+</div></header>
+<main><div class="wrap"><div id="c"></div></div></main>
+<script src="data.js"></script>
+<script>
+const id=new URLSearchParams(location.search).get('id');
+const f=FANLAR.find(x=>x.id===id);
+if(f&&f.url) location.replace(f.url);
+const c=document.getElementById('c');
+if(!f){c.innerHTML='<h1>Fan topilmadi</h1><a class="btn grad" href="index.html">Bosh sahifaga</a>';}
+else{
+  document.title=f.nom+' — anatomiyadarslari.uz';
+  c.innerHTML=`<div class="ic">${f.ico}</div><h1 style="color:${f.rang}">${f.nom}</h1><div class="lat">${f.lat}</div>
+  <div class="box">Bu fan bo‘yicha darslar tayyorlanmoqda. Tez orada shu yerda paydo bo‘ladi.</div>
+  <a class="btn ghost" href="index.html#fanlar">← Barcha fanlar</a>`;
+}
+</script>
+</body>
+</html>

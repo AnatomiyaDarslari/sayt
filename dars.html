@@ -38,7 +38,7 @@ h1{font-family:var(--serif);font-size:48px;line-height:1.08;margin:10px 0 4px}
 <body>
 <header><div class="nav">
   <a class="logo" href="index.html"><span class="mark">✦</span>anatomiyadarslari<small>.uz</small></a>
-  <nav><a href="index.html#tizimlar">Bo‘limlar</a><a href="index.html#atlas">Atlas</a><a href="index.html#kurs">Darslar</a><a href="index.html#testlar">Testlar</a></nav>
+  <nav><a href="anatomiya.html#tizimlar">Bo‘limlar</a><a href="anatomiya.html#atlas">Atlas</a><a href="anatomiya.html#kurs">Darslar</a><a href="anatomiya.html#testlar">Testlar</a></nav>
   <a class="btn grad" href="https://t.me/IMS_LC" target="_blank" rel="noopener">Telegram</a>
 </div></header>
 <div class="wrap">
@@ -58,7 +58,7 @@ const $=s=>document.querySelector(s), ALL=barchaMavzular();
 const id=new URLSearchParams(location.search).get('id')||ALL.find(m=>m.f).id;
 const i=ALL.findIndex(m=>m.id===id||m.f===id), m=ALL[Math.max(0,i)];
 document.title=m.nom+' — anatomiyadarslari.uz';
-$('#crumb').innerHTML=`<a href="index.html">Bosh sahifa</a> / ${m.bolim.ico} ${m.bolim.nom}`;
+$('#crumb').innerHTML=`<a href="index.html">Bosh sahifa</a> / <a href="anatomiya.html">Anatomiya</a> / ${m.bolim.ico} ${m.bolim.nom}`;
 $('#t').textContent=m.nom;$('#l').textContent=m.lat;
 $('#side').innerHTML=BOLIMLAR.map(b=>`<h5>${b.ico} ${b.nom}</h5>`+b.mavzular.map(x=>`<a class="${x.f?'ok':''} ${x.id===m.id?'cur':''}" href="dars.html?id=${x.id}">${x.f?'':'· '}${x.nom}</a>`).join('')).join('');
 if(innerWidth>900)setTimeout(()=>document.querySelector('aside .cur')?.scrollIntoView({block:'center'}),50);

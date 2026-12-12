@@ -109,10 +109,12 @@ const BOLIMLAR = [
  { id:'artro', ico:'🔗', nom:'Artrologiya', lat:'Arthrologia', izoh:'Suyaklar birikmasi', rang:'#7bd389', mavzular:[
   {id:'birlashuvlar', nom:'Birlashuvlar jadvali (umumiy)', lat:'Juncturae ossium', f:'birlashuvlar'},
   {id:'birikma-turlari', nom:'Suyak birikmalari turlari', lat:'Juncturae ossium'},
-  {id:'umurtqa-birikma', nom:'Umurtqalar birikmasi', lat:'Articulationes columnae vertebralis'},
+  {id:'kalla-birlashuvlari', nom:'Kalla birlashuvlari', lat:'Juncturae cranii', f:'kalla-birlashuvlari'},
+  {id:'umurtqa-birikma', nom:'Umurtqa pog‘onasi birlashuvlari', lat:'Articulationes columnae vertebralis', f:'umurtqa-birikma'},
+  {id:'kokrak-qafasi-birlashuvlari', nom:'Ko‘krak qafasi birlashuvlari', lat:'Juncturae thoracis', f:'kokrak-qafasi-birlashuvlari'},
   {id:'chakka-jag-bogimi', nom:'Chakka-pastki jag‘ bo‘g‘imi', lat:'Art. temporomandibularis'},
-  {id:'qol-bogimlari', nom:'Qo‘l bo‘g‘imlari', lat:'Articulationes membri superioris'},
-  {id:'oyoq-bogimlari', nom:'Oyoq bo‘g‘imlari', lat:'Articulationes membri inferioris'},
+  {id:'qol-bogimlari', nom:'Qo‘l bo‘g‘imlari', lat:'Articulationes membri superioris', f:'qol-bogimlari'},
+  {id:'oyoq-bogimlari', nom:'Oyoq bo‘g‘imlari', lat:'Articulationes membri inferioris', f:'oyoq-bogimlari'},
  ]},
  { id:'mio', ico:'💪', nom:'Miologiya', lat:'Myologia', izoh:'Muskullar', rang:'#ef6f6c', mavzular:[
   {id:'bosh-muskul', nom:'Bosh muskullari', lat:'Musculi capitis'},

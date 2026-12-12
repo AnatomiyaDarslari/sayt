@@ -413,16 +413,3 @@ const VIDEOLAR = [
  {f:'guess01', mavzu:'boyin-umurtqalari', nom:'Bu qaysi suyak? 5 soniyada toping', tur:'Test'},
 ];
 function mavzuVideolari(id){ return VIDEOLAR.filter(v=>v.mavzu===id); }
-
-// Fanlar (bosh sahifadagi javon). url bo'lsa — tayyor fan; bo'lmasa fan.html?id=... "tez orada".
-const FANLAR = [
- {id:'anatomiya', nom:'Anatomiya', lat:'Anatomia', ico:'🦴', rang:'#4fd1c5', url:'anatomiya.html'},
- {id:'lotin', nom:'Lotin tili', lat:'Lingua Latina', ico:'📜', rang:'#c9a227'},
- {id:'farmakologiya', nom:'Farmakologiya', lat:'Pharmacologia', ico:'💊', rang:'#e0607e'},
- {id:'gistologiya', nom:'Gistologiya', lat:'Histologia', ico:'🔬', rang:'#9b8cff'},
- {id:'biokimyo', nom:'Biokimyo', lat:'Biochemia', ico:'🧪', rang:'#5fb36b'},
- {id:'fiziologiya', nom:'Fiziologiya', lat:'Physiologia', ico:'❤️', rang:'#e8783c'},
- {id:'patfiziologiya', nom:'Patologik fiziologiya', lat:'Pathophysiologia', ico:'📉', rang:'#d04b4b'},
- {id:'patanatomiya', nom:'Patologik anatomiya', lat:'Anatomia pathologica', ico:'🧫', rang:'#7a6cd6'},
- {id:'stomatologiya', nom:'Stomatologiya', lat:'Stomatologia', ico:'🦷', rang:'#4a9fd8'}
-];

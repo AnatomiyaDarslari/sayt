@@ -112,7 +112,7 @@ const BOLIMLAR = [
   {id:'kalla-birlashuvlari', nom:'Kalla birlashuvlari', lat:'Juncturae cranii', f:'kalla-birlashuvlari'},
   {id:'umurtqa-birikma', nom:'Umurtqa pog‘onasi birlashuvlari', lat:'Articulationes columnae vertebralis', f:'umurtqa-birikma'},
   {id:'kokrak-qafasi-birlashuvlari', nom:'Ko‘krak qafasi birlashuvlari', lat:'Juncturae thoracis', f:'kokrak-qafasi-birlashuvlari'},
-  {id:'chakka-jag-bogimi', nom:'Chakka-pastki jag‘ bo‘g‘imi', lat:'Art. temporomandibularis'},
+  {id:'chakka-jag-bogimi', nom:'Chakka-pastki jag‘ bo‘g‘imi', lat:'Art. temporomandibularis', f:'chakka-jag-bogimi'},
   {id:'qol-bogimlari', nom:'Qo‘l bo‘g‘imlari', lat:'Articulationes membri superioris', f:'qol-bogimlari'},
   {id:'oyoq-bogimlari', nom:'Oyoq bo‘g‘imlari', lat:'Articulationes membri inferioris', f:'oyoq-bogimlari'},
  ]},

@@ -107,6 +107,7 @@ const BOLIMLAR = [
   {id:'burun', nom:'Burun bo‘shlig‘i', lat:'Cavitas nasi', f:'burun'},
  ]},
  { id:'artro', ico:'🔗', nom:'Artrologiya', lat:'Arthrologia', izoh:'Suyaklar birikmasi', rang:'#7bd389', mavzular:[
+  {id:'birlashuvlar', nom:'Birlashuvlar jadvali (umumiy)', lat:'Juncturae ossium', f:'birlashuvlar'},
   {id:'birikma-turlari', nom:'Suyak birikmalari turlari', lat:'Juncturae ossium'},
   {id:'umurtqa-birikma', nom:'Umurtqalar birikmasi', lat:'Articulationes columnae vertebralis'},
   {id:'chakka-jag-bogimi', nom:'Chakka-pastki jag‘ bo‘g‘imi', lat:'Art. temporomandibularis'},

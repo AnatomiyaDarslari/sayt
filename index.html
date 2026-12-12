@@ -5,110 +5,218 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>anatomiyadarslari.uz — tibbiyot fanlari o‘zbek tilida</title>
 <meta name="description" content="Anatomiya, lotin tili, farmakologiya, gistologiya, biokimyo, fiziologiya va boshqa tibbiyot fanlari bo‘yicha o‘zbek tilidagi darslar.">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-.hero{text-align:center;padding:70px 0 10px}
-.hero h1{font-family:var(--serif);font-size:clamp(40px,7vw,78px);line-height:1.02;margin:0 0 18px;letter-spacing:-1px}
-.hero h1 i{background:linear-gradient(120deg,var(--hi),var(--hi2) 60%,var(--warm));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted);font-size:18px;max-width:600px;margin:0 auto 26px}
-.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
-.filters button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:7px 14px;border-radius:20px;cursor:pointer;font-size:14px}
-.filters button.on{background:var(--text);color:#000;border-color:var(--text)}
-/* JAVON */
-.shelfwrap{position:relative;margin:30px auto 0;max-width:1100px}
-.shelf{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:360px;padding:0 10px;perspective:1200px}
-.book{--c:#4fd1c5;position:relative;flex:0 0 auto;width:74px;border-radius:5px 5px 2px 2px;cursor:pointer;text-decoration:none;color:#fff;
- background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 18%,rgba(255,255,255,.12) 50%,transparent 80%,rgba(0,0,0,.35)),var(--c);
- box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 25px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .3s,opacity .3s;display:flex;flex-direction:column;align-items:center;padding:14px 0}
-.book::before,.book::after{content:"";position:absolute;left:8px;right:8px;height:2px;background:rgba(255,255,255,.35)}
-.book::before{top:44px}.book::after{bottom:44px}
-.book .ic{font-size:26px}
-.book .t{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.5px;margin:auto 0;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.book .l{font-size:9px;opacity:.75;letter-spacing:1px;text-transform:uppercase}
-.book:hover,.book:focus-visible{transform:translateY(-26px) rotateY(-8deg);filter:brightness(1.12);outline:none}
-.book.soon{filter:saturate(.55) brightness(.8)}
-.book.soon:hover{filter:saturate(.9)}
-.book.dim{opacity:.18}
-.book .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:10px;background:var(--warm);color:#000;padding:2px 7px;border-radius:10px;font-weight:700;white-space:nowrap}
-.plank{height:18px;border-radius:4px;background:linear-gradient(#3a2a1c,#22180f);box-shadow:0 18px 40px rgba(0,0,0,.6);margin:0 -10px}
-.cap{text-align:center;color:var(--muted);margin:22px 0 0;min-height:26px;font-family:var(--serif);font-style:italic;font-size:20px}
-/* KARTALAR */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{--c:#4fd1c5;position:relative;overflow:hidden;border-radius:18px;padding:26px;min-height:190px;background:var(--panel);border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.card::before{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:var(--c);filter:blur(60px);opacity:.28}
-.card:hover{transform:translateY(-4px);border-color:var(--c)}
-.card .ic{font-size:34px}
-.card h3{font-family:var(--serif);font-size:26px;margin:14px 0 2px}
-.card .lat{color:var(--muted);font-style:italic;font-size:14px}
-.card .st{margin-top:auto;padding-top:16px;font-size:13px;color:var(--c)}
+:root{--bg:#f7f3ea;--paper:#fffdf8;--ink:#1d1a16;--muted:#7a7266;--line:#e6dfd0;--gold:#f2c230;--gold2:#e0a91a;
+ --serif:"Playfair Display",Georgia,serif;--sans:Inter,system-ui,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* HEADER */
+header{position:sticky;top:0;z-index:20;background:rgba(247,243,234,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:22px;padding:12px 22px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:20px}
+.logo .mk{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-size:17px}
+.nav nav{display:flex;gap:20px;flex:1}
+.nav nav a{color:var(--muted);font-size:15px}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;background:var(--gold);color:var(--ink);font-weight:600;font-size:15px;border:0;cursor:pointer;transition:background .2s,transform .15s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.out{background:transparent;border:1px solid var(--ink)}
+.btn.out:hover{background:var(--ink);color:var(--paper)}
+main{max-width:1200px;margin:auto;padding:0 22px}
+/* HERO */
+.hero{text-align:center;padding:64px 0 0}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6.6vw,76px);line-height:1.04;margin:0 0 16px;letter-spacing:-1.5px}
+.hero h1 em{font-style:italic;font-weight:600;color:#9a6b00}
+.hero p{color:var(--muted);font-size:18px;max-width:580px;margin:0 auto 26px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chips button{background:var(--paper);border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:20px;cursor:pointer;font:500 13.5px var(--sans)}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* KITOB JAVONI */
+.shelf{position:relative;margin:46px auto 0;padding:0 10px}
+.row{display:flex;justify-content:center;align-items:flex-end;gap:14px;flex-wrap:nowrap;perspective:1400px;padding-top:30px}
+.book{--c:#2c5e57;position:relative;flex:0 0 auto;width:114px;height:166px;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;cursor:pointer}
+.book .pages{position:absolute;inset:3px 0 3px 6px;border-radius:2px 6px 6px 2px;background:repeating-linear-gradient(90deg,#fffaf0 0 2px,#ece3cf 2px 3px);box-shadow:0 14px 26px rgba(60,40,10,.25)}
+.book .cover{position:absolute;inset:0 6px 0 0;border-radius:3px 7px 7px 3px;background:var(--c);transform-origin:left center;transition:transform .55s cubic-bezier(.2,.8,.2,1);
+ box-shadow:inset 10px 0 0 rgba(0,0,0,.18),inset 12px 0 6px rgba(255,255,255,.08),0 10px 22px rgba(60,40,10,.28);
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 7px 14px 14px;color:#f6e7b8;overflow:hidden}
+.book .cover::before{content:"";position:absolute;inset:8px 8px 8px 16px;border:1px solid rgba(246,231,184,.45);border-radius:3px;pointer-events:none}
+.book .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.15));pointer-events:none}
+.book svg{width:46px;height:46px;margin-top:10px;stroke:#f6e7b8;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.book .t{font-family:var(--serif);font-weight:700;font-size:12px;max-width:100%;line-height:1.15;text-align:center}
+.book .l{font-family:var(--serif);font-style:italic;font-size:10.5px;opacity:.8;text-align:center}
+.book .rib{position:absolute;top:-1px;right:16px;width:16px;height:30px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);z-index:3}
+.book:hover,.book:focus-visible{transform:translateY(-14px);outline:none}
+.book:hover .cover,.book:focus-visible .cover{transform:rotateY(-28deg)}
+.book.soon .cover{filter:saturate(.7)}
+.book.dim{opacity:.22}
+.plank{height:16px;margin:0 -10px;border-radius:3px;background:linear-gradient(#c79a62,#9c7340);box-shadow:0 2px 0 #7d5a2f,0 22px 34px rgba(80,50,15,.25)}
+.cap{text-align:center;color:var(--muted);margin:20px 0 0;min-height:28px;font-family:var(--serif);font-style:italic;font-size:19px}
+/* jonlilik */
+.book{animation:drop .9s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*90ms + .2s)}
+@keyframes drop{0%{transform:translateY(-260px) rotate(-8deg);opacity:0}60%{opacity:1}100%{transform:none}}
+.book .inner{position:absolute;inset:6px 8px 6px 12px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px;text-align:left;font-size:11px;color:#5b4a2c;line-height:1.35}
+.book .inner b{font-family:var(--serif);font-size:13px;color:var(--ink)}
+.book .inner i{color:#9a6b00;font-style:normal;font-weight:600}
+.book:hover .cover,.book:focus-visible .cover{transform:rotateY(-62deg)}
+.hero{position:relative}
+.floats{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.floats span{position:absolute;font-family:var(--serif);font-style:italic;color:#b8a77f;opacity:.0;white-space:nowrap;animation:fl 14s ease-in-out infinite;transition:translate .6s ease-out}
+@keyframes fl{0%,100%{opacity:0;transform:translateY(14px)}20%,80%{opacity:.4}50%{transform:translateY(-14px)}}
+.mq{margin:70px -22px 0;border-block:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--paper)}
+.mq .tr{display:flex;gap:42px;width:max-content;animation:mq 60s linear infinite;font-family:var(--serif);font-size:21px;white-space:nowrap}
+.mq .tr span i{color:var(--muted);font-size:15px;margin-left:8px}
+.mq .tr span::after{content:"✦";color:var(--gold2);margin-left:42px;font-size:14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.feat{transition:transform .25s ease-out;transform:perspective(1100px) rotateX(var(--rx,0)) rotateY(var(--ry,0))}
+.feat .art svg{animation:sw 7s ease-in-out infinite}
+@keyframes sw{50%{transform:rotate(-8deg) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* BO'LIMLAR */
+section{padding:84px 0 0}
+.eye{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9a6b00;font-weight:600}
+h2{font-family:var(--serif);font-size:clamp(32px,4.4vw,46px);margin:8px 0 10px;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:0 0 30px;max-width:620px;font-size:17px}
+.feat{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:22px;overflow:hidden;background:#1f3b37;color:#f6e7b8;min-height:300px}
+.feat .tx{padding:40px}
+.feat h3{font-family:var(--serif);font-size:40px;margin:6px 0 8px}
+.feat p{color:#d8cfae;max-width:420px}
+.feat .stats{display:flex;gap:30px;margin:22px 0 26px}
+.feat .stats b{display:block;font-family:var(--serif);font-size:30px;color:#fff}
+.feat .stats span{font-size:13px;color:#cfc4a0}
+.feat .art{position:relative;background:radial-gradient(circle at 60% 50%,#2f5a54,#1f3b37 70%);display:grid;place-items:center}
+.feat .art svg{width:58%;max-width:240px;stroke:#f6e7b8;fill:none;stroke-width:1.2;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+.card{display:flex;gap:16px;align-items:center;padding:16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(80,50,15,.12)}
+.card .mini{flex:0 0 52px;height:72px;border-radius:2px 5px 5px 2px;background:var(--c);box-shadow:inset 5px 0 0 rgba(0,0,0,.18);display:grid;place-items:center}
+.card .mini svg{width:26px;height:26px;stroke:#f6e7b8;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h4{font-family:var(--serif);font-size:19px;margin:0}
+.card .lat{font-style:italic;color:var(--muted);font-size:13px}
+.card .st{display:inline-block;margin-top:6px;font-size:12px;padding:2px 9px;border-radius:10px;background:#f1ead9;color:var(--muted)}
+.card .st.ok{background:var(--gold);color:var(--ink)}
 /* FOOTER */
-.bigfoot{position:relative;overflow:hidden;border-top:1px solid var(--line);margin-top:60px;padding:50px 22px 0;text-align:center}
-.bigfoot .word{font-family:var(--serif);font-weight:800;font-size:clamp(48px,13vw,180px);line-height:.9;letter-spacing:-3px;margin:30px 0 -18px;
- background:linear-gradient(180deg,rgba(241,243,246,.9),rgba(241,243,246,.05));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
-.bigfoot p{color:var(--muted);font-size:14px;margin:0}
-@media(max-width:720px){
- .shelf{justify-content:flex-start;overflow-x:auto;height:310px;padding-top:40px;scroll-snap-type:x mandatory}
- .book{width:62px;scroll-snap-align:center}
- .book .t{font-size:16px}
+footer{margin-top:100px;position:relative;overflow:hidden;background:linear-gradient(#f7f3ea,#e9e0cc)}
+.ft{max-width:1200px;margin:auto;padding:46px 22px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.ft a{color:var(--ink);margin-right:16px}
+.word{font-family:var(--serif);font-weight:800;text-align:center;font-size:clamp(46px,12.5vw,170px);line-height:.85;letter-spacing:-4px;margin:40px 0 -14px;white-space:nowrap;
+ background:linear-gradient(180deg,#1d1a16 10%,rgba(29,26,22,.08));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:860px){
+ .feat{grid-template-columns:1fr}.feat .art{min-height:180px}
  .nav nav{display:none}
+ .floats{display:none}
+ .nav .btn{padding:9px 14px;font-size:14px;white-space:nowrap;margin-left:auto}
+ .row{justify-content:flex-start;overflow-x:auto;gap:16px;padding:30px 6px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .row::-webkit-scrollbar{display:none}
+ .book{width:112px;height:160px;scroll-snap-align:center}
+ .book svg{width:38px;height:38px}
+ .book .t{font-size:13.5px}
+ .feat .tx{padding:28px}
 }
 </style>
 </head>
 <body>
 <header><div class="nav">
-  <a class="logo" href="index.html"><span class="mark">✦</span>anatomiyadarslari<small>.uz</small></a>
+  <a class="logo" href="index.html"><span class="mk">✦</span>anatomiyadarslari</a>
   <nav><a href="#fanlar">Fanlar</a><a href="anatomiya.html">Anatomiya</a><a href="3d.html">3D atlas</a></nav>
-  <a class="btn grad" href="anatomiya.html">O‘qishni boshlash</a>
+  <a class="btn" href="anatomiya.html">O‘qishni boshlash</a>
 </div></header>
 
 <main>
-<div class="hero">
-  <span class="eyebrow">Tibbiyot fanlari o‘zbek tilida</span>
-  <h1>Har bir fan — <i>yangi dunyo</i></h1>
-  <p>Javondan fanni tanlang: nazariy darslar, lotincha atamalar, jadvallar va testlar.</p>
-  <div class="filters" id="flt">
-    <button class="on" data-f="all">Barchasi</button>
-    <button data-f="ready">Tayyor</button>
-    <button data-f="soon">Tez orada</button>
-  </div>
-  <div class="shelfwrap">
-    <div class="shelf" id="shelf"></div>
-    <div class="plank"></div>
-  </div>
-  <div class="cap" id="cap">Kitob ustiga olib boring</div>
+<div class="hero"><div class="floats" id="floats"></div>
+  <h1>Har bir fan — <em>yangi dunyo</em></h1>
+  <p>Tibbiyot fanlari o‘zbek tilida: nazariy darslar, lotincha atamalar, jadvallar va testlar.</p>
+  <div class="cta"><a class="btn" href="#fanlar">Fanlarni ko‘rish →</a><a class="btn out" href="anatomiya.html">Anatomiyadan boshlash</a></div>
+  <div class="chips" id="flt"><button class="on" data-f="all">Barchasi</button><button data-f="ready">Tayyor</button><button data-f="soon">Tez orada</button></div>
+  <div class="shelf"><div class="row" id="row"></div><div class="plank"></div></div>
+  <div class="cap" id="cap">Kitobni tanlang</div>
 </div>
+<div class="mq"><div class="tr" id="mq"></div></div>
 
-<section id="fanlar">
-  <span class="eyebrow">Fanlar</span>
+<section class="rv">
+  <span class="eye">Tavsiya etamiz</span>
+  <h2>Anatomiyadan boshlang</h2>
+  <a class="feat" href="anatomiya.html">
+    <div class="tx">
+      <span class="eye" style="color:var(--gold)">Tayyor fan</span>
+      <h3>Anatomiya</h3>
+      <p>Har bir suyak — chuqur nazariya, lotincha atamalar, jadvallar, 3D atlas va testlar bilan.</p>
+      <div class="stats"><div><b id="nTay">0</b><span>tayyor dars</span></div><div><b id="nVid">0</b><span>video</span></div><div><b id="nTest">0</b><span>test</span></div></div>
+      <span class="btn">Darslarni ochish →</span>
+    </div>
+    <div class="art" id="art"></div>
+  </a>
+</section>
+
+<section id="fanlar" class="rv">
+  <span class="eye">Katalog</span>
   <h2>Barcha fanlar</h2>
-  <p class="sub">Har bir fan alohida bo‘limda. Mazmun bosqichma-bosqich qo‘shib boriladi.</p>
+  <p class="sub">Har bir fan alohida kitob. Mazmun bosqichma-bosqich qo‘shib boriladi.</p>
   <div class="grid" id="grid"></div>
 </section>
 </main>
 
-<footer class="bigfoot">
-  <p>© 2026 anatomiyadarslari.uz — tibbiyot fanlarini o‘zbek tilida o‘rganing</p>
+<footer>
+  <div class="ft"><span>© 2026 anatomiyadarslari.uz — tibbiyot fanlarini o‘zbek tilida o‘rganing</span>
+    <span><a href="anatomiya.html">Anatomiya</a><a href="3d.html">3D atlas</a><a href="#fanlar">Fanlar</a></span></div>
   <div class="word">anatomiyadarslari</div>
 </footer>
 
 <script src="data.js"></script>
 <script>
 const $=s=>document.querySelector(s);
+const ICON={
+ anatomiya:'<path d="M7 4a2.5 2.5 0 0 0-2 4l11 11a2.5 2.5 0 1 0 4-2 2.5 2.5 0 1 0-2-4L7 2a2.5 2.5 0 1 0-2 4"/><path d="M8.5 8.5l7 7"/>',
+ lotin:'<path d="M6 3h11a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H7a3 3 0 0 1 0-6h12"/><path d="M9 7h7M9 10h5"/>',
+ farmakologiya:'<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.8 6.8"/>',
+ gistologiya:'<path d="M6 21h12M8 18h8M12 18v-3"/><path d="M9 4l4 2-3 6-4-2z"/><path d="M11 12a5 5 0 0 1 6 6"/>',
+ biokimyo:'<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+ fiziologiya:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M5 12h3l1.5-2.5 2 5L13 12h6"/>',
+ patfiziologiya:'<path d="M3 5v15h18"/><path d="M6 8l4 4 3-2 6 7"/><path d="M15 17h4v-4"/>',
+ patanatomiya:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><circle cx="7.5" cy="9" r="1"/><circle cx="16" cy="15.5" r="1.2"/>',
+ stomatologiya:'<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 8 .4 3 1 5.5 2.5 5.5S9 18 9.5 16c.4-1.4 1.2-2 2.5-2s2.1.6 2.5 2c.5 2 1 5 2.5 5s2.1-2.5 2.5-5.5c.5-3.5 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>'
+};
+const COVER={anatomiya:'#1f4d47',lotin:'#6b4a1f',farmakologiya:'#7a2338',gistologiya:'#3d3570',biokimyo:'#2d5a32',fiziologiya:'#8a3b1e',patfiziologiya:'#5c1f24',patanatomiya:'#2f2a55',stomatologiya:'#1f4466'};
+const svg=id=>`<svg viewBox="0 0 24 24">${ICON[id]||ICON.lotin}</svg>`;
+let READY=0;try{READY=barchaMavzular().filter(m=>m.f).length}catch(e){}
 const href=f=>f.url||('fan.html?id='+f.id);
-$('#shelf').innerHTML=FANLAR.map((f,i)=>`<a class="book ${f.url?'':'soon'}" data-i="${i}" href="${href(f)}" style="--c:${f.rang};height:${300-((i*37)%60)}px">
- ${f.url?'':'<span class="badge">Tez orada</span>'}<span class="ic">${f.ico}</span><span class="t">${f.nom}</span><span class="l">${f.lat.split(' ')[0]}</span></a>`).join('');
-$('#grid').innerHTML=FANLAR.map(f=>`<a class="card" href="${href(f)}" style="--c:${f.rang}"><span class="ic">${f.ico}</span><h3>${f.nom}</h3><span class="lat">${f.lat}</span><span class="st">${f.url?'Darslarni ochish →':'Tez orada'}</span></a>`).join('');
-document.querySelectorAll('.book').forEach(b=>{
-  const f=FANLAR[b.dataset.i];
-  b.addEventListener('mouseenter',()=>$('#cap').textContent=`${f.nom} · ${f.lat}${f.url?'':' — tez orada'}`);
-  b.addEventListener('mouseleave',()=>$('#cap').textContent='Kitob ustiga olib boring');
-});
-$('#flt').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.book').forEach(el=>{const r=!!FANLAR[el.dataset.i].url;
-    el.classList.toggle('dim',(b.dataset.f==='ready'&&!r)||(b.dataset.f==='soon'&&r));});
-});
+$('#row').innerHTML=FANLAR.map((f,i)=>`<a class="book ${f.url?'':'soon'}" data-i="${i}" href="${href(f)}" style="--c:${COVER[f.id]||'#333'};--i:${i}">
+ <div class="pages"><div class="inner"><b>${f.nom}</b>${f.url?'<span><i>'+READY+'</i> tayyor dars</span><span>Atlas · 3D · testlar</span><span>Ochish →</span>':'<span>Darslar tayyorlanmoqda.</span><span><i>Tez orada</i></span>'}</div></div><div class="cover">${f.url?'':'<span class="rib" title="Tez orada"></span>'}${svg(f.id)}<span class="t">${f.nom}</span><span class="l">${f.lat}</span></div></a>`).join('');
+$('#grid').innerHTML=FANLAR.map(f=>`<a class="card" href="${href(f)}" style="--c:${COVER[f.id]||'#333'}"><span class="mini">${svg(f.id)}</span>
+ <span><h4>${f.nom}</h4><span class="lat">${f.lat}</span><br><span class="st ${f.url?'ok':''}">${f.url?'Darslar tayyor':'Tez orada'}</span></span></a>`).join('');
+$('#art').innerHTML=`<svg viewBox="0 0 24 24">${ICON.anatomiya}</svg>`;
+document.querySelectorAll('.book').forEach(b=>{const f=FANLAR[b.dataset.i];
+ b.addEventListener('animationend',()=>b.style.animation='none');
+ const s=()=>$('#cap').textContent=`${f.nom} · ${f.lat}${f.url?'':' — tez orada'}`;
+ b.addEventListener('mouseenter',s);b.addEventListener('focus',s);
+ b.addEventListener('mouseleave',()=>$('#cap').textContent='Kitobni tanlang');});
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.book').forEach(el=>{const r=!!FANLAR[el.dataset.i].url;el.classList.toggle('dim',(b.dataset.f==='ready'&&!r)||(b.dataset.f==='soon'&&r));});});
+let A=[];try{A=barchaMavzular()}catch(e){}
+const NUMS={nTay:A.filter(m=>m.f).length,nVid:(window.VIDEOLAR||[]).length,nTest:A.filter(m=>m.test).length};
+// lotincha atamalar (saytdagi mavzulardan)
+const T=A.filter(m=>m.f&&m.lat).sort(()=>Math.random()-.5);
+const mq=T.slice(0,24).map(m=>`<span>${m.lat}<i>${m.nom}</i></span>`).join('');$('#mq').innerHTML=mq+mq;
+$('#floats').innerHTML=T.filter(m=>m.lat.length<15).slice(0,8).map((m,i)=>`<span style="${i%2?'right':'left'}:${1+(i*5)%7}%;top:${30+(i*13)%40}%;font-size:${14+(i%3)*5}px;animation-delay:${-i*1.4}s">${m.lat}</span>`).join('');
+// sichqonchaga ergashish
+const hero=$('.hero');hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ document.querySelectorAll('.floats span').forEach((s,i)=>{const k=(i%3+1)*14;s.style.translate=`${-x*k}px ${-y*k}px`;});});
+// scroll reveal + kartalar navbat bilan
+document.querySelectorAll('.card').forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--d',(i%4)*.08+'s')});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target);
+ if(en.target.querySelector('#nTay'))Object.entries(NUMS).forEach(([id,n])=>{let t0=null;const step=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1200);$('#'+id).textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// feature kartasi egilishi
+const ft=$('.feat');ft.addEventListener('mousemove',e=>{const r=ft.getBoundingClientRect();ft.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*6+'deg');ft.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*6+'deg')});
+ft.addEventListener('mouseleave',()=>{ft.style.setProperty('--rx','0');ft.style.setProperty('--ry','0')});
 </script>
 </body>
 </html>

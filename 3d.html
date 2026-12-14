@@ -113,6 +113,7 @@ if(P.has('embed')) document.body.classList.add('embed');
 // ---------- data.js dan nomlar ----------
 const MAVZU={};
 for(const b of BOLIMLAR) for(const m of b.mavzular) MAVZU[m.id]=m;
+for(let n=1;n<=12;n++) MAVZU['qovurga-'+n]=MAVZU['qovurgalar']; // qovurg‘alar faqat umumiy sahifada
 const SOHA=[
  ['kalla','Kalla',id=>['peshona','tepa','ensa','chakka','ponasimon','galvirsimon','yuqori-jag','pastki-jag','yonoq','tanglay','burun-suyagi','koz-yosh','chiganoq','dimog','til-osti'].includes(id)],
  ['umurtqa','Umurtqa pog‘onasi',id=>id.endsWith('umurtqalari')||id==='dumgaza'],
@@ -258,7 +259,7 @@ function skeletInfo(o){
   $('#info').innerHTML=`<div class="num">${SOHA.find(s=>s[0]===u.soha)[1]}${u.tomon?' · '+u.tomon+' tomon':''}</div>
    <h3>${u.nom}</h3><div class="lat">${u.lat}</div>
    ${u.nom!==m.nom?`<p>Mavzu: <b style="color:var(--text)">${m.nom}</b></p>`:''}
-   <div class="acts">${m.f?`<a class="btn grad" href="dars.html?id=${u.id}" target="${P.has('embed')?'_top':'_self'}">📖 Darsni ochish</a>`:''}
+   <div class="acts">${m.f?`<a class="btn grad" href="dars.html?id=${m.id}" target="${P.has('embed')?'_top':'_self'}">📖 Darsni ochish</a>`:''}
    ${m.test?`<a class="btn ghost" href="https://anatomiyadarslari.github.io/${m.test}/" target="_blank" rel="noopener">📝 Test</a>`:''}
    <button class="btn ghost" id="focus">🎯 Markazga</button></div>`;
   $('#focus').onclick=()=>fit(o,1.6);
@@ -488,7 +489,7 @@ function qolInfo(){
      ${parts.length?`<div class="acts"><button class="btn ghost" id="hide">🙈 Yashirish</button><button class="btn ghost" id="focus">🎯 Markazga</button></div>`:''}`;
   } else if(o){
     top=`<div class="num">Suyak</div><h3>${esc(u.nom)}</h3><div class="lat">${esc(u.lat)}</div>
-     ${MAVZU[u.id]?.f?`<div class="acts"><a class="btn ghost" href="dars.html?id=${u.id}" target="${P.has('embed')?'_top':'_self'}">📖 Darsni ochish</a></div>`:''}`;
+     ${MAVZU[u.id]?.f?`<div class="acts"><a class="btn ghost" href="dars.html?id=${MAVZU[u.id].id}" target="${P.has('embed')?'_top':'_self'}">📖 Darsni ochish</a></div>`:''}`;
   } else top=`<div class="num">Qo‘l mushaklari · ${MUSHAKLAR.length} ta</div><h3>Mushakni tanlang</h3><p>Modeldagi mushakni bosing yoki chapdagi ro‘yxatdan tanlang: boshlanishi, birikishi, vazifasi va innervatsiyasi chiqadi. Ustki mushakni «Yashirish» bilan olib, ostidagilarni ko‘ring.</p>`;
   $('#info').innerHTML=top+`
    <div class="num" style="margin:18px 0 8px;border-top:1px solid var(--line);padding-top:14px">Tirsakni bukish: mushak zo‘riqishi</div>

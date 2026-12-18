@@ -9,6 +9,11 @@ const BOLIMLAR = [
   {id:'suyak-umumiy', nom:'Suyaklar haqida umumiy ma’lumot', lat:'Osteologia generalis'},
  ]},
  { id:'osteo', ico:'🦴', nom:'Osteologiya', lat:'Osteologia', izoh:'Suyaklar haqidagi ta’limot', rang:'#f2c14e', mavzular:[
+  {id:'umurtqa-umumiy', nom:'Umurtqa pog‘onasi (umumiy)', lat:'Columna vertebralis', f:'umurtqa-umumiy'},
+  {id:'atlas', nom:'I bo‘yin umurtqasi — Atlas', lat:'Atlas', f:'atlas'},
+  {id:'axis', nom:'II bo‘yin umurtqasi — Axis', lat:'Axis', f:'axis'},
+  {id:'boyin-3-6', nom:'III–VI bo‘yin umurtqalari', lat:'Vertebrae cervicales III–VI', f:'boyin-3-6'},
+  {id:'boyin-7', nom:'VII bo‘yin umurtqasi', lat:'Vertebra prominens', f:'boyin-7'},
   {id:'boyin-umurtqalari', nom:'Bo‘yin umurtqalari C1–C7 (umumiy)', lat:'Vertebrae cervicales', f:'boyin-umurtqalari', test:'umurtqa'},
   {id:'kokrak-umurtqalari', nom:'Ko‘krak umurtqalari T1–T12 (umumiy)', lat:'Vertebrae thoracicae', f:'kokrak-umurtqalari'},
   {id:'bel-umurtqalari', nom:'Bel umurtqalari L1–L5 (umumiy)', lat:'Vertebrae lumbales', f:'bel-umurtqalari'},
@@ -16,6 +21,7 @@ const BOLIMLAR = [
   {id:'dum', nom:'Dum suyagi', lat:'Os coccygis', f:'dum'},
   {id:'qovurgalar', nom:'Qovurg‘alar I–XII (umumiy)', lat:'Costae', f:'qovurgalar'},
   {id:'tosh', nom:'To‘sh suyagi', lat:'Sternum', f:'tosh'},
+  {id:'qol-umumiy', nom:'Qo‘l suyaklari (umumiy)', lat:'Ossa membri superioris', f:'qol-umumiy'},
   {id:'omrov', nom:'O‘mrov suyagi', lat:'Clavicula', f:'omrov', test:'kurak-omrov'},
   {id:'kurak', nom:'Kurak suyagi', lat:'Scapula', f:'kurak'},
   {id:'yelka', nom:'Yelka suyagi', lat:'Humerus', f:'yelka', test:'humerus'},
@@ -35,6 +41,7 @@ const BOLIMLAR = [
   {id:'metakarp-3', nom:'III kaft suyagi — O‘rta barmoq', lat:'Os metacarpale III', f:'metakarp-3'},
   {id:'metakarp-4', nom:'IV kaft suyagi — Nomsiz barmoq', lat:'Os metacarpale IV', f:'metakarp-4'},
   {id:'metakarp-5', nom:'V kaft suyagi — Jimjiloq', lat:'Os metacarpale V', f:'metakarp-5'},
+  {id:'q-falangalar', nom:'Qo‘l barmoqlari falangalari (umumiy)', lat:'Phalanges manus', f:'q-falangalar'},
   {id:'q-falanga-1-prox', nom:'Bosh barmoqning proksimal falangasi', lat:'Phalanx proximalis pollicis', f:'q-falanga-1-prox'},
   {id:'q-falanga-1-dist', nom:'Bosh barmoqning distal falangasi', lat:'Phalanx distalis pollicis', f:'q-falanga-1-dist'},
   {id:'q-falanga-2-prox', nom:'Ko‘rsatkich barmoqning proksimal falangasi', lat:'Phalanx proximalis digiti indicis', f:'q-falanga-2-prox'},
@@ -49,6 +56,7 @@ const BOLIMLAR = [
   {id:'q-falanga-5-prox', nom:'Jimjiloqning proksimal falangasi', lat:'Phalanx proximalis digiti minimi', f:'q-falanga-5-prox'},
   {id:'q-falanga-5-orta', nom:'Jimjiloqning o‘rta falangasi', lat:'Phalanx media digiti minimi', f:'q-falanga-5-orta'},
   {id:'q-falanga-5-dist', nom:'Jimjiloqning distal falangasi', lat:'Phalanx distalis digiti minimi', f:'q-falanga-5-dist'},
+  {id:'oyoq-umumiy', nom:'Oyoq suyaklari (umumiy)', lat:'Ossa membri inferioris', f:'oyoq-umumiy'},
   {id:'chanoq', nom:'Chanoq suyagi', lat:'Os coxae', f:'chanoq'},
   {id:'yonbosh', nom:'Yonbosh suyagi', lat:'Os ilium', f:'yonbosh'},
   {id:'otirgich', nom:'O‘tirg‘ich suyagi', lat:'Os ischii', f:'otirgich'},
@@ -64,11 +72,13 @@ const BOLIMLAR = [
   {id:'ponasimon-medial', nom:'Medial ponasimon suyak', lat:'Os cuneiforme mediale', f:'ponasimon-medial'},
   {id:'ponasimon-oraliq', nom:'Oraliq ponasimon suyak', lat:'Os cuneiforme intermedium', f:'ponasimon-oraliq'},
   {id:'ponasimon-lateral', nom:'Lateral ponasimon suyak', lat:'Os cuneiforme laterale', f:'ponasimon-lateral'},
+  {id:'oyoq-kaft', nom:'Oyoq kafti suyaklari (umumiy)', lat:'Ossa metatarsi', f:'oyoq-kaft'},
   {id:'metatars-1', nom:'I oyoq kafti suyagi', lat:'Os metatarsi I', f:'metatars-1'},
   {id:'metatars-2', nom:'II oyoq kafti suyagi', lat:'Os metatarsi II', f:'metatars-2'},
   {id:'metatars-3', nom:'III oyoq kafti suyagi', lat:'Os metatarsi III', f:'metatars-3'},
   {id:'metatars-4', nom:'IV oyoq kafti suyagi', lat:'Os metatarsi IV', f:'metatars-4'},
   {id:'metatars-5', nom:'V oyoq kafti suyagi', lat:'Os metatarsi V', f:'metatars-5'},
+  {id:'oyoq-falangalar', nom:'Oyoq barmoqlari falangalari (umumiy)', lat:'Phalanges pedis', f:'oyoq-falangalar'},
   {id:'falanga-1-prox', nom:'Bosh barmoqning proksimal falanga', lat:'Phalanx proximalis hallucis', f:'falanga-1-prox'},
   {id:'falanga-1-dist', nom:'Bosh barmoqning distal falanga', lat:'Phalanx distalis hallucis', f:'falanga-1-dist'},
   {id:'falanga-2-prox', nom:'Ikkinchi barmoqning proksimal falanga', lat:'Phalanx proximalis digiti II pedis', f:'falanga-2-prox'},
@@ -180,7 +190,12 @@ const GURUHLAR = [
    {
     "nom": "Bo‘yin umurtqalari",
     "ids": [
-     "boyin-umurtqalari"
+     "umurtqa-umumiy",
+     "boyin-umurtqalari",
+     "atlas",
+     "axis",
+     "boyin-3-6",
+     "boyin-7"
     ]
    },
    {
@@ -231,6 +246,7 @@ const GURUHLAR = [
    {
     "nom": "Yelka kamari",
     "ids": [
+     "qol-umumiy",
      "omrov",
      "kurak"
     ]
@@ -260,6 +276,7 @@ const GURUHLAR = [
      "metakarp-3",
      "metakarp-4",
      "metakarp-5",
+     "q-falangalar",
      "q-falanga-1-prox",
      "q-falanga-1-dist",
      "q-falanga-2-prox",
@@ -286,6 +303,7 @@ const GURUHLAR = [
    {
     "nom": "Chanoq kamari",
     "ids": [
+     "oyoq-umumiy",
      "chanoq",
      "yonbosh",
      "otirgich",
@@ -311,11 +329,13 @@ const GURUHLAR = [
      "ponasimon-medial",
      "ponasimon-oraliq",
      "ponasimon-lateral",
+     "oyoq-kaft",
      "metatars-1",
      "metatars-2",
      "metatars-3",
      "metatars-4",
      "metatars-5",
+     "oyoq-falangalar",
      "falanga-1-prox",
      "falanga-1-dist",
      "falanga-2-prox",

@@ -10,11 +10,7 @@ const BOLIMLAR = [
  ]},
  { id:'osteo', ico:'🦴', nom:'Osteologiya', lat:'Osteologia', izoh:'Suyaklar haqidagi ta’limot', rang:'#f2c14e', mavzular:[
   {id:'umurtqa-umumiy', nom:'Umurtqa pog‘onasi (umumiy)', lat:'Columna vertebralis', f:'umurtqa-umumiy'},
-  {id:'atlas', nom:'I bo‘yin umurtqasi — Atlas', lat:'Atlas', f:'atlas'},
-  {id:'axis', nom:'II bo‘yin umurtqasi — Axis', lat:'Axis', f:'axis'},
-  {id:'boyin-3-6', nom:'III–VI bo‘yin umurtqalari', lat:'Vertebrae cervicales III–VI', f:'boyin-3-6'},
-  {id:'boyin-7', nom:'VII bo‘yin umurtqasi', lat:'Vertebra prominens', f:'boyin-7'},
-  {id:'boyin-umurtqalari', nom:'Bo‘yin umurtqalari C1–C7 (umumiy)', lat:'Vertebrae cervicales', f:'boyin-umurtqalari', test:'umurtqa'},
+  {id:'boyin-umurtqalari', nom:'Bo‘yin umurtqalari C1–C7 (solishtirish)', lat:'Vertebrae cervicales', f:'boyin-umurtqalari', test:'umurtqa'},
   {id:'kokrak-umurtqalari', nom:'Ko‘krak umurtqalari T1–T12 (umumiy)', lat:'Vertebrae thoracicae', f:'kokrak-umurtqalari'},
   {id:'bel-umurtqalari', nom:'Bel umurtqalari L1–L5 (umumiy)', lat:'Vertebrae lumbales', f:'bel-umurtqalari'},
   {id:'dumgaza', nom:'Dumg‘aza suyagi', lat:'Os sacrum', f:'dumgaza'},
@@ -191,11 +187,7 @@ const GURUHLAR = [
     "nom": "Bo‘yin umurtqalari",
     "ids": [
      "umurtqa-umumiy",
-     "boyin-umurtqalari",
-     "atlas",
-     "axis",
-     "boyin-3-6",
-     "boyin-7"
+     "boyin-umurtqalari"
     ]
    },
    {

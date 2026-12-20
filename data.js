@@ -251,40 +251,9 @@ const GURUHLAR = [
      "bilak"
     ]
    },
-   {
-    "nom": "Qo‘l panjasi suyaklari",
-    "ids": [
-     "kaft",
-     "q-qayiqsimon",
-     "q-yarimoysimon",
-     "q-uchqirrali",
-     "q-noxatsimon",
-     "q-katta-kopqirrali",
-     "q-kichik-kopqirrali",
-     "q-boshchali",
-     "q-ilmoqli",
-     "metakarp-1",
-     "metakarp-2",
-     "metakarp-3",
-     "metakarp-4",
-     "metakarp-5",
-     "q-falangalar",
-     "q-falanga-1-prox",
-     "q-falanga-1-dist",
-     "q-falanga-2-prox",
-     "q-falanga-2-orta",
-     "q-falanga-2-dist",
-     "q-falanga-3-prox",
-     "q-falanga-3-orta",
-     "q-falanga-3-dist",
-     "q-falanga-4-prox",
-     "q-falanga-4-orta",
-     "q-falanga-4-dist",
-     "q-falanga-5-prox",
-     "q-falanga-5-orta",
-     "q-falanga-5-dist"
-    ]
-   }
+   {"nom": "Kaft usti suyaklari", "ids": ["q-qayiqsimon", "q-yarimoysimon", "q-uchqirrali", "q-noxatsimon", "q-katta-kopqirrali", "q-kichik-kopqirrali", "q-boshchali", "q-ilmoqli"]},
+   {"nom": "Kaft suyaklari", "ids": ["kaft", "metakarp-1", "metakarp-2", "metakarp-3", "metakarp-4", "metakarp-5"]},
+   {"nom": "Barmoq suyaklari", "ids": ["q-falangalar", "q-falanga-1-prox", "q-falanga-1-dist", "q-falanga-2-prox", "q-falanga-2-orta", "q-falanga-2-dist", "q-falanga-3-prox", "q-falanga-3-orta", "q-falanga-3-dist", "q-falanga-4-prox", "q-falanga-4-orta", "q-falanga-4-dist", "q-falanga-5-prox", "q-falanga-5-orta", "q-falanga-5-dist"]}
   ]
  },
  {
